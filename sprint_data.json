@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-27T19:39:59.754032",
+  "generated_at": "2026-11-28T18:26:12.888892",
   "projects": {
     "Podman Desktop": {
       "github_org": "podman-desktop",
@@ -8,14 +8,14 @@
           "start_date": "2026-11-25",
           "duration": 21,
           "total_items": 195,
-          "done_items": 30,
+          "done_items": 31,
           "total_story_points": 120.0,
-          "done_story_points": 15.0,
+          "done_story_points": 17.0,
           "statuses": {
             "\ud83d\udcc5 Planned": 82,
-            "\ud83d\udea7 In Progress": 30,
+            "\ud83d\udea7 In Progress": 29,
             "\ud83d\udea5 In Review": 21,
-            "\u2714\ufe0f Done": 30,
+            "\u2714\ufe0f Done": 31,
             "\u23f3On Hold": 3,
             "\ud83d\udccb Backlog": 22,
             "None": 7
@@ -128,7 +128,7 @@
               "repo": "podman-desktop-internal",
               "url": "https://github.com/redhat-developer/podman-desktop-internal/issues/1252",
               "type": "Issue",
-              "status": "\ud83d\udea7 In Progress",
+              "status": "\u2714\ufe0f Done",
               "state": "OPEN",
               "goal": "QE",
               "priority": null,
@@ -7433,21 +7433,6 @@
               ]
             },
             {
-              "number": 18752,
-              "title": "feat: explicit priority loading",
-              "repo": "podman-desktop",
-              "url": "https://github.com/podman-desktop/podman-desktop/issues/18752",
-              "type": "Issue",
-              "status": "\u2714\ufe0f Done",
-              "state": "CLOSED",
-              "goal": null,
-              "priority": "\ud83c\udfd5 Medium",
-              "points": null,
-              "assignees": [
-                "axel7083"
-              ]
-            },
-            {
               "number": 19214,
               "title": "Dashboard layout and slot system (spec)",
               "repo": "podman-desktop",
@@ -7689,21 +7674,6 @@
               ]
             },
             {
-              "number": 1146,
-              "title": "Update Release testing and QE on Duty documents with new AI tools usage",
-              "repo": "podman-desktop-internal",
-              "url": "https://github.com/redhat-developer/podman-desktop-internal/issues/1146",
-              "type": "Issue",
-              "status": "\u2714\ufe0f Done",
-              "state": "CLOSED",
-              "goal": "QE",
-              "priority": null,
-              "points": 1.0,
-              "assignees": [
-                "odockal"
-              ]
-            },
-            {
               "number": 1159,
               "title": "Migration of the devtoolsqe tenant from ocp-hub GCP cluster to a new location",
               "repo": "podman-desktop-internal",
@@ -7759,51 +7729,6 @@
               "points": null,
               "assignees": [
                 "axel7083"
-              ]
-            },
-            {
-              "number": 28,
-              "title": "Apple provider shows \u201cInstalled but not ready\u201d in Podman Desktop/dashboard",
-              "repo": "extension-apple-container",
-              "url": "https://github.com/podman-desktop/extension-apple-container/issues/28",
-              "type": "Issue",
-              "status": "\u2714\ufe0f Done",
-              "state": "CLOSED",
-              "goal": null,
-              "priority": null,
-              "points": null,
-              "assignees": [
-                "benoitf"
-              ]
-            },
-            {
-              "number": 547,
-              "title": "Apple container installed with Homebrew is not detected",
-              "repo": "extension-apple-container",
-              "url": "https://github.com/podman-desktop/extension-apple-container/issues/547",
-              "type": "Issue",
-              "status": "\u2714\ufe0f Done",
-              "state": "CLOSED",
-              "goal": null,
-              "priority": null,
-              "points": null,
-              "assignees": [
-                "benoitf"
-              ]
-            },
-            {
-              "number": 64,
-              "title": "The extension doesn't show up as installed after installing it in PD from catalog",
-              "repo": "extension-apple-container",
-              "url": "https://github.com/podman-desktop/extension-apple-container/issues/64",
-              "type": "Issue",
-              "status": "\u2714\ufe0f Done",
-              "state": "CLOSED",
-              "goal": null,
-              "priority": null,
-              "points": null,
-              "assignees": [
-                "benoitf"
               ]
             },
             {
@@ -28611,7 +28536,7 @@
             ]
           },
           "Sprint 301": {
-            "total_prs": 33,
+            "total_prs": 37,
             "merged_prs": 21,
             "time_to_first_review": {
               "avg": 2.6,
@@ -28670,6 +28595,7 @@
               "foundations": 7,
               "ui-components": 4,
               "extensibility": 4,
+              "podman-quadlet": 3,
               "kubernetes": 1,
               "containers": 1,
               "qe": 1,
@@ -28679,6 +28605,7 @@
               "postgresql": 1,
               "kubernetes-dashboard": 1,
               "github": 1,
+              "apple-container": 1,
               "kubernetes-context": 1,
               "kind": 1,
               "agent-skills": 1
@@ -29366,6 +29293,54 @@
                 ]
               },
               {
+                "repo": "extension-podman-quadlet",
+                "number": 1995,
+                "title": "fix: display start, stop and restart quadlet errors to the user",
+                "url": "https://github.com/podman-desktop/extension-podman-quadlet/pull/1995",
+                "author": "NopeCharon",
+                "state": "OPEN",
+                "is_draft": false,
+                "created_at": "2026-11-28T06:29:35Z",
+                "merged_at": null,
+                "domain": "podman-quadlet",
+                "first_review_hours": null,
+                "merge_hours": null,
+                "review_rounds": null,
+                "approvals": []
+              },
+              {
+                "repo": "extension-podman-quadlet",
+                "number": 1994,
+                "title": "feat(frontend): syntax highlighting for environment files and yml files",
+                "url": "https://github.com/podman-desktop/extension-podman-quadlet/pull/1994",
+                "author": "NopeCharon",
+                "state": "OPEN",
+                "is_draft": false,
+                "created_at": "2026-11-28T06:29:12Z",
+                "merged_at": null,
+                "domain": "podman-quadlet",
+                "first_review_hours": null,
+                "merge_hours": null,
+                "review_rounds": null,
+                "approvals": []
+              },
+              {
+                "repo": "extension-podman-quadlet",
+                "number": 1993,
+                "title": "feat: tell the user that Podman is required when no connection exists",
+                "url": "https://github.com/podman-desktop/extension-podman-quadlet/pull/1993",
+                "author": "NopeCharon",
+                "state": "OPEN",
+                "is_draft": false,
+                "created_at": "2026-11-28T06:28:50Z",
+                "merged_at": null,
+                "domain": "podman-quadlet",
+                "first_review_hours": null,
+                "merge_hours": null,
+                "review_rounds": null,
+                "approvals": []
+              },
+              {
                 "repo": "extension-kubernetes-dashboard",
                 "number": 1577,
                 "title": "chore(eslint): switch from parserOptions.project to projectService",
@@ -29422,6 +29397,22 @@
                     "at": "2026-11-25T15:09:03Z"
                   }
                 ]
+              },
+              {
+                "repo": "extension-apple-container",
+                "number": 640,
+                "title": "chore: use @podman-desktop/api-mocks-vitest instead of the hardcoded API mock",
+                "url": "https://github.com/podman-desktop/extension-apple-container/pull/640",
+                "author": "NopeCharon",
+                "state": "OPEN",
+                "is_draft": false,
+                "created_at": "2026-11-28T05:04:15Z",
+                "merged_at": null,
+                "domain": "apple-container",
+                "first_review_hours": null,
+                "merge_hours": null,
+                "review_rounds": null,
+                "approvals": []
               },
               {
                 "repo": "extension-kubernetes-contexts",
@@ -29584,13 +29575,13 @@
         "Sprint 301": {
           "start_date": "2026-11-25",
           "duration": 21,
-          "total_items": 72,
+          "total_items": 73,
           "done_items": 11,
           "total_story_points": 0,
           "done_story_points": 0,
           "statuses": {
             "Done": 11,
-            "\ud83d\udea7 In Progress": 10,
+            "\ud83d\udea7 In Progress": 11,
             "\ud83d\udcc5 Planned": 6,
             "\ud83d\udea5 In Review": 8,
             "\u23f3On Hold": 5,
@@ -29598,13 +29589,13 @@
             "\u23f1Postponed": 1
           },
           "goals": {
-            "Uncategorized": 72
+            "Uncategorized": 73
           },
           "priorities": {
-            "None": 72
+            "None": 73
           },
           "assignees": {
-            "jeffmaury": 17,
+            "jeffmaury": 18,
             "serbangeorge-m": 10,
             "fbricon": 9,
             "feloy": 7,
@@ -29613,7 +29604,7 @@
             "bmahabirbu": 6
           },
           "repos": {
-            "kaiden": 57,
+            "kaiden": 58,
             "None": 4,
             "openshell-build-image": 3,
             "podman-desktop-extension-ai-lab": 3,
@@ -30672,6 +30663,21 @@
               "title": "Align gateway container with OpenShell 0.1.x",
               "repo": "kaiden",
               "url": "https://github.com/openkaiden/kaiden/issues/3334",
+              "type": "Issue",
+              "status": "\ud83d\udea7 In Progress",
+              "state": "OPEN",
+              "goal": null,
+              "priority": null,
+              "points": null,
+              "assignees": [
+                "jeffmaury"
+              ]
+            },
+            {
+              "number": 3337,
+              "title": "on Windows openshell-cli is outdated",
+              "repo": "kaiden",
+              "url": "https://github.com/openkaiden/kaiden/issues/3337",
               "type": "Issue",
               "status": "\ud83d\udea7 In Progress",
               "state": "OPEN",
@@ -38489,12 +38495,12 @@
             ]
           },
           "Sprint 301": {
-            "total_prs": 19,
+            "total_prs": 21,
             "merged_prs": 12,
             "time_to_first_review": {
-              "avg": 3.4,
+              "avg": 3.2,
               "median": 0.5,
-              "count": 13
+              "count": 14
             },
             "time_to_first_comment": {
               "avg": 0.7,
@@ -38535,7 +38541,7 @@
               "serbangeorge-m": 1
             },
             "reviewer_approvals": {
-              "benoitf": 5,
+              "benoitf": 6,
               "jeffmaury": 4,
               "feloy": 4,
               "fbricon": 2
@@ -38547,7 +38553,7 @@
             "engineer_avg_approval_bdays": {
               "feloy": 0.05,
               "fbricon": 0.08,
-              "benoitf": 0.17,
+              "benoitf": 0.14,
               "jeffmaury": 0.44
             },
             "author_review_rounds": {
@@ -38575,6 +38581,43 @@
               ]
             },
             "prs": [
+              {
+                "repo": "kaiden",
+                "number": 3339,
+                "title": "fix(openshell): on Windows use a released tag",
+                "url": "https://github.com/openkaiden/kaiden/pull/3339",
+                "author": "jeffmaury",
+                "state": "OPEN",
+                "is_draft": false,
+                "created_at": "2026-11-27T22:12:21Z",
+                "merged_at": null,
+                "domain": null,
+                "first_review_hours": 0.5,
+                "merge_hours": null,
+                "review_rounds": null,
+                "approvals": [
+                  {
+                    "author": "benoitf",
+                    "at": "2026-11-27T22:41:07Z"
+                  }
+                ]
+              },
+              {
+                "repo": "kaiden",
+                "number": 3338,
+                "title": "fix(#3337): bump Windows openshell binaries to v0.1.10",
+                "url": "https://github.com/openkaiden/kaiden/pull/3338",
+                "author": "fullsend-ai-coder",
+                "state": "CLOSED",
+                "is_draft": false,
+                "created_at": "2026-11-27T22:08:40Z",
+                "merged_at": null,
+                "domain": null,
+                "first_review_hours": null,
+                "merge_hours": null,
+                "review_rounds": null,
+                "approvals": []
+              },
               {
                 "repo": "kaiden",
                 "number": 3336,
