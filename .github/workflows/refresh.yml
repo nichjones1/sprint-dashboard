@@ -29,8 +29,8 @@ jobs:
           json.dump({
             'github_token': os.environ['SPRINT_GITHUB_TOKEN'],
             'projects': [
-              {'name': 'Podman Desktop', 'github_org': 'podman-desktop', 'github_project_number': 4},
-              {'name': 'Kaiden', 'github_org': 'openkaiden', 'github_project_number': 1}
+              {'name': 'Podman Desktop', 'github_org': 'podman-desktop', 'github_project_number': 4, 'approved_pr_repos': ['podman-desktop']},
+              {'name': 'Kaiden', 'github_org': 'openkaiden', 'github_project_number': 1, 'issue_repos': ['kaiden']}
             ],
             'google_sa_key_path': '',
             'google_sheet_id': '1hMVvP2gUUwVjYDJapFZEcxge4bZi990r0xoihwv-l1E'

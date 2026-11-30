@@ -3,3 +3,6 @@ refresh.sh
 __pycache__/
 *.log
 *.pyc
+goals.json
+approved_unmerged_prs.json
+approved_unmerged_prs.csv

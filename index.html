@@ -78,6 +78,18 @@
   .ooo-badge{display:inline-block;background:var(--series-2);color:#fff;border-radius:10px;padding:1px 8px;font-size:11px;font-weight:600;min-width:24px;text-align:center}
   .scroll-table-wrap{max-height:320px;overflow-y:auto}
   .mono{font-variant-numeric:tabular-nums}
+  .pill{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11px;font-weight:500;background:var(--gridline);color:var(--text-secondary);white-space:nowrap}
+  .pill-good{background:color-mix(in srgb,var(--status-good) 16%,transparent);color:var(--status-good)}
+  .pill-warn{background:color-mix(in srgb,var(--series-4) 18%,transparent);color:var(--series-4)}
+  .pill-bad{background:color-mix(in srgb,var(--status-critical) 14%,transparent);color:var(--status-critical)}
+  .ap-wrap{max-height:520px;overflow:auto}
+  .ap-wrap th{position:sticky;top:0;background:var(--surface-1);cursor:pointer;white-space:nowrap;user-select:none}
+  .ap-wrap th.sorted::after{content:' ' attr(data-dir);font-size:10px}
+  .ap-wrap td{vertical-align:top}
+  .ap-title{min-width:240px}
+  .ap-wrap td.nw{white-space:nowrap}
+  .ap-sub{font-size:12px;color:var(--text-muted)}
+  .ap-note{font-size:13px;color:var(--text-muted);margin:-8px 0 16px}
   .data-table a{color:var(--series-1);text-decoration:none}
   .data-table a:hover{text-decoration:underline}
   .section-nav{position:sticky;top:0;z-index:10;display:flex;gap:4px;padding:10px 0;margin-bottom:24px;background:var(--surface-2);border-bottom:1px solid var(--gridline)}
@@ -119,6 +131,25 @@
   .drill-modal .dm-body td{vertical-align:top}
   .drill-modal .pill{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11px;background:var(--gridline);color:var(--text-secondary);white-space:nowrap}
   .drill-modal .empty{padding:24px 0;text-align:center;color:var(--text-muted);font-size:13px}
+  /* Strategy view */
+  .strat-head{margin-bottom:20px}
+  .strat-head h2{font-size:20px;font-weight:600}
+  .strat-head p{font-size:13px;color:var(--text-muted);max-width:820px;margin-top:4px}
+  .goal-swatch{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px;vertical-align:baseline}
+  .stat-tile .goal-name{font-size:13px;color:var(--text-secondary);font-weight:500;margin-bottom:8px;min-height:2.6em}
+  .stat-tile .unit{font-size:14px;font-weight:400;color:var(--text-muted);margin-left:4px}
+  .ws-table-wrap{overflow-x:auto}
+  .ws-table td:first-child{min-width:220px}
+  .ws-sub{display:block;font-size:12px;color:var(--text-muted)}
+  .hz{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11px;border:1px solid var(--baseline);color:var(--text-secondary);white-space:nowrap}
+  .hz-now{border-color:var(--text-secondary);color:var(--text-primary);font-weight:600}
+  .ws-status{white-space:nowrap;font-size:12px;color:var(--text-secondary)}
+  .ws-status.none{color:var(--text-muted)}
+  .gap-list{list-style:none;display:flex;flex-direction:column;gap:6px;font-size:13px}
+  .gap-list li{display:flex;gap:8px;align-items:baseline}
+  .gap-list .gid{font-size:12px;color:var(--text-muted);min-width:44px}
+  .strat-note{font-size:12px;color:var(--text-muted);margin:-16px 0 32px;max-width:820px}
+  .strat-note code{font-size:11px;background:var(--gridline);padding:1px 4px;border-radius:3px}
   @media(max-width:768px){.chart-grid{grid-template-columns:1fr}.kpi-row{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
@@ -129,12 +160,15 @@
     <button class="theme-toggle" onclick="toggleTheme()">Toggle dark mode</button>
   </div>
   <div class="project-tabs" id="project-tabs"></div>
+  <div id="strategy-view" hidden></div>
+  <div id="sprint-view">
 
   <nav class="section-nav" id="section-nav">
     <a href="#sec-overview" class="active">Sprint Overview</a>
     <a href="#sec-capacity">Capacity</a>
     <a href="#sec-contributors">Contributors</a>
     <a href="#sec-pr">PR Metrics</a>
+    <a href="#sec-approved" id="nav-approved">Approved PRs</a>
   </nav>
 
   <!-- Sprint Overview -->
@@ -199,6 +233,27 @@
   <div class="chart-grid full">
     <div class="chart-card"><details class="collapsible"><summary><h2>Domain Approval Ownership</h2><span class="subtitle" style="margin-bottom:0">Share of approvals per reviewer within a domain, across completed sprints</span></summary><div class="collapse-body"><label style="display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--text-secondary);margin-bottom:12px">Domain <select id="domain-select" style="font-size:13px;padding:4px 8px;border-radius:6px;border:1px solid var(--gridline);background:var(--surface-1);color:var(--text-primary);max-width:320px"></select></label><div class="chart-wrap"><canvas id="chart-domain-ownership" height="320"></canvas></div><div class="legend" id="legend-domain-ownership"></div></div></details></div>
   </div>
+
+  <!-- Approved, not merged -->
+  <div id="approved-section">
+  <div id="sec-approved"></div>
+  <h3 class="section-title">Approved, Not Merged</h3>
+  <p class="ap-note" id="ap-note"></p>
+  <div class="kpi-row" id="ap-kpi-row"></div>
+  <div class="chart-grid full">
+    <div class="chart-card">
+      <h2>Open PRs with an approving review</h2>
+      <p class="subtitle">Sorted by time waiting since first approval. Click a column to sort.</p>
+      <div class="card-tabs">
+        <button class="card-tab active" data-tab="ap-prs">Pull requests</button>
+        <button class="card-tab" data-tab="ap-authors">By author</button>
+      </div>
+      <div class="tab-panel active" id="ap-prs"><div class="ap-wrap" id="ap-table"></div></div>
+      <div class="tab-panel" id="ap-authors"><div class="ap-wrap" id="ap-author-table"></div></div>
+    </div>
+  </div>
+  </div>
+  </div><!-- /sprint-view -->
 </div>
 
 <dialog class="drill-modal" id="drill-modal" aria-labelledby="dm-title">
@@ -219,7 +274,7 @@ const charts = {};
 function toggleTheme() {
   const c = document.documentElement.getAttribute('data-theme');
   document.documentElement.setAttribute('data-theme', c === 'dark' ? 'light' : 'dark');
-  if (DATA) renderProject(activeProject);
+  if (DATA) activeProject===STRAT_TAB ? renderStrategy() : renderProject(activeProject);
 }
 
 function gc() {
@@ -333,7 +388,10 @@ const prCols=(...extra)=>[...PR_BASE_COLS,...extra.map(k=>PR_COL[k])];
 function selectProject(name){
   activeProject=name;
   document.querySelectorAll('.project-tab').forEach(t=>t.classList.toggle('active',t.dataset.project===name));
-  renderProject(name);
+  const strat=name===STRAT_TAB;
+  document.getElementById('strategy-view').hidden=!strat;
+  document.getElementById('sprint-view').hidden=strat;
+  strat ? renderStrategy() : renderProject(name);
 }
 
 function renderProject(pn) {
@@ -400,6 +458,9 @@ function renderProject(pn) {
     <div class="stat-tile" ${drillAttr(()=>drillIssues(latest,'Done',isDone))}><div class="label">Done</div><div class="value">${curr.done_items}</div><div class="delta delta-neutral">${cp}% completion</div><div class="kpi-progress"><div class="kpi-progress-fill" style="width:${cp}%;background:${progressColor}"></div></div></div>
     <div class="stat-tile" ${drillAttr(()=>drillIssues(latest,'Active (in progress + in review)',i=>i.status&&(ms(i.status,'in progress')||ms(i.status,'in review'))))}><div class="label">Active</div><div class="value">${activeCount}</div><div class="delta delta-neutral">${inProgress} in progress, ${inReview} in review</div></div>
     <div class="stat-tile" ${drillAttr(()=>drillEngineers(latest))}><div class="label">Team Capacity</div><div class="value">${currAvail?currAvail.capacity_pct+'%':'N/A'}</div>${currAvail?`<div class="delta delta-neutral">${currAvail.total_ooo_days} Out of Office days</div>`:''}</div>
+    ${proj.offboard_issues?.length?(()=>{const wins=sprintWindows(pn);const inS=proj.offboard_issues.filter(i=>sprintOf(i.closed_at,wins)===latest);
+      const rows=proj.offboard_issues.map(i=>({...i,status:'Closed',goal:sprintOf(i.closed_at,wins)||''}));
+      return `<div class="stat-tile" ${drillAttr(()=>openDrill({title:`${pn} · Issues closed outside sprints`,rows,cols:ISSUE_COLS.map(c=>c.key==='goal'?{...c,label:'Closed in sprint'}:c),sortKey:'goal',sortDir:-1,note:'Closed as completed in '+[...new Set(proj.offboard_issues.map(i=>i.repo))].join(', ')+' but never added to a sprint on the project board. Not included in the sprint counts.'}))}><div class="label">Closed off board</div><div class="value">${inS.length}</div><div class="delta delta-neutral">${proj.offboard_issues.length} across all sprints shown</div></div>`})():''}
   `;
   bindDrills(document.getElementById('kpi-row'));
 
@@ -715,7 +776,262 @@ function renderProject(pn) {
     ml('legend-domain-ownership',[]);
   }
 
+  renderApproved(pn, proj);
+}
 
+/* ---------- Approved, not merged ---------- */
+const AP_STATE={CLEAN:['Ready to merge','good'],BLOCKED:['Blocked','warn'],DIRTY:['Merge conflicts','bad'],BEHIND:['Behind base','warn'],UNSTABLE:['Non-required checks failing','warn'],DRAFT:['Draft','neutral'],HAS_HOOKS:['Ready (hooks)','good'],UNKNOWN:['Unknown','neutral']};
+const AP_CI={SUCCESS:['Passing','good'],PENDING:['Pending','warn'],EXPECTED:['Pending','warn'],FAILURE:['Failing','bad'],ERROR:['Error','bad']};
+const apPill=([t,k])=>`<span class="pill${k&&k!=='neutral'?' pill-'+k:''}">${esc(t)}</span>`;
+const apStateOf=r=>AP_STATE[r.merge_state]||[r.merge_state||'Unknown','neutral'];
+const apCiOf=r=>AP_CI[r.ci_status]||[r.ci_status?r.ci_status.toLowerCase():'No checks','neutral'];
+const apWait=d=>d==null?'':d<1?'<1d':Math.round(d)+'d';
+const apWaitKind=d=>d>=30?'bad':d>=7?'warn':'neutral';
+const apAuthor=a=>a?`<a href="https://github.com/${encodeURIComponent(a)}" target="_blank" rel="noopener">${esc(a)}</a>`:'';
+const apNotes=r=>[r.is_draft&&'draft',r.commits_after_last_approval&&'new commits since approval',r.changes_requested_by&&`changes requested by ${r.changes_requested_by}`].filter(Boolean);
+const AP_COLS=[
+  {key:'number',label:'PR',mono:true,cls:'nw',sort:r=>r.number,text:r=>`${r.repo}#${r.number}`,html:r=>linkCell(r,`#${r.number}`)},
+  {key:'title',label:'Title',cls:'ap-title',html:r=>{const n=apNotes(r);return linkCell(r,r.title)+(n.length?`<div class="ap-sub">${esc(n.join(' · '))}</div>`:'')}},
+  {key:'author',label:'Author',html:r=>apAuthor(r.author)},
+  {key:'approvers',label:'Approved by',html:r=>`${esc(r.approvers)}<div class="ap-sub">${r.approval_count} approval${r.approval_count===1?'':'s'}</div>`,text:r=>r.approvers},
+  {key:'days_since_first_approval',label:'Waiting',mono:true,cls:'nw',sort:r=>r.days_since_first_approval,text:r=>apWait(r.days_since_first_approval),csv:r=>r.days_since_first_approval??'',html:r=>`<span class="pill${apWaitKind(r.days_since_first_approval)!=='neutral'?' pill-'+apWaitKind(r.days_since_first_approval):''}">${apWait(r.days_since_first_approval)}</span><div class="ap-sub">since ${fmtDate(r.first_approval_at)}</div>`},
+  {key:'ci_status',label:'CI',text:r=>apCiOf(r)[0],html:r=>apPill(apCiOf(r))},
+  {key:'merge_state',label:'Merge state',text:r=>apStateOf(r)[0],html:r=>apPill(apStateOf(r))},
+  {key:'age_days',label:'PR age',mono:true,sort:r=>r.age_days,text:r=>apWait(r.age_days),csv:r=>r.age_days??''},
+];
+const AP_AUTHOR_COLS=[
+  {key:'author',label:'Author',html:r=>apAuthor(r.author)},
+  {key:'count',label:'Approved PRs',mono:true},
+  {key:'ready',label:'Ready',mono:true},
+  {key:'blocked',label:'Blocked / conflicts',mono:true},
+  {key:'oldest',label:'Longest wait',mono:true,text:r=>apWait(r.oldest),html:r=>`<span class="pill${apWaitKind(r.oldest)!=='neutral'?' pill-'+apWaitKind(r.oldest):''}">${apWait(r.oldest)}</span>`},
+  {key:'prs',label:'PRs',sort:r=>r.prs.length,text:r=>r.prs.map(p=>'#'+p.number).join(' '),html:r=>r.prs.map(p=>`<a href="${esc(p.url)}" target="_blank" rel="noopener" title="${esc(p.title)}">#${p.number}</a>`).join(' ')},
+];
+const apSort={prs:{key:'days_since_first_approval',dir:-1},authors:{key:'count',dir:-1}};
+function apTable(el,rows,cols,st,rerender){
+  const c=cols.find(x=>x.key===st.key);const val=r=>c?(c.sort?c.sort(r):(c.text?c.text(r):r[c.key])):0;
+  const sorted=[...rows].sort((a,b)=>{const va=val(a),vb=val(b);if(va==null)return 1;if(vb==null)return -1;return(typeof va==='number'&&typeof vb==='number'?va-vb:String(va).localeCompare(String(vb),undefined,{numeric:true}))*st.dir});
+  el.innerHTML=rows.length?`<table class="data-table"><thead><tr>${cols.map(c=>`<th data-key="${c.key}"${c.key===st.key?` class="sorted" data-dir="${st.dir>0?'▲':'▼'}"`:''}>${esc(c.label)}</th>`).join('')}</tr></thead><tbody>${
+    sorted.map(r=>`<tr>${cols.map(c=>`<td class="${[c.mono&&'mono',c.cls].filter(Boolean).join(' ')}">${c.html?c.html(r):esc(c.text?c.text(r):r[c.key])}</td>`).join('')}</tr>`).join('')}</tbody></table>`
+    :'<p class="ap-sub" style="padding:16px 0">No approved, unmerged PRs right now.</p>';
+  el.querySelectorAll('th').forEach(th=>th.onclick=()=>{const k=th.dataset.key;st.dir=st.key===k?-st.dir:(k==='author'?1:-1);st.key=k;rerender()});
+}
+function renderApproved(pn, proj){
+  const ap=proj.approved_unmerged_prs;
+  document.getElementById('approved-section').hidden=!ap;
+  document.getElementById('nav-approved').hidden=!ap;
+  if(!ap)return;
+  const prs=ap.prs||[];
+  document.getElementById('ap-note').textContent=`Live snapshot of open PRs in ${ap.repos.map(r=>`${proj.github_org}/${r}`).join(', ')} whose review decision is “approved”, as of ${new Date(ap.fetched_at).toLocaleString()}.`;
+  const drill=(label,rows)=>openDrill({title:`${pn} · Approved, not merged · ${label}`,rows,cols:AP_COLS,sortKey:'days_since_first_approval',sortDir:-1});
+  const by=f=>prs.filter(f);
+  const ready=by(r=>r.merge_state==='CLEAN'||r.merge_state==='HAS_HOOKS');
+  const blocked=by(r=>r.merge_state==='BLOCKED');
+  const conflicts=by(r=>r.merge_state==='DIRTY'||r.merge_state==='BEHIND');
+  const ciStuck=by(r=>['PENDING','EXPECTED','FAILURE','ERROR'].includes(r.ci_status));
+  const stale=by(r=>(r.days_since_first_approval||0)>=30);
+  const authors=new Set(prs.map(r=>r.author));
+  const tiles=[
+    ['Approved, not merged',prs,`${authors.size} author${authors.size===1?'':'s'}`],
+    ['Ready to merge',ready,'approved, CI green, no conflicts'],
+    ['Blocked',blocked,'required checks or reviews outstanding'],
+    ['Conflicts / behind',conflicts,'need a rebase'],
+    ['CI pending or failing',ciStuck,`${by(r=>r.ci_status==='FAILURE'||r.ci_status==='ERROR').length} failing`],
+    ['Waiting 30+ days',stale,'since first approval'],
+  ];
+  const row=document.getElementById('ap-kpi-row');
+  row.innerHTML=tiles.map(([l,rs,sub])=>`<div class="stat-tile" ${drillAttr(()=>drill(l,rs))}><div class="label">${esc(l)}</div><div class="value">${rs.length}</div><div class="delta delta-neutral">${esc(sub)}</div></div>`).join('');
+  bindDrills(row);
+
+  const prEl=document.getElementById('ap-table');
+  const drawPRs=()=>apTable(prEl,prs,AP_COLS,apSort.prs,drawPRs);
+  drawPRs();
+
+  const agg={};
+  for(const r of prs){const a=agg[r.author]||(agg[r.author]={author:r.author,count:0,ready:0,blocked:0,oldest:0,prs:[]});
+    a.count++;a.prs.push(r);a.oldest=Math.max(a.oldest,r.days_since_first_approval||0);
+    if(ready.includes(r))a.ready++;else if(blocked.includes(r)||conflicts.includes(r))a.blocked++;}
+  const authEl=document.getElementById('ap-author-table');
+  const drawAuthors=()=>apTable(authEl,Object.values(agg),AP_AUTHOR_COLS,apSort.authors,drawAuthors);
+  drawAuthors();
+}
+
+/* ---------- Strategic Goals view ---------- */
+const STRAT_TAB='__strategy';
+let stratMode='prs';
+const isDoneStatus=s=>!!(s&&s.includes('Done'));
+function sprintWindows(pn){
+  const sp=DATA.projects[pn]?.sprints||{};
+  return Object.keys(sp).sort().map(sn=>{const s=sp[sn];const start=new Date(s.start_date+'T00:00:00');const end=new Date(start);end.setDate(end.getDate()+(s.duration||14));return{sn,start,end}});
+}
+function sprintOf(iso,wins){if(!iso)return null;const d=new Date(iso);const w=wins.find(w=>d>=w.start&&d<w.end);return w?w.sn:null}
+// One row per issue (latest sprint it appeared in) and per PR, tagged with its goal assignment.
+function collectWork(){
+  const A=DATA.strategy.assignments||{},rows=[],doneBySprint={};
+  const tag=r=>{const a=A[r.key]||['unmapped',null,'not classified yet'];r.bucket=a[0];r.ws=a[1];r.how=a[2];return r};
+  for(const [pn,proj] of Object.entries(DATA.projects)){
+    const wins=sprintWindows(pn),issues=new Map();doneBySprint[pn]={};
+    for(const sn of Object.keys(proj.sprints).sort()){
+      const s=proj.sprints[sn];doneBySprint[pn][sn]=[];
+      for(const it of (s.items||s.items_live||[])){
+        if(it.type==='PullRequest')continue; // PRs are counted from the PR list
+        const key=it.url||`draft:${pn}:${it.title||''}`;
+        const row=tag({...it,key,project:pn,kind:it.type==='DraftIssue'?'Draft':'Issue',sprint:sn,done:isDoneStatus(it.status)});
+        if(row.done)doneBySprint[pn][sn].push(row);
+        issues.set(key,row);
+      }
+    }
+    // Issues closed as completed in tracked repos that never reached a sprint on the board.
+    for(const it of (proj.offboard_issues||[])){
+      if(issues.has(it.url))continue;
+      const sn=sprintOf(it.closed_at,wins);
+      const row=tag({...it,key:it.url,project:pn,kind:'Issue (off board)',status:'Closed',sprint:sn,done:true});
+      if(sn&&doneBySprint[pn][sn])doneBySprint[pn][sn].push(row);
+      issues.set(it.url,row);
+    }
+    rows.push(...issues.values());
+    const seen=new Set();
+    for(const s of Object.values(proj.pr_metrics?.sprints||{}))for(const pr of (s.prs||[])){
+      if(!pr.url||seen.has(pr.url))continue;seen.add(pr.url);
+      rows.push(tag({...pr,key:pr.url,project:pn,kind:'PR',
+        status:pr.merged_at?'Merged':pr.is_draft&&pr.state==='OPEN'?'Draft':(pr.state||'').toLowerCase(),
+        sprint:sprintOf(pr.merged_at||pr.created_at,wins),done:!!pr.merged_at,assignees:[pr.author]}));
+    }
+  }
+  return{rows,doneBySprint};
+}
+
+function renderStrategy(){
+  for(const k in DRILLS)delete DRILLS[k];
+  Object.keys(charts).forEach(dc);
+  const c=gc(),S=DATA.strategy,root=document.getElementById('strategy-view');
+  const css=getComputedStyle(document.querySelector('.viz-root'));
+  const scope=new Set(S.scope_projects||[]);
+  const {rows:all,doneBySprint}=collectWork();
+  const work=all.filter(r=>scope.has(r.project));
+  const today=new Date();today.setHours(0,0,0,0);
+  const pn0=(S.scope_projects||[])[0];
+  const wins=sprintWindows(pn0).filter(w=>w.start<=today);
+  const sprintLabels=wins.map(w=>w.sn);
+  const currentSprint=wins.find(w=>today>=w.start&&today<w.end)?.sn;
+  const recent=new Set(sprintLabels.slice(-2));
+
+  // Fixed categorical order: goal i -> --series-(i+1). Neutrals for non-goal buckets.
+  const goalColor={},goalVar={};
+  S.goals.forEach((g,i)=>{goalVar[g.id]=`var(--series-${i+1})`;goalColor[g.id]=c.series[i]});
+  const wsIndex={};S.goals.forEach(g=>g.workstreams.forEach(w=>wsIndex[w.id]={...w,goal:g}));
+  const bucketTitle=b=>S.goals.find(g=>g.id===b)?.title||S.buckets[b]?.title||b;
+  const where=r=>r.ws&&wsIndex[r.ws]?`${r.bucket.replace('PD-','')} · ${wsIndex[r.ws].title}`:bucketTitle(r.bucket);
+  const WORK_COLS=[
+    {key:'kind',label:'Type'},
+    {key:'number',label:'#',mono:true,sort:r=>r.number,text:r=>r.number?`${r.repo||''}#${r.number}`:'draft',html:r=>linkCell(r,r.number?`${r.repo||''}#${r.number}`:'draft')},
+    {key:'title',label:'Title',html:r=>linkCell(r,r.title||'(untitled)')},
+    {key:'status',label:'Status',html:r=>`<span class="pill">${esc(r.status||'None')}</span>`,text:r=>r.status||'None'},
+    {key:'sprint',label:'Sprint',text:r=>r.sprint||''},
+    {key:'assignees',label:'People',text:r=>(r.assignees||[]).join(', ')},
+    {key:'where',label:'Mapped to',text:where},
+    {key:'how',label:'Matched by',text:r=>r.how||''},
+  ];
+  const NOTE='Mapped automatically from titles, repos and labels (see “Matched by”). To correct a row, add its URL to “overrides” in strategy.json.';
+  const drill=(title,rows,note=NOTE)=>openDrill({title:`Strategic Goals · ${title}`,rows,cols:WORK_COLS,note,sortKey:'sprint',sortDir:-1});
+
+  const stats=rows=>{
+    const is=rows.filter(r=>r.kind!=='PR'),prs=rows.filter(r=>r.kind==='PR');
+    return{issues:is.length,done:is.filter(r=>r.done).length,merged:prs.filter(r=>r.merged_at).length,
+      open:prs.filter(r=>!r.merged_at&&r.state==='OPEN').length,n:rows.length,
+      recentDone:rows.some(r=>r.done&&recent.has(r.sprint)),last:rows.map(r=>r.sprint).filter(Boolean).sort().pop()};
+  };
+  const inBucket=b=>work.filter(r=>r.bucket===b);
+  const inWs=id=>work.filter(r=>r.ws===id);
+  const totalMerged=work.filter(r=>r.kind==='PR'&&r.merged_at).length||1;
+  const range=sprintLabels.length?`${sprintLabels[0]}–${sprintLabels[sprintLabels.length-1]}`:'';
+
+  // Header + KPI tiles
+  let h=`<div class="strat-head"><h2>Strategic Goals · ${esc(S.period||'')}</h2>
+    <p>Engineering work in ${esc([...scope].join(', '))} (${esc(range)}${currentSprint?', current sprint in progress':''}) mapped to the PM roadmap goals.
+    Counts cover issues on the sprint board and PRs opened in the window. Business KPIs (usage, customers, revenue) are tracked by Product and aren’t shown here.</p></div>`;
+  h+='<div class="kpi-row">';
+  for(const g of S.goals){
+    const st=stats(inBucket(g.id)),pct=st.issues?Math.round(st.done/st.issues*100):0;
+    h+=`<div class="stat-tile" ${drillAttr(()=>drill(`${g.id} ${g.title}`,inBucket(g.id)))}>
+      <div class="goal-name"><span class="goal-swatch" style="background:${goalVar[g.id]}"></span>${esc(g.title)}</div>
+      <div class="value">${st.merged}<span class="unit">PRs merged</span></div>
+      <div class="delta delta-neutral">${st.done} of ${st.issues} issues done · ${Math.round(st.merged/totalMerged*100)}% of merged PRs</div>
+      <div class="kpi-progress"><div class="kpi-progress-fill" style="width:${pct}%;background:${goalVar[g.id]}"></div></div></div>`;
+  }
+  for(const b of ['sustaining','unmapped']){
+    const st=stats(inBucket(b));
+    h+=`<div class="stat-tile" ${drillAttr(()=>drill(bucketTitle(b),inBucket(b),S.buckets[b].summary+' '+NOTE))}>
+      <div class="goal-name">${esc(bucketTitle(b))}</div>
+      <div class="value">${st.merged}<span class="unit">PRs merged</span></div>
+      <div class="delta delta-neutral">${st.done} of ${st.issues} issues done · ${Math.round(st.merged/totalMerged*100)}% of merged PRs</div></div>`;
+  }
+  h+='</div><p class="drill-hint">Click any tile, bar or row to see the issues and PRs behind it.</p>';
+
+  // Effort mix chart
+  h+=`<div class="chart-grid full"><div class="chart-card"><h2>Where engineering effort went</h2>
+    <p class="subtitle">Per sprint, by goal. Sustaining = deps, security fixes, CI, QE, bugs, refactors.</p>
+    <div class="card-tabs" id="strat-mode-tabs"><button class="card-tab${stratMode==='prs'?' active':''}" data-mode="prs">Merged PRs</button><button class="card-tab${stratMode==='issues'?' active':''}" data-mode="issues">Done issues</button></div>
+    <div class="chart-wrap"><canvas id="chart-strat-mix" height="280"></canvas></div><div class="legend" id="legend-strat-mix"></div></div></div>`;
+
+  // Gaps: "Now" roadmap items with no activity
+  const gaps=S.goals.flatMap(g=>g.workstreams.filter(w=>w.horizon==='now'&&!inWs(w.id).length).map(w=>({g,w})));
+  if(gaps.length){
+    h+=`<div class="chart-grid full"><div class="chart-card"><h2>“Now” roadmap items with no matching engineering work</h2>
+      <p class="subtitle">No issues or PRs in ${esc(range)} matched these. They may be tracked outside the sprint board (e.g. Jira), named differently, or not started.</p>
+      <ul class="gap-list">${gaps.map(({g,w})=>`<li><span class="gid"><span class="goal-swatch" style="background:${goalVar[g.id]}"></span>${esc(g.id.replace('PD-',''))}</span><span>${esc(w.title)} <span class="ws-sub" style="display:inline">· ${esc(w.area)}</span></span></li>`).join('')}</ul></div></div>`;
+  }
+
+  // Per-goal workstream tables
+  const HZ={now:'Now',near:'Near',future:'Future',ongoing:'Ongoing'};
+  const statusCell=st=>!st.n?'<span class="ws-status none">○ No activity</span>':st.recentDone?'<span class="ws-status">● Shipping</span>':'<span class="ws-status">◐ In flight</span>';
+  for(const g of S.goals){
+    const st=stats(inBucket(g.id));
+    h+=`<div class="chart-grid full"><div class="chart-card"><h2><span class="goal-swatch" style="background:${goalVar[g.id]}"></span>${esc(g.id)} · ${esc(g.title)}</h2>
+      <p class="subtitle">${esc(g.summary)}</p><div class="ws-table-wrap"><table class="data-table ws-table"><thead><tr>
+      <th>Workstream</th><th>Horizon</th><th>Issues done</th><th>PRs merged</th><th>Open PRs</th><th>Last activity</th><th>Status</th></tr></thead><tbody>`;
+    const wsRows=g.workstreams.map(w=>({w,rows:inWs(w.id)}));
+    const loose=inBucket(g.id).filter(r=>!r.ws);
+    if(loose.length)wsRows.push({w:{id:null,title:'Tagged to goal, no workstream',area:'Project field or override',horizon:''},rows:loose});
+    for(const {w,rows} of wsRows){
+      const s=stats(rows);
+      const attrs=s.n?drillAttr(()=>drill(`${g.id} · ${w.title}`,rows)):'';
+      h+=`<tr ${attrs}><td><span style="font-weight:500">${esc(w.title)}</span><span class="ws-sub">${esc(w.area)}${w.roadmap?' — '+esc(w.roadmap.join(' · ')):''}</span></td>
+        <td>${w.horizon?`<span class="hz${w.horizon==='now'?' hz-now':''}">${HZ[w.horizon]||esc(w.horizon)}</span>`:''}</td>
+        <td class="mono">${s.issues?`${s.done} / ${s.issues}`:'–'}</td><td class="mono">${s.merged||'–'}</td><td class="mono">${s.open||'–'}</td>
+        <td>${esc(s.last||'–')}</td><td>${statusCell(s)}</td></tr>`;
+    }
+    h+=`</tbody></table></div><p class="subtitle" style="margin:12px 0 0">${st.done} of ${st.issues} issues done, ${st.merged} PRs merged across this goal.</p></div></div>`;
+  }
+
+  // Out-of-scope projects (e.g. Kaiden)
+  const oos=all.filter(r=>r.bucket==='out_of_scope');
+  if(oos.length){
+    const byProj={};oos.forEach(r=>(byProj[r.project]=byProj[r.project]||[]).push(r));
+    h+=`<div class="chart-grid full"><div class="chart-card"><h2>${esc(S.buckets.out_of_scope.title)}</h2><p class="subtitle">${esc(S.buckets.out_of_scope.summary)}</p>
+      <table class="data-table"><thead><tr><th>Project</th><th>Issues done</th><th>PRs merged</th></tr></thead><tbody>${
+      Object.entries(byProj).map(([pn,rows])=>{const s=stats(rows);return`<tr ${drillAttr(()=>drill(`${pn} (no PM goals)`,rows,'This project has no goals in the shared PM decks yet.'))}><td style="font-weight:500">${esc(pn)}</td><td class="mono">${s.done} / ${s.issues}</td><td class="mono">${s.merged}</td></tr>`}).join('')
+      }</tbody></table></div></div>`;
+  }
+  h+=`<p class="strat-note">How mapping works: each issue/PR is checked against rules in <code>strategy.json</code>: manual override → GitHub Project “Strategic Goal” field → bots and maintenance keywords → workstream title keywords → workstream repos/labels → general maintenance → otherwise “Not mapped”. Adding a “Strategic Goal” single-select field to the GitHub Projects makes this exact.</p>`;
+  root.innerHTML=h;
+  bindDrills(root);
+
+  // Chart
+  const buckets=[...S.goals.map(g=>g.id),'sustaining','unmapped'];
+  const colorOf=b=>goalColor[b]||(b==='sustaining'?c.muted:css.getPropertyValue('--deemph').trim());
+  const labelOf=b=>b.startsWith('PD-')?`${b.replace('PD-','')} ${bucketTitle(b)}`:bucketTitle(b);
+  const rowsFor=(b,sn)=>stratMode==='prs'
+    ?work.filter(r=>r.kind==='PR'&&r.merged_at&&r.sprint===sn&&r.bucket===b)
+    :[...scope].flatMap(pn=>(doneBySprint[pn]?.[sn]||[]).filter(r=>r.bucket===b));
+  const labels=sprintLabels.map(sn=>sn===currentSprint?`${sn} (current)`:sn);
+  charts['chart-strat-mix']=new Chart(document.getElementById('chart-strat-mix'),{type:'bar',
+    data:{labels,datasets:buckets.map(b=>({label:labelOf(b),data:sprintLabels.map(sn=>rowsFor(b,sn).length),backgroundColor:colorOf(b),borderColor:c.surface,borderWidth:{top:2},borderSkipped:'bottom',barThickness:36}))},
+    options:{...dOpts(c),...clickOpts((di,i)=>{const b=buckets[di],sn=sprintLabels[i];drill(`${sn} · ${labelOf(b)} · ${stratMode==='prs'?'Merged PRs':'Done issues'}`,rowsFor(b,sn))}),
+      plugins:{...dOpts(c).plugins,tooltip:{...dOpts(c).plugins.tooltip,mode:'index',callbacks:{footer:items=>`Total: ${items.reduce((a,x)=>a+x.parsed.y,0)}`}}},
+      scales:{...dOpts(c).scales,x:{...dOpts(c).scales.x,stacked:true},y:{...dOpts(c).scales.y,stacked:true,title:{display:true,text:stratMode==='prs'?'Merged PRs':'Done issues',color:c.muted}}}}});
+  ml('legend-strat-mix',buckets.map(b=>({color:colorOf(b),label:labelOf(b)})));
+  document.getElementById('strat-mode-tabs').addEventListener('click',e=>{const b=e.target.closest('.card-tab');if(!b||b.dataset.mode===stratMode)return;stratMode=b.dataset.mode;renderStrategy()});
 }
 
 async function loadData(){
@@ -723,7 +1039,8 @@ async function loadData(){
     const r=await fetch('sprint_data.json?v='+Date.now(),{cache:'no-store'});
     DATA=await r.json();
     const pn=Object.keys(DATA.projects);
-    document.getElementById('project-tabs').innerHTML=pn.map(n=>`<button class="project-tab" data-project="${n}" onclick="selectProject('${n}')">${n}</button>`).join('');
+    document.getElementById('project-tabs').innerHTML=pn.map(n=>`<button class="project-tab" data-project="${n}" onclick="selectProject('${n}')">${n}</button>`).join('')
+      +(DATA.strategy?`<button class="project-tab" data-project="${STRAT_TAB}" onclick="selectProject('${STRAT_TAB}')">Strategic Goals</button>`:'');
     selectProject(pn[0]);
   }catch(e){
     document.getElementById('app').innerHTML=`<div style="padding:40px;text-align:center;color:var(--text-muted)"><p>Could not load sprint_data.json</p><p style="font-size:13px;margin-top:8px">Run <code>python3 fetch_data.py</code> first.</p></div>`;
@@ -756,13 +1073,13 @@ document.querySelectorAll('.section-nav a').forEach(a=>{
     }
   });
 });
-const secIds=['sec-overview','sec-capacity','sec-contributors','sec-pr'];
+const secIds=['sec-overview','sec-capacity','sec-contributors','sec-pr','sec-approved'];
 window.addEventListener('scroll',()=>{
   const navH=document.getElementById('section-nav').offsetHeight+16;
   let active='sec-overview';
   for(const id of secIds){
     const el=document.getElementById(id);
-    if(el&&el.offsetTop-navH<=window.scrollY) active=id;
+    if(el&&el.offsetParent&&el.offsetTop-navH<=window.scrollY) active=id;
   }
   document.querySelectorAll('.section-nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+active));
 },{passive:true});

@@ -1,0 +1,571 @@
+{
+  "_about": "Public-safe strategic goals used by the dashboard's Strategy view. Engineering scope only: no business KPIs, customer numbers or PM status notes (those stay in the gitignored goals.json). Patterns are case-insensitive regexes matched against item/PR titles. Edit 'overrides' to correct a single item: key = issue/PR URL, value = workstream id, 'sustaining' or 'unmapped'.",
+  "period": "H2 CY26",
+  "scope_projects": [
+    "Podman Desktop"
+  ],
+  "goals": [
+    {
+      "id": "PD-G1",
+      "title": "Own the local container experience",
+      "summary": "Best open source desktop tool for local container workflows across a fragmented runtime market: multiple runtimes, modern UX, onboarding and inspection flows, fleet management, community growth.",
+      "match_priority": 3,
+      "workstreams": [
+        {
+          "id": "g1-wslc",
+          "area": "Runtimes",
+          "title": "Initial support for WSL.C",
+          "horizon": "now",
+          "match": {
+            "patterns": [
+              "\\bwsl\\s*\\.?\\s*c\\b",
+              "wslc",
+              "wsl containers"
+            ],
+            "repos": [
+              "wslc"
+            ]
+          }
+        },
+        {
+          "id": "g1-apple",
+          "area": "Runtimes",
+          "title": "Hardened support of Apple Containers",
+          "horizon": "near",
+          "match": {
+            "patterns": [
+              "apple[ -]?containers?"
+            ],
+            "repos": [
+              "extension-apple-container"
+            ],
+            "domains": [
+              "apple-container"
+            ]
+          }
+        },
+        {
+          "id": "g1-docker",
+          "area": "Runtimes",
+          "title": "Hardened support for Docker",
+          "horizon": "near",
+          "match": {
+            "patterns": [
+              "\\bdocker\\b"
+            ]
+          }
+        },
+        {
+          "id": "g1-wsl-ubuntu",
+          "area": "Runtimes",
+          "title": "Better onboarding from Ubuntu in WSL",
+          "horizon": "future",
+          "match": {
+            "patterns": [
+              "ubuntu.*\\bwsl\\b",
+              "\\bwsl\\b.*ubuntu"
+            ]
+          }
+        },
+        {
+          "id": "g1-multiruntime",
+          "area": "UX",
+          "title": "Multi container runtime UX & runtime detection",
+          "horizon": "now",
+          "match": {
+            "patterns": [
+              "multi[- ]?(container )?(runtime|engine)",
+              "multiple (container )?(runtimes|engines|environments)",
+              "environment (filter|column)",
+              "other container runtimes",
+              "detect(ion|s)? .*runtime",
+              "\\blima\\b"
+            ],
+            "repos": [
+              "extension-lima"
+            ]
+          }
+        },
+        {
+          "id": "g1-dashboard",
+          "area": "UX",
+          "title": "Dashboard revamp",
+          "horizon": "now",
+          "match": {
+            "patterns": [
+              "(?<!kubernetes )(?<!kubernetes-)\\bdashboard\\b",
+              "learning center",
+              "system overview"
+            ],
+            "sprint_goals": [
+              "Dashboard"
+            ]
+          }
+        },
+        {
+          "id": "g1-navbar",
+          "area": "UX",
+          "title": "Navigation bar improvements",
+          "horizon": "now",
+          "match": {
+            "patterns": [
+              "nav(igation)?[ -]?bar",
+              "global navigation"
+            ]
+          }
+        },
+        {
+          "id": "g1-tabs",
+          "area": "UX",
+          "title": "Tab based UI",
+          "horizon": "near",
+          "match": {
+            "patterns": [
+              "tabs?[- ]based",
+              "\\btabs? ui\\b",
+              "\\btabbed\\b"
+            ]
+          }
+        },
+        {
+          "id": "g1-logs",
+          "area": "UX",
+          "title": "Improve logs screens",
+          "horizon": "near",
+          "match": {
+            "patterns": [
+              "\\blogs? (screen|page|view|viewer|tab)"
+            ]
+          }
+        },
+        {
+          "id": "g1-cli",
+          "area": "UX",
+          "title": "Integrated CLI",
+          "horizon": "future",
+          "match": {
+            "patterns": [
+              "integrated (cli|terminal)"
+            ]
+          }
+        },
+        {
+          "id": "g1-podman6",
+          "area": "Podman engine & fleet",
+          "title": "Podman 6 support & capabilities",
+          "horizon": "now",
+          "match": {
+            "patterns": [
+              "podman\\s*v?6\\b"
+            ]
+          }
+        },
+        {
+          "id": "g1-admin",
+          "area": "Podman engine & fleet",
+          "title": "Admin Console foundations",
+          "horizon": "near",
+          "match": {
+            "patterns": [
+              "admin console",
+              "\\bfleet\\b"
+            ]
+          }
+        },
+        {
+          "id": "g1-onboarding",
+          "area": "UX",
+          "title": "Onboarding & inspection flows",
+          "horizon": "ongoing",
+          "match": {
+            "patterns": [
+              "onboarding",
+              "welcome screen",
+              "first[- ]run"
+            ]
+          }
+        },
+        {
+          "id": "g1-ux-modern",
+          "area": "UX",
+          "title": "UX modernization & accessibility",
+          "horizon": "ongoing",
+          "match": {
+            "patterns": [
+              "\\bwcag\\b",
+              "\\ba11y\\b",
+              "accessib",
+              "\\baria\\b",
+              "keyboard",
+              "^button:",
+              "ux redesign",
+              "status ?bar",
+              "tooltip",
+              "\\bmodals?\\b",
+              "\\bdialogs?\\b",
+              "color tokens",
+              "\\bbutton\\b"
+            ],
+            "domains": [
+              "ui-components"
+            ]
+          }
+        },
+        {
+          "id": "g1-community",
+          "area": "Community",
+          "title": "Community blog posts",
+          "horizon": "now",
+          "match": {
+            "patterns": [
+              "\\bblog\\b"
+            ]
+          }
+        },
+        {
+          "id": "g1-k8s-tooling",
+          "area": "Runtimes",
+          "title": "Other container & Kubernetes tooling",
+          "horizon": "ongoing",
+          "match": {
+            "repos": [
+              "extension-minikube",
+              "extension-kind",
+              "extension-podman-quadlet",
+              "extension-kubernetes-dashboard",
+              "extension-kubernetes-contexts",
+              "extension-pack-kubernetes",
+              "extension-kreate",
+              "extension-bootc",
+              "extension-layers-explorer",
+              "minc-extension"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "PD-G2",
+      "title": "Become the trusted companion to coding agents",
+      "summary": "The tool developers rely on to run, inspect, validate and understand agent-generated workloads: safe container execution, deep visibility, MCP enablement, Skills for coding agents, agent-first UX.",
+      "match_priority": 1,
+      "workstreams": [
+        {
+          "id": "g2-skills",
+          "area": "Skills",
+          "title": "Skills for coding agents",
+          "horizon": "now",
+          "roadmap": [
+            "Now: best practices, marketplace distribution, install from Podman Desktop",
+            "Near: deploy to Kubernetes, migrate from Docker/Compose, pods, quadlets"
+          ],
+          "match": {
+            "patterns": [
+              "npx skills",
+              "skills? (for|in) (the )?podman",
+              "skills? market",
+              "skills related content",
+              "list of skills for podman"
+            ],
+            "repos": [
+              "agent-skills",
+              "extension-agent-skills"
+            ]
+          }
+        },
+        {
+          "id": "g2-mcp",
+          "area": "MCP server",
+          "title": "Podman Desktop MCP server",
+          "horizon": "now",
+          "roadmap": [
+            "Now: install from Podman Desktop, list-runtime-resources",
+            "Near: open-in-podman-desktop, run-artifact-in-container",
+            "Future: inspect-container, debug-container-failure"
+          ],
+          "match": {
+            "patterns": [
+              "\\bmcp\\b"
+            ]
+          }
+        },
+        {
+          "id": "g2-ax",
+          "area": "Agent experience",
+          "title": "POC: agent-generated workbench in Podman Desktop",
+          "horizon": "near",
+          "match": {
+            "patterns": [
+              "workbench",
+              "agent[- ]generated",
+              "agent experience"
+            ]
+          }
+        },
+        {
+          "id": "g2-ai-assist",
+          "area": "AI assistance",
+          "title": "Integrated contextual AI assistance",
+          "horizon": "future",
+          "match": {
+            "patterns": [
+              "ai assist",
+              "contextual assist",
+              "lightspeed"
+            ],
+            "repos": [
+              "podman-desktop-redhat-lightspeed-ext"
+            ]
+          }
+        },
+        {
+          "id": "g2-ai-lab",
+          "area": "AI assistance",
+          "title": "AI Lab refresh",
+          "horizon": "ongoing",
+          "match": {
+            "patterns": [
+              "ai[- ]lab"
+            ],
+            "repos": [
+              "podman-desktop-extension-ai-lab"
+            ]
+          }
+        },
+        {
+          "id": "g2-outreach",
+          "area": "Outreach",
+          "title": "Blog posts & presentations on agents",
+          "horizon": "now",
+          "match": {
+            "patterns": [
+              "blog.*\\b(agents?|ai|mcp)\\b",
+              "\\b(agents?|mcp)\\b.*blog"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "PD-G3",
+      "title": "Enterprise and ecosystem growth",
+      "summary": "Detail taken from the Red Hat build of Podman Desktop H2 objectives: internal product maturity, enterprise appeal, product discovery and integrations.",
+      "match_priority": 2,
+      "workstreams": [
+        {
+          "id": "g3-hermetic",
+          "area": "Product maturity",
+          "title": "Hermetic builds",
+          "horizon": "now",
+          "match": {
+            "patterns": [
+              "hermetic",
+              "konflux"
+            ]
+          }
+        },
+        {
+          "id": "g3-bfs",
+          "area": "Product maturity",
+          "title": "Build from source compliance",
+          "horizon": "now",
+          "match": {
+            "patterns": [
+              "build[- ]from[- ]source"
+            ]
+          }
+        },
+        {
+          "id": "g3-testing",
+          "area": "Product maturity",
+          "title": "Testing automation for the Red Hat build",
+          "horizon": "now",
+          "match": {
+            "patterns": [
+              "(rhbpd|red hat build).*(e2e|test|automat)",
+              "(e2e|test|automat).*(rhbpd|red hat build)",
+              "automate .*internal ci"
+            ]
+          }
+        },
+        {
+          "id": "g3-mdm",
+          "area": "Enterprise appeal",
+          "title": "Managed configuration (MDM)",
+          "horizon": "now",
+          "match": {
+            "patterns": [
+              "managed[- ]?(config|configuration|preference|by)",
+              "\\bmdm\\b",
+              "intune",
+              "\\.plist",
+              "enterprise deployment",
+              "air[- ]?gapped"
+            ]
+          }
+        },
+        {
+          "id": "g3-fips",
+          "area": "Enterprise appeal",
+          "title": "FIPS / STIG assessment",
+          "horizon": "near",
+          "match": {
+            "patterns": [
+              "\\bfips\\b",
+              "\\bstig\\b"
+            ]
+          }
+        },
+        {
+          "id": "g3-upgrades",
+          "area": "Enterprise appeal",
+          "title": "In-app upgrades",
+          "horizon": "now",
+          "match": {
+            "patterns": [
+              "in[- ]app (upgrade|update)",
+              "app ?update",
+              "no longer updates"
+            ]
+          }
+        },
+        {
+          "id": "g3-auth",
+          "area": "Product discovery",
+          "title": "Authentication & Red Hat sign-in",
+          "horizon": "now",
+          "match": {
+            "patterns": [
+              "\\bsso\\b",
+              "sign(ing)?[- ]?in",
+              "authenticat",
+              "red hat account",
+              "subscription"
+            ],
+            "repos": [
+              "podman-desktop-redhat-account-ext"
+            ]
+          }
+        },
+        {
+          "id": "g3-catalog",
+          "area": "UX improvements",
+          "title": "Extension catalog & updates",
+          "horizon": "now",
+          "match": {
+            "patterns": [
+              "\\bcatalog\\b",
+              "extensions? (update|upgrade|ux)",
+              "update extensions?",
+              "bundled extension",
+              "auto[- ]?update",
+              "\\bextensions?\\b.*\\b(install|overrid|bundled|pre-installed)",
+              "overriding",
+              "/extend page"
+            ],
+            "repos": [
+              "podman-desktop-catalog"
+            ]
+          }
+        },
+        {
+          "id": "g3-integrations",
+          "area": "Product discovery",
+          "title": "Red Hat product integrations",
+          "horizon": "ongoing",
+          "match": {
+            "patterns": [
+              "openshift local",
+              "\\bcrc\\b",
+              "\\brhel\\b",
+              "hummingbird",
+              "developer sandbox"
+            ],
+            "repos": [
+              "crc-extension",
+              "podman-desktop-rhel-ext",
+              "podman-desktop-hummingbird-ext",
+              "podman-desktop-sandbox-ext"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sustaining": {
+    "title": "Sustaining work",
+    "summary": "Dependency updates, security fixes, CI, QE, release testing, bug fixes, refactoring and docs. Necessary, but not tied to a roadmap item.",
+    "strong_patterns": [
+      "\\(deps(-dev)?\\)",
+      "\\bbump\\b",
+      "dependabot",
+      "renovate",
+      "eslint",
+      "\\bbiome\\b",
+      "ghsa-",
+      "\\bcve\\b",
+      "lockfile",
+      "\\bdedupe\\b",
+      "\\belectron \\d+",
+      "\\bundici\\b",
+      "release testing",
+      "testing of .*(release|respin|\\d+\\.\\d+)",
+      "release image",
+      "^release\\b",
+      "qe on duty",
+      "feedback channel",
+      "token rotation",
+      "secret",
+      "mcp-testing",
+      "report portal",
+      "\\bmapt\\b",
+      "nightly",
+      "pipeline",
+      "\\bci\\b",
+      "release notes",
+      "^podman desktop release",
+      "triage",
+      "monitoring",
+      "\\bcmdb\\b",
+      "github actions?",
+      "\\bworkflows?\\b",
+      "website",
+      "docusaurus",
+      "code coverage",
+      "\\bwip\\b"
+    ],
+    "weak_patterns": [
+      "^(fix|test|tests|refactor|chore|docs|doc|ci|style|perf|build)(\\(|:)",
+      "\\be2e\\b",
+      "\\btests?\\b",
+      "\\bbug\\b",
+      "\\bregression\\b",
+      "refactor",
+      "documentation",
+      "\\bdocs?\\b",
+      "deprecat",
+      "migrate",
+      "\\bskills?\\b",
+      "agents?\\.md",
+      "\\bai[- ](based|powered|assisted|code review|model|tools?)\\b"
+    ],
+    "sprint_goals": [
+      "QE",
+      "Bug Fix",
+      "Technical Debt",
+      "Documentation"
+    ],
+    "repos": [
+      "gh-extensions-actions",
+      "eslint-config",
+      "eslint-plugin",
+      "extension-template-full",
+      "extension-template-minimal",
+      "extension-template-webview",
+      "tool-release-notes",
+      "podman-install",
+      "e2e"
+    ]
+  },
+  "overrides": {}
+}

@@ -183,6 +183,7 @@ def fetch_github_project(token, org, project_number):
             sprint_goal = None
             story_points = None
             priority = None
+            strategic_goal = None
 
             for fv in node.get("fieldValues", {}).get("nodes", []):
                 field_name = fv.get("field", {}).get("name", "")
@@ -196,6 +197,8 @@ def fetch_github_project(token, org, project_number):
                     story_points = fv.get("number")
                 elif field_name == "Priority":
                     priority = fv.get("name")
+                elif field_name == "Strategic Goal":
+                    strategic_goal = fv.get("name")
 
             if sprint_name in target_names:
                 content = node.get("content", {})
@@ -206,6 +209,7 @@ def fetch_github_project(token, org, project_number):
                         "sprint_goal": sprint_goal,
                         "story_points": story_points,
                         "priority": priority,
+                        "strategic_goal": strategic_goal,
                         "title": content.get("title"),
                         "number": content.get("number"),
                         "state": content.get("state"),
@@ -285,12 +289,51 @@ def fetch_github_project(token, org, project_number):
                     "priority": i["priority"],
                     "points": i["story_points"],
                     "assignees": i["assignees"],
+                    **({"strategic_goal": i["strategic_goal"]} if i["strategic_goal"] else {}),
                 }
                 for i in si
             ],
         }
 
     return sprint_summaries, upcoming_sprints
+
+
+def fetch_offboard_closed_issues(token, org, repo, since, board_urls):
+    """Issues closed as completed since `since` that aren't in any fetched sprint.
+
+    Teams don't always put every issue on the sprint board; this captures that
+    delivered work so it isn't invisible. Uses REST so it also works without a
+    token for public repos (60 requests/hour).
+    """
+    headers = {"Accept": "application/vnd.github+json", "User-Agent": "sprint-dashboard"}
+    if token:
+        headers["Authorization"] = f"bearer {token}"
+    out, page = [], 1
+    while True:
+        qs = urllib.parse.urlencode({"state": "closed", "since": f"{since}T00:00:00Z", "per_page": 100, "page": page})
+        req = urllib.request.Request(f"https://api.github.com/repos/{org}/{repo}/issues?{qs}", headers=headers)
+        batch = json.loads(urllib.request.urlopen(req, context=SSL_CTX).read())
+        for i in batch:
+            if "pull_request" in i or i.get("state_reason") != "completed":
+                continue
+            if not i.get("closed_at") or i["closed_at"][:10] < since or i["html_url"] in board_urls:
+                continue
+            out.append({
+                "number": i["number"],
+                "title": i["title"],
+                "repo": repo,
+                "url": i["html_url"],
+                "type": "Issue",
+                "state": "CLOSED",
+                "created_at": i["created_at"],
+                "closed_at": i["closed_at"],
+                "assignees": [a["login"] for a in i.get("assignees") or []],
+                "labels": [l["name"] for l in i.get("labels") or []],
+            })
+        if len(batch) < 100:
+            break
+        page += 1
+    return out
 
 
 def is_black(bg):
@@ -948,6 +991,36 @@ def main():
             "sprints": all_sprint_data[name],
             "pr_metrics": pr_metrics,
         }
+        # Optional: repos whose closed issues often never reach the sprint board.
+        if proj.get("issue_repos"):
+            board_urls = {
+                i["url"] for s in all_sprint_data[name].values()
+                for i in s.get("items", []) if i.get("url")
+            }
+            since = min(s["start_date"] for s in all_sprint_data[name].values())
+            offboard = []
+            for repo in proj["issue_repos"]:
+                print(f"Fetching issues closed outside sprints in {org}/{repo}...")
+                offboard += fetch_offboard_closed_issues(token, org, repo, since, board_urls)
+            print(f"  Found {len(offboard)} closed issues not on the sprint board")
+            all_project_data[name]["offboard_issues"] = offboard
+        # Optional: open PRs that are approved but not yet merged (live snapshot).
+        if proj.get("approved_pr_repos"):
+            from approved_unmerged_prs import fetch_approved_unmerged
+            approved = []
+            for repo in proj["approved_pr_repos"]:
+                print(f"Fetching approved, unmerged PRs in {org}/{repo}...")
+                try:
+                    approved += fetch_approved_unmerged(token, f"{org}/{repo}")
+                except Exception as e:
+                    print(f"  Failed: {e}", file=sys.stderr)
+            approved.sort(key=lambda r: -(r["days_since_first_approval"] or 0))
+            print(f"  Found {len(approved)} approved, unmerged PRs")
+            all_project_data[name]["approved_unmerged_prs"] = {
+                "repos": proj["approved_pr_repos"],
+                "fetched_at": datetime.now().isoformat(),
+                "prs": approved,
+            }
 
     # Freeze completed sprints to preserve data when issues are moved
     print("Checking sprint freeze status...")
@@ -1003,6 +1076,14 @@ def main():
         "projected_availability": projected_availability,
         "upcoming_sprints": upcoming_info,
     }
+
+    # Map items/PRs to the PM strategic goals (strategy.json) for the Strategy view.
+    try:
+        from goal_alignment import build_strategy_section, load_strategy
+        output["strategy"] = build_strategy_section(output, load_strategy(), BOT_AUTHORS)
+        print(f"Classified {len(output['strategy']['assignments'])} items/PRs against strategic goals")
+    except (FileNotFoundError, ImportError) as e:
+        print(f"Skipping goal alignment: {e}")
 
     with open(OUTPUT_PATH, "w") as f:
         json.dump(output, f, indent=2)
