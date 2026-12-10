@@ -135,6 +135,35 @@ details.data td,details.data th{padding:3px 12px 3px 0;text-align:left;border-bo
 .milestone p{color:var(--muted)}
 @media (max-width:700px){.milestone{grid-template-columns:minmax(0,1fr)}.milestone img{min-height:0;aspect-ratio:16/9}}
 
+/* Road to 6 million */
+.road{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px;display:grid;gap:22px}
+.road .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px}
+.road .head h3{font-size:clamp(24px,3.4vw,34px);font-weight:900;letter-spacing:-.02em}
+.road .head p{color:var(--muted);max-width:46ch}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto;column-gap:clamp(8px,2vw,18px);align-items:end}
+.step{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0}
+.step .tower{position:relative;height:calc(var(--m) * clamp(46px,7.2vw,68px));border-radius:12px 12px 0 0;overflow:hidden;display:grid;align-content:end;padding:clamp(10px,2vw,18px);isolation:isolate}
+.step .tower b{font-family:var(--f-display);font-weight:900;font-size:clamp(30px,6.4vw,64px);line-height:.9;letter-spacing:-.04em;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.35)}
+.step .tower small{font-family:var(--f-mono);font-size:clamp(10px,1.3vw,12.5px);color:rgba(255,255,255,.9);letter-spacing:.06em;text-transform:uppercase;margin-top:6px}
+.step .tower canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+/* zoom into the banner's text-free bottom-right corner */
+.step .tower img{position:absolute;right:0;bottom:0;height:180%;width:auto;min-width:100%;max-width:none;object-fit:cover;z-index:-1}
+.step.five .tower{background:#3a2a78}
+.step .tower::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(12,8,30,.72),rgba(12,8,30,0) 62%)}
+.step.summit .tower{background:#1d1640}
+.step.summit .tower::before{content:"";position:absolute;inset:-20% -40% 0;z-index:-2;
+  background:conic-gradient(from 160deg at 30% -5%,transparent 0 12deg,rgba(255,255,255,.22) 18deg,transparent 26deg 360deg),
+             conic-gradient(from 175deg at 72% -5%,transparent 0 10deg,rgba(144,133,233,.45) 17deg,transparent 25deg 360deg),
+             radial-gradient(120% 50% at 50% 105%,#6250d6 0,#2a1f66 45%,#1d1640 80%)}
+.step.six .tower{background:linear-gradient(160deg,#7a63ff,#4b34c9 55%,#2b1d7a)}
+.step .cap{display:grid;gap:2px;align-self:start;border-top:2px solid var(--line);padding-top:10px}
+.step .cap b{font-size:14.5px}
+.step .cap span{font-family:var(--f-mono);font-size:12px;color:var(--faint)}
+.step.six .cap b{color:var(--accent)}
+.road .foot{display:flex;flex-wrap:wrap;gap:8px 24px;color:var(--muted);font-size:14.5px}
+.road .foot b{color:var(--ink)}
+@media (max-width:560px){.step .cap b{font-size:13px}.road{padding:18px}}
+
 /* Timeline (Red Hat build) */
 .rail{position:relative;height:150px;margin:18px 56px 0}
 .rail .line{position:absolute;left:0;right:0;top:75px;height:2px;background:var(--line)}
@@ -190,7 +219,7 @@ footer{margin-top:80px;padding-top:20px;border-top:1px solid var(--line);color:v
     <div class="heroStats">
       <div><b class="num">4,300+</b><span>pull requests merged across Podman Desktop and Kaiden</span></div>
       <div><b class="num">30</b><span>releases shipped across all three products</span></div>
-      <div><b class="num">5M</b><span>Podman Desktop downloads, a milestone crossed in August</span></div>
+      <div><b class="num">6M</b><span>Podman Desktop downloads, a milestone reached on December 9</span></div>
       <div><b class="num">70</b><span>people merged their first pull request with us</span></div>
     </div>
     <nav class="toc" aria-label="Sections">
@@ -214,14 +243,26 @@ footer{margin-top:80px;padding-top:20px;border-top:1px solid var(--line);color:v
       <div class="panel"><h3>What the work was</h3><p class="sub">Merged PRs by conventional-commit type</p><div class="mix" id="pd-mix"></div></div>
     </div>
     <div class="releases" id="pd-releases"></div>
-    <div class="milestone">
-      <img src="img/5m-banner.jpg" alt="Podman seal celebrating five million downloads" loading="lazy">
-      <div class="body">
-        <p class="eyebrow">August 2026 milestone</p>
-        <b class="big num">5,000,000</b>
-        <p>Podman Desktop crossed five million downloads. The team marked it with a write-up of five lessons learned along the way, from extensibility to building the community it wanted.</p>
-        <p><a href="https://podman-desktop.io/blog/5-million-lessons-learned" target="_blank" rel="noopener">Read “5 Lessons Learned After 5 Million Downloads”</a></p>
+    <div class="road">
+      <div class="head">
+        <div><p class="eyebrow">Downloads</p><h3>The road to 6 million</h3></div>
+        <p>Three milestones in one year. Bar heights are to scale.</p>
       </div>
+      <div class="steps" role="list">
+        <div class="step summit" role="listitem" style="--m:4">
+          <div class="tower"><b class="num">4M</b><small>downloads</small></div>
+          <div class="cap"><b>Celebrated at Red Hat Summit</b><span>Red Hat Summit 2026</span></div>
+        </div>
+        <div class="step five" role="listitem" style="--m:5">
+          <div class="tower"><img src="img/5m-banner.jpg" alt="Podman seal celebrating five million downloads" loading="lazy"><b class="num">5M</b><small>downloads</small></div>
+          <div class="cap"><b>Five lessons learned</b><span>August 2026 · <a href="https://podman-desktop.io/blog/5-million-lessons-learned" target="_blank" rel="noopener">read the post</a></span></div>
+        </div>
+        <div class="step six" role="listitem" style="--m:6">
+          <div class="tower"><canvas id="confetti" aria-hidden="true"></canvas><b class="num">6M</b><small>downloads</small></div>
+          <div class="cap"><b>Six million and counting</b><span>December 9, 2026</span></div>
+        </div>
+      </div>
+      <div class="foot"><span><b>3M → 6M</b> downloads doubled in under 15 months, from September 2025 to December 2026</span></div>
     </div>
     <div class="panel">
       <h3>Features you can see</h3>
@@ -414,4 +455,21 @@ stats('rh-stats',[
 })();
 bars('rh-chart',R.resolved_by_month,'issues completed');
 $('gen').textContent=D.generated;
+
+(function confetti(){
+  const cv=$('confetti');if(!cv)return;
+  const ctx=cv.getContext('2d'),cols=['#ffd166','#ef476f','#06d6a0','#ffffff','#9085e9','#4cc9f0'];
+  let W,H,bits=[];
+  const seed=(burst)=>{bits=Array.from({length:burst?90:46},(_,i)=>({x:Math.random()*W,y:burst?-Math.random()*H*.8:Math.random()*H*.78,
+    w:3+Math.random()*5,h:6+Math.random()*7,r:Math.random()*6.3,vr:(Math.random()-.5)*.2,vy:.6+Math.random()*1.4,vx:(Math.random()-.5)*.6,c:cols[i%cols.length]}))};
+  const size=()=>{const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)};
+  const draw=()=>{ctx.clearRect(0,0,W,H);for(const b of bits){ctx.save();ctx.translate(b.x,b.y);ctx.rotate(b.r);ctx.fillStyle=b.c;ctx.fillRect(-b.w/2,-b.h/2,b.w,b.h);ctx.restore()}};
+  size();seed(false);draw();
+  new ResizeObserver(()=>{size();draw()}).observe(cv);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+  let done=false;
+  new IntersectionObserver(es=>{if(done||!es[0].isIntersecting)return;done=true;seed(true);const t0=performance.now();
+    (function tick(now){for(const b of bits){b.y+=b.vy*2.2;b.x+=b.vx;b.r+=b.vr}draw();
+      if(now-t0<2600)requestAnimationFrame(tick);else{seed(false);draw()}})(t0)},{threshold:.6}).observe(cv);
+})();
 </script>
