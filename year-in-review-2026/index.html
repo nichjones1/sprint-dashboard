@@ -1,3 +1,6 @@
+<!doctype html>
+<html lang="en">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta charset="utf-8">
 <title>Podman Desktop Team 2026</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -23,7 +26,9 @@
   --accent:#9085e9; --pd:#9085e9; --kd:#199e70; --rh:#e66767; --chip:#24222f; color-scheme:dark}
 
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:var(--f-text);font-size:16px;line-height:1.55;
+img{max-width:100%}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-text);font-size:16px;line-height:1.55;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
 .wrap{max-width:1120px;margin:0 auto}
 h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.08}
@@ -151,6 +156,26 @@ details.data td,details.data th{padding:3px 12px 3px 0;text-align:left;border-bo
 .epics li:last-child{border-bottom:none}
 .epics a{font-family:var(--f-mono);font-size:12.5px;text-decoration:none}
 
+/* Team moments */
+.paris{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:16px}
+.paris .art{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px;display:grid;gap:16px;align-content:space-between}
+.paris .art svg{width:100%;max-width:260px;height:auto;justify-self:center}
+.paris .art svg .ink{stroke:var(--c);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.paris .art svg .soft{stroke:var(--line);fill:none;stroke-width:2;stroke-linecap:round}
+.paris .art svg .sun{fill:var(--c);fill-opacity:.14}
+.paris .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.paris .facts b{display:block;font-family:var(--f-display);font-size:26px;font-weight:900;line-height:1.1}
+.paris .facts span{font-size:12.5px;color:var(--muted)}
+.themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.theme{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:8px;align-content:start}
+.theme h3{font-size:18px;font-weight:700;display:flex;align-items:center;gap:10px}
+.theme ul{margin:0;padding-left:18px;color:var(--muted);font-size:14.5px;display:grid;gap:4px}
+.together{grid-column:1/-1;background:var(--chip);border:1px solid var(--line);border-radius:14px;padding:18px 22px;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}
+.together b{font-family:var(--f-display);font-size:17px}
+.together span{color:var(--muted);font-size:14.5px}
+@media (max-width:860px){.paris{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.themes{grid-template-columns:minmax(0,1fr)}}
+
 footer{margin-top:80px;padding-top:20px;border-top:1px solid var(--line);color:var(--faint);font-size:13px;display:grid;gap:6px;max-width:80ch}
 
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
@@ -160,7 +185,7 @@ footer{margin-top:80px;padding-top:20px;border-top:1px solid var(--line);color:v
   <header class="hero">
     <p class="eyebrow">Podman Desktop · Kaiden · Red Hat Build of Podman Desktop</p>
     <h1>2026, <span>shipped.</span></h1>
-    <p class="lede">A year of releases, reviews and new faces across three products. Every number on this page comes from GitHub and Jira activity between January 1 and December 10, 2026, with bots left out.</p>
+    <p class="lede">A year of releases, reviews and new faces across three products, and a week together in Paris. Every number on this page comes from GitHub and Jira activity between January 1 and December 10, 2026, with bots left out.</p>
     <div class="strip" id="strip"></div>
     <div class="heroStats">
       <div><b class="num">4,300+</b><span>pull requests merged across Podman Desktop and Kaiden</span></div>
@@ -172,6 +197,7 @@ footer{margin-top:80px;padding-top:20px;border-top:1px solid var(--line);color:v
       <a href="#podman-desktop" style="--c:var(--pd)"><i class="dot"></i>Podman Desktop</a>
       <a href="#kaiden" style="--c:var(--kd)"><i class="dot"></i>Kaiden</a>
       <a href="#red-hat-build" style="--c:var(--rh)"><i class="dot"></i>Red Hat Build of Podman Desktop</a>
+      <a href="#team" style="--c:var(--accent)"><i class="dot"></i>Team moments</a>
     </nav>
   </header>
 
@@ -237,6 +263,36 @@ footer{margin-top:80px;padding-top:20px;border-top:1px solid var(--line);color:v
       <div class="chips" id="rh-chips"></div>
     </div>
     <div class="panel"><h3>Issues completed each month</h3><p class="sub">Work items resolved as done. December runs to the 10th.</p><div class="chart" id="rh-chart"></div></div>
+  </section>
+
+  <!-- Team moments -->
+  <section class="chapter" id="team" style="--c:var(--accent)">
+    <div class="chapHead">
+      <p class="eyebrow">Chapter 4 · Team moments · March 2026</p>
+      <h2>Face to face in Paris</h2>
+      <p>In March the team met in person at the Paris office. A week of planning, deep dives and shared meals set the direction for the rest of the year.</p>
+    </div>
+    <div class="paris">
+      <div class="art">
+        <svg viewBox="0 0 260 230" role="img" aria-label="Line drawing of the Eiffel Tower">
+          <circle class="sun" cx="196" cy="62" r="34"/>
+          <path class="soft" d="M10 214H250M24 222H120M150 222H236"/>
+          <path class="ink" d="M130 14V30M124 30H136L139 78H121ZM116 78H144L146 88H114ZM121 88L104 150M139 88L156 150M98 150H162L164 162H96ZM102 162L74 214M158 162L186 214M108 214Q130 180 152 214M118 106H142M110 128H150M121 88L139 106L118 106L142 128L110 128L150 150"/>
+        </svg>
+        <div class="facts">
+          <div><b>1</b><span>week together</span></div>
+          <div><b>15+</b><span>sessions</span></div>
+          <div><b>2</b><span>team dinners</span></div>
+        </div>
+      </div>
+      <div class="themes">
+        <div class="theme"><h3><i class="dot"></i>Setting direction</h3><ul><li>2026 strategic planning, including Red Hat Summit 2026</li><li>Team organization and a mission for each domain</li><li>Updated success metrics</li></ul></div>
+        <div class="theme"><h3><i class="dot"></i>AI in Podman Desktop</h3><ul><li>The future of AI in Podman Desktop</li><li>A live look at how the team uses agentic AI day to day</li></ul></div>
+        <div class="theme"><h3><i class="dot"></i>Building it well</h3><ul><li>Security session</li><li>Technical debt and where to focus</li><li>Konflux build pipelines</li><li>How the team works together</li></ul></div>
+        <div class="theme"><h3><i class="dot"></i>Design and community</h3><ul><li>Design thinking workshop</li><li>Current UX focus</li><li>Community engagement improvements</li><li>Working group check-ins</li></ul></div>
+        <div class="together"><b>Together</b><span>A team-building activity to open the week</span><span>Two team dinners</span><span>Open discussion time for the conversations no agenda covers</span></div>
+      </div>
+    </div>
   </section>
 
   <footer>
