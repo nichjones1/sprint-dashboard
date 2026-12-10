@@ -1,0 +1,361 @@
+<meta charset="utf-8">
+<title>Podman Desktop Team 2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;900&family=Red+Hat+Text:wght@400;500;700&family=Red+Hat+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a filmstrip of release banners opens the year, four headline numbers, then one chapter per product (stats → monthly rhythm → what shipped). */
+:root{
+  --bg:#f6f5fa; --surface:#ffffff; --ink:#16141f; --muted:#5e5b6c; --faint:#8a8798; --line:#e2e0eb;
+  --accent:#6250d6;
+  --pd:#6250d6; --kd:#1baf7a; --rh:#e34948;
+  --chip:#efedf7;
+  --f-display:"Red Hat Display","Helvetica Neue",Arial,sans-serif;
+  --f-text:"Red Hat Text","Helvetica Neue",Arial,sans-serif;
+  --f-mono:"Red Hat Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111017; --surface:#1a1922; --ink:#f2f1f7; --muted:#aaa7b9; --faint:#7e7b8e; --line:#2b2936;
+  --accent:#9085e9; --pd:#9085e9; --kd:#199e70; --rh:#e66767; --chip:#24222f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111017; --surface:#1a1922; --ink:#f2f1f7; --muted:#aaa7b9; --faint:#7e7b8e; --line:#2b2936;
+  --accent:#9085e9; --pd:#9085e9; --kd:#199e70; --rh:#e66767; --chip:#24222f; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-text);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.08}
+p{margin:0}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+
+/* Hero */
+.hero{padding-block:56px 8px;display:grid;gap:20px}
+.hero h1{font-size:clamp(48px,9vw,104px);font-weight:900;letter-spacing:-.035em}
+.hero h1 span{color:var(--accent)}
+.hero .lede{font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:60ch}
+.strip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:28px;border-radius:14px;overflow:hidden}
+.strip figure{margin:0;position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--chip)}
+.strip img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.strip figure:hover img{transform:scale(1.06)}
+.strip figcaption{position:absolute;left:8px;bottom:8px;font-family:var(--f-mono);font-size:12px;font-weight:500;color:#fff;background:rgba(10,8,20,.62);padding:2px 7px;border-radius:5px}
+@media (max-width:720px){.strip{grid-template-columns:repeat(4,1fr)}.strip figure:nth-child(n+5){display:none}}
+
+.heroStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:28px}
+.heroStats div{background:var(--surface);padding:22px 22px 20px;display:grid;gap:6px;align-content:start}
+.heroStats b{font-family:var(--f-display);font-weight:900;font-size:clamp(34px,5vw,54px);letter-spacing:-.03em;line-height:1}
+.heroStats span{color:var(--muted);font-size:14px}
+@media (max-width:800px){.heroStats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+nav.toc a{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;font-size:14px;font-weight:500}
+nav.toc a:hover{border-color:var(--accent)}
+.dot{width:10px;height:10px;border-radius:3px;background:var(--c);flex:none}
+
+/* Chapters */
+section.chapter{--c:var(--accent);padding-top:72px;display:grid;gap:28px}
+.chapHead{display:grid;gap:12px;border-top:3px solid var(--c);padding-top:20px}
+.chapHead h2{font-size:clamp(32px,5vw,52px);font-weight:900;letter-spacing:-.025em}
+.chapHead p{color:var(--muted);max-width:64ch;font-size:17px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;gap:2px}
+.stat b{font-family:var(--f-display);font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.stat span{font-size:13.5px;color:var(--muted)}
+.stat small{font-size:12.5px;color:var(--faint)}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;min-width:0}
+.panel h3{font-size:19px;font-weight:700}
+.panel .sub{color:var(--muted);font-size:14px;margin-top:4px}
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+@media (max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+
+.chart{position:relative;margin-top:14px;min-height:240px}
+.chart svg{display:block;width:100%;overflow:visible}
+.chart text{font-family:var(--f-mono);font-size:11px;fill:var(--faint)}
+.chart .val{fill:var(--muted);font-size:11px}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart .base{stroke:var(--faint);stroke-width:1}
+.chart rect.bar{fill:var(--c)}
+.chart rect.bar.partial{fill-opacity:.45}
+.chart rect.hit{fill:transparent;cursor:default}
+.chart g.col:hover rect.bar{filter:brightness(1.12)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:7px 10px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-100%);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.tip b{font-family:var(--f-mono);font-weight:500}
+details.data{margin-top:12px;font-size:13px;color:var(--muted)}
+details.data summary{cursor:pointer}
+.tableWrap{overflow-x:auto}
+details.data table{border-collapse:collapse;margin-top:8px;font-variant-numeric:tabular-nums}
+details.data td,details.data th{padding:3px 12px 3px 0;text-align:left;border-bottom:1px solid var(--line);font-weight:400}
+
+.mix{display:grid;gap:10px;margin-top:16px;grid-template-columns:max-content minmax(0,1fr) 52px}
+.mix .row{grid-column:1/-1;grid-template-columns:subgrid!important}
+.mix .row{display:grid;grid-template-columns:minmax(96px,auto) minmax(0,1fr) 52px;align-items:center;gap:10px;font-size:14px}
+.mix .track{height:10px;background:var(--chip);border-radius:0 4px 4px 0;overflow:hidden}
+.mix .fill{height:100%;background:var(--c);border-radius:0 4px 4px 0}
+.mix .n{font-family:var(--f-mono);font-size:13px;color:var(--muted);text-align:right}
+
+/* Releases */
+.releases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rel{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.rel img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.rel .body{padding:16px 18px 18px;display:grid;gap:8px;align-content:start}
+.rel .ver{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.rel .ver b{font-family:var(--f-display);font-size:22px;font-weight:900}
+.rel .ver span{font-family:var(--f-mono);font-size:12.5px;color:var(--faint)}
+.rel ul{margin:0;padding-left:18px;color:var(--muted);font-size:14.5px;display:grid;gap:3px}
+.rel.featured{grid-column:1/-1;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:auto}
+.rel.featured img{height:100%;aspect-ratio:auto;min-height:260px}
+.rel.featured .body{padding:26px;align-content:center}
+.rel.featured .ver b{font-size:32px}
+@media (max-width:900px){.releases{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.releases{grid-template-columns:minmax(0,1fr)}.rel.featured{grid-template-columns:minmax(0,1fr)}.rel.featured img{min-height:0;aspect-ratio:16/9}}
+
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.shots figure{margin:0;display:grid;gap:10px}
+.shots .frame{background:var(--chip);border-radius:12px;padding:14px;border:1px solid var(--line);overflow:hidden;aspect-ratio:16/10;max-width:100%}
+.shots img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left;border-radius:6px}
+.shots figcaption{font-size:14.5px;color:var(--muted)}
+.shots figcaption b{color:var(--ink);font-weight:700}
+.shots figcaption .tag{font-family:var(--f-mono);font-size:12px;color:var(--faint);margin-left:6px}
+@media (max-width:700px){.shots{grid-template-columns:minmax(0,1fr)}}
+
+.milestone{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.milestone img{width:100%;height:100%;object-fit:cover;display:block;min-height:240px}
+.milestone .body{padding:28px;display:grid;gap:10px;align-content:center}
+.milestone b.big{font-family:var(--f-display);font-weight:900;font-size:clamp(44px,6vw,72px);letter-spacing:-.03em;line-height:1;color:var(--c)}
+.milestone p{color:var(--muted)}
+@media (max-width:700px){.milestone{grid-template-columns:minmax(0,1fr)}.milestone img{min-height:0;aspect-ratio:16/9}}
+
+/* Timeline (Red Hat build) */
+.rail{position:relative;height:150px;margin:18px 56px 0}
+.rail .line{position:absolute;left:0;right:0;top:75px;height:2px;background:var(--line)}
+.rail .m{position:absolute;top:69px;font-family:var(--f-mono);font-size:10.5px;color:var(--faint);transform:translateX(-50%)}
+.rail .m::before{content:"";position:absolute;left:50%;top:-4px;width:1px;height:6px;background:var(--line)}
+.rail .m span{position:absolute;top:12px;left:50%;transform:translateX(-50%)}
+.rail .pt{position:absolute;top:76px;transform:translate(-50%,-50%);width:9px;height:9px;border-radius:50%;background:var(--surface);border:2px solid var(--c)}
+.rail .pt.major{width:16px;height:16px;background:var(--c);border:3px solid var(--surface);box-shadow:0 0 0 2px var(--c)}
+.rail .lab{position:absolute;transform:translateX(-50%);text-align:center;white-space:nowrap;font-size:13px;line-height:1.25}
+.rail .lab b{display:block;font-family:var(--f-display);font-size:15px}
+.rail .lab span{color:var(--faint);font-family:var(--f-mono);font-size:11.5px}
+.rail .lab.up{bottom:94px}.rail .lab.down{top:102px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{font-family:var(--f-mono);font-size:12.5px;padding:4px 10px;border-radius:999px;background:var(--chip);color:var(--muted)}
+.chip b{color:var(--ink);font-weight:500}
+
+.epics{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:0}
+.epics li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.epics li:last-child{border-bottom:none}
+.epics a{font-family:var(--f-mono);font-size:12.5px;text-decoration:none}
+
+footer{margin-top:80px;padding-top:20px;border-top:1px solid var(--line);color:var(--faint);font-size:13px;display:grid;gap:6px;max-width:80ch}
+
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <p class="eyebrow">Podman Desktop · Kaiden · Red Hat Build of Podman Desktop</p>
+    <h1>2026, <span>shipped.</span></h1>
+    <p class="lede">A year of releases, reviews and new faces across three products. Every number on this page comes from GitHub and Jira activity between January 1 and December 10, 2026, with bots left out.</p>
+    <div class="strip" id="strip"></div>
+    <div class="heroStats">
+      <div><b class="num">4,300+</b><span>pull requests merged across Podman Desktop and Kaiden</span></div>
+      <div><b class="num">30</b><span>releases shipped across all three products</span></div>
+      <div><b class="num">5M</b><span>Podman Desktop downloads, a milestone crossed in August</span></div>
+      <div><b class="num">70</b><span>people merged their first pull request with us</span></div>
+    </div>
+    <nav class="toc" aria-label="Sections">
+      <a href="#podman-desktop" style="--c:var(--pd)"><i class="dot"></i>Podman Desktop</a>
+      <a href="#kaiden" style="--c:var(--kd)"><i class="dot"></i>Kaiden</a>
+      <a href="#red-hat-build" style="--c:var(--rh)"><i class="dot"></i>Red Hat Build of Podman Desktop</a>
+    </nav>
+  </header>
+
+  <!-- Podman Desktop -->
+  <section class="chapter" id="podman-desktop" style="--c:var(--pd)">
+    <div class="chapHead">
+      <p class="eyebrow">Chapter 1 · GitHub · podman-desktop org</p>
+      <h2>Podman Desktop</h2>
+      <p>Seven feature releases, one roughly every six weeks, and the busiest autumn the project has had. October alone saw 344 pull requests merged.</p>
+    </div>
+    <div class="stats" id="pd-stats"></div>
+    <div class="two">
+      <div class="panel"><h3>Pull requests merged each month</h3><p class="sub">Across all repositories in the org. December runs to the 10th.</p><div class="chart" id="pd-chart"></div></div>
+      <div class="panel"><h3>What the work was</h3><p class="sub">Merged PRs by conventional-commit type</p><div class="mix" id="pd-mix"></div></div>
+    </div>
+    <div class="releases" id="pd-releases"></div>
+    <div class="milestone">
+      <img src="img/5m-banner.jpg" alt="Podman seal celebrating five million downloads" loading="lazy">
+      <div class="body">
+        <p class="eyebrow">August 2026 milestone</p>
+        <b class="big num">5,000,000</b>
+        <p>Podman Desktop crossed five million downloads. The team marked it with a write-up of five lessons learned along the way, from extensibility to building the community it wanted.</p>
+        <p><a href="https://podman-desktop.io/blog/5-million-lessons-learned" target="_blank" rel="noopener">Read “5 Lessons Learned After 5 Million Downloads”</a></p>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Features you can see</h3>
+      <p class="sub">Screenshots from this year’s release notes</p>
+      <div class="shots" id="pd-shots" style="margin-top:18px"></div>
+    </div>
+  </section>
+
+  <!-- Kaiden -->
+  <section class="chapter" id="kaiden" style="--c:var(--kd)">
+    <div class="chapHead">
+      <p class="eyebrow">Chapter 2 · GitHub · openkaiden org</p>
+      <h2>Kaiden</h2>
+      <p>A quiet start, then a sharp climb. Kaiden went from 22 merged PRs in January to 246 in April, and features made up the largest share of the year’s work.</p>
+    </div>
+    <div class="stats" id="kd-stats"></div>
+    <div class="two">
+      <div class="panel"><h3>Pull requests merged each month</h3><p class="sub">Across all repositories in the org. December runs to the 10th.</p><div class="chart" id="kd-chart"></div></div>
+      <div class="panel"><h3>What the work was</h3><p class="sub">Merged PRs by conventional-commit type</p><div class="mix" id="kd-mix"></div></div>
+    </div>
+    <div class="two">
+      <div class="panel"><h3>Releases</h3><p class="sub">Stable releases of openkaiden/kaiden in 2026</p><div class="chips" id="kd-releases"></div></div>
+      <div class="panel"><h3>Where the work landed</h3><p class="sub">Merged PRs by repository</p><div class="mix" id="kd-repos"></div></div>
+    </div>
+  </section>
+
+  <!-- Red Hat build -->
+  <section class="chapter" id="red-hat-build" style="--c:var(--rh)">
+    <div class="chapHead">
+      <p class="eyebrow">Chapter 3 · Red Hat product</p>
+      <h2>Red Hat Build of Podman Desktop</h2>
+      <p>From Tech Preview on January 6 to general availability on February 4, then two minor releases and a steady run of maintenance releases for the rest of the year.</p>
+    </div>
+    <div class="stats" id="rh-stats"></div>
+    <div class="panel">
+      <h3>Release timeline</h3>
+      <p class="sub">13 releases in 2026. Large dots are milestone releases, small dots are maintenance releases.</p>
+      <div class="tableWrap"><div class="rail" id="rh-rail" style="min-width:560px"></div></div>
+      <div class="chips" id="rh-chips"></div>
+    </div>
+    <div class="panel"><h3>Issues completed each month</h3><p class="sub">Work items resolved as done. December runs to the 10th.</p><div class="chart" id="rh-chart"></div></div>
+  </section>
+
+  <footer>
+    <p><b>About the numbers.</b> GitHub counts cover every repository in the podman-desktop and openkaiden organizations, from January 1 to December 10, 2026. Bot accounts (Dependabot, Renovate and project bots) are excluded. A first-time contributor is someone with no merged PR in that organization before 2026; two people were first-timers in both, so they count once.</p>
+    <p>Red Hat Build of Podman Desktop counts come from the team’s issue tracker. “Completed” means resolved as Done, Fixed or equivalent.</p>
+    <p>Generated <span id="gen"></span>.</p>
+  </footer>
+</div>
+
+<script>
+const D = {"generated": "December 10, 2026", "releases": [{"v": "1.25", "img": "1_25", "date": "Jan 19", "features": ["Advanced network creation: drivers, subnets, IPv6", "Back and forward navigation", "Guided Podman installer on Windows"], "url": "https://podman-desktop.io/blog/podman-desktop-release-1.25"}, {"v": "1.26", "img": "1_26", "date": "Mar 16", "features": ["Filter by Podman or Docker environment", "Live progress when pulling images", "Admins can lock down extensions and the catalog"], "url": "https://podman-desktop.io/blog/podman-desktop-release-1.26"}, {"v": "1.27", "img": "1_27", "date": "Apr 23", "features": ["High-contrast light and dark themes", "Navigation history menu", "Extension manifest JSON schema on SchemaStore"], "url": "https://podman-desktop.io/blog/podman-desktop-release-1.27"}, {"v": "1.28", "img": "1_28", "date": "Jun 8", "features": ["System overview page", "Clickable container ports", "api-mocks package for extension authors"], "url": "https://podman-desktop.io/blog/podman-desktop-release-1.28"}, {"v": "1.29", "img": "1_29", "date": "Jul 30", "features": ["Secrets management", "Setting to turn off app update checks", "Tables remember expanded and collapsed rows"], "url": "https://podman-desktop.io/blog/podman-desktop-release-1.29"}, {"v": "1.30", "img": "1_30", "date": "Oct 14", "features": ["Stop many containers at once", "Warning-level preflight checks", "Extension pages searchable from the command palette"], "url": "https://podman-desktop.io/blog/podman-desktop-release-1.30"}, {"v": "1.31", "img": "1_31", "date": "Nov 18", "features": ["Bundled extensions update between releases", "Update an image to a newer build in one step", "Guided Hyper-V setup on Windows", "Use existing volumes on the Run Image page"], "url": "https://podman-desktop.io/blog/podman-desktop-release-1.31"}], "shots": [{"img": "1_25-advanced-tab-network-dark", "v": "1.25", "title": "Advanced network creation", "text": "Pick a driver, subnet, gateway and DNS servers, with IPv6 dual stack, when you create a network."}, {"img": "1_27-dark-hc-theme", "v": "1.27", "title": "High-contrast themes", "text": "Two new themes give maximum contrast for better visual accessibility."}, {"img": "1_28-system-overview-dark", "v": "1.28", "title": "System overview", "text": "One page that shows the state of your container engines and resources."}, {"img": "1_29-secrets-management-dark", "v": "1.29", "title": "Secrets management", "text": "Create and manage Podman secrets from the app."}, {"img": "1_30-bulk-stop-dark", "v": "1.30", "title": "Bulk stop", "text": "Select many containers and stop them in one action."}, {"img": "1_31-extension-auto-update-dark", "v": "1.31", "title": "Extension auto-update", "text": "Bundled extensions such as Podman, Docker, Kind and Compose now update between releases."}], "pd": {"merged_prs": 2965, "issues_closed": 1745, "bugs_closed": 380, "features_closed": 345, "reviews": 7434, "contributors": 88, "median_days_to_merge": 1, "lines_added": 337382, "lines_deleted": 125446, "merged_by_month": {"2026-01": 252, "2026-02": 241, "2026-03": 251, "2026-04": 257, "2026-05": 151, "2026-06": 227, "2026-07": 249, "2026-08": 271, "2026-09": 324, "2026-10": 344, "2026-11": 302, "2026-12": 96}, "pr_types": {"chore": 989, "fix": 976, "feat": 450, "refactor": 354, "test": 85, "docs": 65, "ci": 31, "other": 15}, "first_time_contributors": 59}, "kd": {"merged_prs": 1354, "issues_closed": 1146, "bugs_closed": 283, "features_closed": 195, "reviews": 2816, "contributors": 23, "lines_added": 424212, "lines_deleted": 97599, "merged_by_month": {"2026-01": 22, "2026-02": 14, "2026-03": 148, "2026-04": 246, "2026-05": 235, "2026-06": 160, "2026-07": 107, "2026-08": 59, "2026-09": 119, "2026-10": 93, "2026-11": 109, "2026-12": 42}, "pr_types": {"feat": 509, "fix": 428, "chore": 166, "refactor": 74, "test": 66, "ci": 64, "docs": 30, "other": 16, "perf": 1}, "repos": {"kaiden": 899, "kdn-old": 239, "openshell-build-image": 88, "kdn-api": 44, "openshell-build-image-addons": 24, "website": 11, "openshell-sdk-mirror-npmjs": 6, "openshell-image-base-builder": 6, "mcp-registry-online": 5, "openshell-image-claude": 4, "openshell-build-image-addons-catalog": 4, "artwork": 3, "mockups": 2, "kaiden-fullsend-image": 2, "openshell-image-gemini": 2}, "first_time_contributors": 13, "releases": [{"tag": "v0.2.0", "date": "May 9", "url": "https://github.com/openkaiden/kaiden/releases/tag/v0.2.0"}, {"tag": "v0.2.1", "date": "May 11", "url": "https://github.com/openkaiden/kaiden/releases/tag/v0.2.1"}, {"tag": "v0.3.3", "date": "Jul 22", "url": "https://github.com/openkaiden/kaiden/releases/tag/v0.3.3"}, {"tag": "v0.4.4", "date": "Nov 12", "url": "https://github.com/openkaiden/kaiden/releases/tag/v0.4.4"}]}, "rh": {"resolved": 702, "created": 1139, "resolved_by_month": {"2026-01": 66, "2026-02": 51, "2026-03": 26, "2026-04": 75, "2026-05": 68, "2026-06": 55, "2026-07": 60, "2026-08": 55, "2026-09": 85, "2026-10": 77, "2026-11": 62, "2026-12": 22}, "epics": 75, "contributors": 39, "versions": [{"date": "2026-01-06", "label": "Jan 6", "major": true, "short": "Tech Preview"}, {"date": "2026-02-04", "label": "Feb 4", "major": true, "short": "1.0 GA"}, {"date": "2026-03-30", "label": "Mar 30", "major": false, "short": "1.0.1"}, {"date": "2026-05-12", "label": "May 12", "major": true, "short": "1.1"}, {"date": "2026-06-11", "label": "Jun 11", "major": false, "short": "1.0.2"}, {"date": "2026-08-20", "label": "Aug 20", "major": false, "short": "1.1.2"}, {"date": "2026-09-16", "label": "Sep 16", "major": false, "short": "1.1.3"}, {"date": "2026-09-23", "label": "Sep 23", "major": true, "short": "1.2"}, {"date": "2026-09-30", "label": "Sep 30", "major": false, "short": "1.2.1"}, {"date": "2026-11-04", "label": "Nov 4", "major": false, "short": "1.1.4"}, {"date": "2026-11-04", "label": "Nov 4", "major": false, "short": "1.2.2"}, {"date": "2026-12-03", "label": "Dec 3", "major": false, "short": "1.1.5"}, {"date": "2026-12-03", "label": "Dec 3", "major": false, "short": "1.2.3"}]}};
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmt=n=>Number(n).toLocaleString('en-US');
+const k=n=>n>=1000?(Math.round(n/100)/10).toLocaleString('en-US')+'K':String(n);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+// Filmstrip
+$('strip').innerHTML=D.releases.map(r=>`<figure><img src="img/${r.img}-banner.jpg" alt="Podman Desktop ${r.v} release banner"><figcaption>v${r.v}</figcaption></figure>`).join('');
+
+function stats(id,items){$(id).innerHTML=items.map(([v,l,s])=>`<div class="stat"><b class="num">${v}</b><span>${esc(l)}</span>${s?`<small>${esc(s)}</small>`:''}</div>`).join('')}
+function mix(id,obj,labels={}){
+  const e=Object.entries(obj),max=Math.max(...e.map(x=>x[1]));
+  $(id).innerHTML=e.map(([n,v])=>`<div class="row"><span>${esc(labels[n]||n)}</span><div class="track"><div class="fill" style="width:${(v/max*100).toFixed(1)}%"></div></div><span class="n">${fmt(v)}</span></div>`).join('');
+}
+
+// Monthly bar chart, drawn to the container width
+function bars(id,series,unit){
+  const el=$(id);
+  const keys=MONTHS.map((_,i)=>`2026-${String(i+1).padStart(2,'0')}`);
+  const vals=keys.map(k=>series[k]||0);
+  const draw=()=>{
+    const W=Math.max(280,el.clientWidth),H=240,padL=34,padR=6,padT=18,padB=26;
+    const max=Math.max(...vals),step=max>300?100:max>150?50:max>60?20:10,top=Math.ceil(max/step)*step;
+    const y=v=>padT+(H-padT-padB)*(1-v/top);
+    const bw=(W-padL-padR)/12,barW=Math.min(34,bw*0.62);
+    let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(unit)} per month in 2026">`;
+    for(let t=0;t<=top;t+=step){s+=`<line class="grid" x1="${padL}" x2="${W-padR}" y1="${y(t)}" y2="${y(t)}"/><text x="${padL-6}" y="${y(t)+4}" text-anchor="end">${t}</text>`}
+    const peak=vals.indexOf(max);
+    vals.forEach((v,i)=>{
+      const cx=padL+bw*i+bw/2,x=cx-barW/2,h=Math.max(0,y(0)-y(v)),r=Math.min(4,h/2);
+      const path=`M${x},${y(0)}V${y(v)+r}Q${x},${y(v)} ${x+r},${y(v)}H${x+barW-r}Q${x+barW},${y(v)} ${x+barW},${y(v)+r}V${y(0)}Z`;
+      s+=`<g class="col" data-i="${i}"><path class="barp" d="${path}" fill="var(--c)" ${i===11?'fill-opacity=".45"':''}/>`;
+      if(i===peak||i===0)s+=`<text class="val" x="${cx}" y="${y(v)-6}" text-anchor="middle">${v}</text>`;
+      s+=`<text x="${cx}" y="${H-8}" text-anchor="middle">${MONTHS[i]}</text><rect class="hit" x="${padL+bw*i}" y="${padT}" width="${bw}" height="${H-padT-padB}"/></g>`;
+    });
+    s+=`<line class="base" x1="${padL}" x2="${W-padR}" y1="${y(0)}" y2="${y(0)}"/></svg><div class="tip" hidden></div>`;
+    el.innerHTML=s;
+    const tip=el.querySelector('.tip');
+    el.querySelectorAll('g.col').forEach(g=>{
+      const i=+g.dataset.i;
+      g.addEventListener('mouseenter',()=>{tip.hidden=false;tip.innerHTML=`${MONTHS[i]} 2026${i===11?' (to Dec 10)':''} · <b>${fmt(vals[i])}</b> ${esc(unit)}`;tip.style.left=(padL+bw*i+bw/2)+'px';tip.style.top=(y(vals[i])-10)+'px'});
+      g.addEventListener('mouseleave',()=>{tip.hidden=true});
+    });
+  };
+  draw();
+  new ResizeObserver(()=>draw()).observe(el);
+  el.insertAdjacentHTML('afterend',`<details class="data"><summary>Show the numbers</summary><div class="tableWrap"><table><tr>${MONTHS.map(m=>`<th>${m}</th>`).join('')}</tr><tr>${vals.map(v=>`<td>${fmt(v)}</td>`).join('')}</tr></table></div></details>`);
+}
+
+const TYPE_LABELS={feat:'Features',fix:'Fixes',chore:'Chores',refactor:'Refactors',test:'Tests',docs:'Docs',ci:'CI',perf:'Performance',other:'Other'};
+function topMix(obj,n=6){const e=Object.entries(obj).sort((a,b)=>b[1]-a[1]);const head=e.slice(0,n),rest=e.slice(n).reduce((s,x)=>s+x[1],0);const o=Object.fromEntries(head);if(rest)o.Other=(o.Other||0)+rest;return o}
+
+// Podman Desktop
+const P=D.pd;
+stats('pd-stats',[
+  [fmt(P.merged_prs),'pull requests merged',`${fmt(P.merged_by_month['2026-10'])} in October, the busiest month`],
+  [fmt(P.issues_closed),'issues closed',`${fmt(P.bugs_closed)} bugs · ${fmt(P.features_closed)} features`],
+  [fmt(P.reviews),'code reviews','on merged pull requests'],
+  [P.contributors,'contributors',`${P.first_time_contributors} of them new this year`],
+  [P.median_days_to_merge+' day','median time to merge','from opening a PR'],
+  ['+'+k(P.lines_added),'lines added',`−${k(P.lines_deleted)} removed`],
+]);
+bars('pd-chart',P.merged_by_month,'PRs merged');
+mix('pd-mix',topMix(P.pr_types),TYPE_LABELS);
+$('pd-releases').innerHTML=[...D.releases].reverse().map((r,i)=>`<article class="rel${i===0?' featured':''}">
+  <img src="img/${r.img}-banner.jpg" alt="Podman Desktop ${r.v} release banner" loading="lazy">
+  <div class="body"><div class="ver"><b>${i===0?'Podman Desktop ':''}${r.v}</b><span>${r.date}</span></div>
+  <ul>${r.features.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
+  <a href="${r.url}" target="_blank" rel="noopener" style="font-size:14px">Release notes</a></div></article>`).join('');
+$('pd-shots').innerHTML=D.shots.map(s=>`<figure><div class="frame"><img src="img/${s.img}.jpg" alt="${esc(s.title)} screenshot" loading="lazy"></div><figcaption><b>${esc(s.title)}</b><span class="tag">v${s.v}</span><br>${esc(s.text)}</figcaption></figure>`).join('');
+
+// Kaiden
+const K=D.kd;
+stats('kd-stats',[
+  [fmt(K.merged_prs),'pull requests merged',`${K.merged_by_month['2026-04']} in April, the busiest month`],
+  [fmt(K.issues_closed),'issues closed',`${fmt(K.bugs_closed)} bugs · ${fmt(K.features_closed)} features`],
+  [fmt(K.reviews),'code reviews','on merged pull requests'],
+  [K.contributors,'contributors',`${K.first_time_contributors} of them new this year`],
+  ['Same day','median time to merge','from opening a PR'],
+  ['+'+k(K.lines_added),'lines added',`−${k(K.lines_deleted)} removed`],
+]);
+bars('kd-chart',K.merged_by_month,'PRs merged');
+mix('kd-mix',topMix(K.pr_types),TYPE_LABELS);
+mix('kd-repos',topMix(K.repos,5));
+$('kd-releases').innerHTML=K.releases.map(r=>`<a class="chip" href="${r.url}" target="_blank" rel="noopener" style="text-decoration:none"><b>${esc(r.tag)}</b> · ${r.date}</a>`).join('');
+
+// Red Hat build
+const R=D.rh;
+stats('rh-stats',[
+  [fmt(R.resolved),'issues completed',`${fmt(R.created)} created this year`],
+  ['13','releases','Tech Preview, GA, 1.1, 1.2 and 9 maintenance releases'],
+  [R.epics,'epics and features delivered',''],
+  [R.contributors,'people with completed issues',''],
+  ['Sep','busiest month',`${R.resolved_by_month['2026-09']} issues, the month 1.2 shipped`],
+]);
+(function rail(){
+  const el=$('rh-rail'),doy=d=>(new Date(d+'T00:00:00Z')-Date.UTC(2026,0,1))/864e5/365*100;
+  let h='<div class="line"></div>';
+  MONTHS.forEach((m,i)=>{h+=`<div class="m" style="left:${(Date.UTC(2026,i,1)-Date.UTC(2026,0,1))/864e5/365*100}%"><span>${m}</span></div>`});
+  let flip=0;
+  R.versions.forEach(v=>{
+    const x=doy(v.date);
+    h+=`<div class="pt${v.major?' major':''}" style="left:${x}%" title="${esc(v.short)} · ${v.label}"></div>`;
+    if(v.major){h+=`<div class="lab ${flip++%2?'down':'up'}" style="left:${x}%"><b>${esc(v.short)}</b><span>${v.label}</span></div>`}
+  });
+  el.innerHTML=h;
+  $('rh-chips').innerHTML=R.versions.filter(v=>!v.major).map(v=>`<span class="chip"><b>${esc(v.short)}</b> · ${v.label}</span>`).join('');
+})();
+bars('rh-chart',R.resolved_by_month,'issues completed');
+$('gen').textContent=D.generated;
+</script>

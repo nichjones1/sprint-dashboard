@@ -6,3 +6,6 @@ __pycache__/
 goals.json
 approved_unmerged_prs.json
 approved_unmerged_prs.csv
+year_summary_data.json
+year_summary_jira.json
+year_end_2026/
