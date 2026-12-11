@@ -239,6 +239,10 @@ details.data td,details.data th{padding:3px 12px 3px 0;text-align:left;border-bo
              conic-gradient(from 175deg at 72% -5%,transparent 0 10deg,rgba(27,175,122,.5) 17deg,transparent 25deg 360deg),
              radial-gradient(120% 50% at 50% 105%,#199e70 0,#1b3f4a 45%,#1d1640 80%)}
 .summit .stage b{font-family:var(--f-display);font-weight:900;font-size:clamp(52px,7vw,80px);line-height:.9;letter-spacing:-.04em}
+.summit .talks{display:grid;grid-template-columns:auto auto;justify-content:start;align-items:end;gap:8px 28px;margin-top:6px}
+.summit .talks div{display:grid;gap:4px;max-width:16ch}
+.summit .talks div+div b{font-size:clamp(34px,4.4vw,48px);color:rgba(255,255,255,.82)}
+.summit .talks span{font-size:13.5px}
 .summit .stage span{font-size:15px;color:rgba(255,255,255,.88)}
 .summit .stage small{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.8)}
 .summit .body{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;display:grid;gap:14px;align-content:start;min-width:0}
@@ -382,14 +386,17 @@ footer{margin-top:80px;padding-top:20px;border-top:1px solid var(--line);color:v
     <div class="hl" id="kd-hl"></div>
     <div class="summit">
       <div class="stage">
-        <small>Red Hat Summit 2026 · Community Center</small>
-        <b class="num">125</b>
-        <span>people registered for the Kaiden lightning talk and live demo</span>
+        <small>Red Hat Summit 2026 · Open Source Theater</small>
+        <span style="font-size:14px">Two lightning talks from the team</span>
+        <div class="talks">
+          <div><b class="num">125</b><span>registered for the Kaiden talk and live demo</span></div>
+          <div><b class="num">30</b><span>registered for the Podman Desktop talk</span></div>
+        </div>
       </div>
       <div class="body">
-        <p class="eyebrow">Kaiden at Red Hat Summit</p>
+        <p class="eyebrow">The team at Red Hat Summit</p>
         <h3>A problem space that resonates</h3>
-        <p>Kaiden got strong feedback from customers and from Red Hat field teams, who said the customers they work with are already building solutions like it. Four themes drove the conversations:</p>
+        <p>The team gave two lightning talks in the Open Source Theater, one on Podman Desktop and one on Kaiden, and the Kaiden talk drew the bigger crowd. Kaiden got strong feedback from customers and from Red Hat field teams, who said the customers they work with are already building solutions like it. Four themes drove the conversations:</p>
         <div class="drivers">
           <div><b>Governance of AI assets</b><span>controls over models, agents and tools</span></div>
           <div><b>Cost</b><span>keeping AI spend visible and in check</span></div>
