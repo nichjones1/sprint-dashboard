@@ -202,6 +202,7 @@ details.data td,details.data th{padding:3px 12px 3px 0;text-align:left;border-bo
 .chapHead.withArt{grid-template-columns:minmax(0,1fr) auto;align-items:center}
 .chapHead.withArt>div{display:grid;gap:12px;min-width:0}
 .mascot{width:clamp(84px,12vw,128px);aspect-ratio:1;border-radius:24px;object-fit:cover;border:1px solid var(--line)}
+.mascot.logo{border:none;border-radius:0;object-fit:contain}
 .hl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .hl .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:8px;align-content:start}
 .hl .card .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
@@ -480,10 +481,13 @@ footer{margin-top:80px;padding-top:20px;border-top:1px solid var(--line);color:v
 
   <!-- Red Hat build -->
   <section class="chapter" id="red-hat-build" style="--c:var(--rh)">
-    <div class="chapHead">
-      <p class="eyebrow">Chapter 3 · Red Hat product</p>
-      <h2>Red Hat Build of Podman Desktop</h2>
-      <p>From Tech Preview on January 6 to general availability on February 4, then two minor releases and a steady run of maintenance releases for the rest of the year.</p>
+    <div class="chapHead withArt">
+      <div>
+        <p class="eyebrow">Chapter 3 · Red Hat product</p>
+        <h2>Red Hat Build of Podman Desktop</h2>
+        <p>From Tech Preview on January 6 to general availability on February 4, then two minor releases and a steady run of maintenance releases for the rest of the year.</p>
+      </div>
+      <img class="mascot logo" src="img/rhbpd-icon.svg" alt="Red Hat Build of Podman Desktop logo">
     </div>
     <div class="stats" id="rh-stats"></div>
     <div class="panel">
