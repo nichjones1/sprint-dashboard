@@ -325,140 +325,18 @@ footer{margin-top:80px;padding-top:20px;border-top:1px solid var(--line);color:v
       <div><b class="num">70</b><span>people merged their first pull request with us</span></div>
     </div>
     <nav class="toc" aria-label="Sections">
+      <a href="#team" style="--c:var(--accent)"><i class="dot"></i>Team moments</a>
       <a href="#summit" style="--c:var(--accent)"><i class="dot"></i>Red Hat Summit</a>
       <a href="#podman-desktop" style="--c:var(--pd)"><i class="dot"></i>Podman Desktop</a>
-      <a href="#kaiden" style="--c:var(--kd)"><i class="dot"></i>Kaiden</a>
       <a href="#red-hat-build" style="--c:var(--rh)"><i class="dot"></i>Red Hat Build of Podman Desktop</a>
-      <a href="#team" style="--c:var(--accent)"><i class="dot"></i>Team moments</a>
+      <a href="#kaiden" style="--c:var(--kd)"><i class="dot"></i>Kaiden</a>
     </nav>
   </header>
-
-  <!-- Red Hat Summit (cross-product highlight) -->
-  <section class="chapter" id="summit" style="--c:var(--accent)">
-    <div class="chapHead">
-      <p class="eyebrow">Highlight · Red Hat Summit 2026</p>
-      <h2>The team at Red Hat Summit</h2>
-    </div>
-    <div class="summit">
-      <div class="stage">
-        <small>Red Hat Summit 2026 · Open Source Theater</small>
-        <span style="font-size:14px">Two lightning talks from the team</span>
-        <div class="talks">
-          <div><b class="num">125</b><span>registered for the Kaiden talk and live demo</span></div>
-          <div><b class="num">30</b><span>registered for the Podman Desktop talk</span></div>
-        </div>
-      </div>
-      <div class="body">
-        <h3>Big rooms, real conversations</h3>
-        <p>Podman Desktop celebrated 4 million downloads at Summit, and the team gave two lightning talks in the Open Source Theater, one on Podman Desktop and one on Kaiden. The Kaiden talk drew the bigger crowd and strong feedback from customers and Red Hat field teams, who said the customers they work with are already building solutions like it. Four themes drove the conversations:</p>
-        <div class="drivers">
-          <div><b>Governance of AI assets</b><span>controls over models, agents and tools</span></div>
-          <div><b>Cost</b><span>keeping AI spend visible and in check</span></div>
-          <div><b>Security constraints</b><span>working inside enterprise rules</span></div>
-          <div><b>From agents to deployments</b><span>moving agents into production</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Podman Desktop -->
-  <section class="chapter" id="podman-desktop" style="--c:var(--pd)">
-    <div class="chapHead">
-      <p class="eyebrow">Chapter 1 · GitHub · podman-desktop org</p>
-      <h2>Podman Desktop</h2>
-      <p>Seven feature releases, one roughly every six weeks, and the busiest autumn the project has had. October alone saw 344 pull requests merged.</p>
-    </div>
-    <div class="stats" id="pd-stats"></div>
-    <div class="two">
-      <div class="panel"><h3>Pull requests merged each month</h3><p class="sub">Across all repositories in the org. December runs to the 10th.</p><div class="chart" id="pd-chart"></div></div>
-      <div class="panel"><h3>What the work was</h3><p class="sub">Merged PRs by conventional-commit type</p><div class="mix" id="pd-mix"></div></div>
-    </div>
-    <div class="releases" id="pd-releases"></div>
-    <div class="road">
-      <div class="head">
-        <div><p class="eyebrow">Downloads</p><h3>The road to 6 million</h3></div>
-        <p>Three milestones in one year. Bar heights are to scale.</p>
-      </div>
-      <div class="steps" role="list">
-        <div class="step s4m" role="listitem" style="--m:4">
-          <div class="tower"><b class="num">4M</b><small>downloads</small></div>
-          <div class="cap"><b>Celebrated at Red Hat Summit</b><span>Red Hat Summit 2026</span></div>
-        </div>
-        <div class="step five" role="listitem" style="--m:5">
-          <div class="tower"><img src="img/5m-banner.jpg" alt="Podman seal celebrating five million downloads" loading="lazy"><b class="num">5M</b><small>downloads</small></div>
-          <div class="cap"><b>Five lessons learned</b><span>August 2026 · <a href="https://podman-desktop.io/blog/5-million-lessons-learned" target="_blank" rel="noopener">read the post</a></span></div>
-        </div>
-        <div class="step six" role="listitem" style="--m:6">
-          <div class="tower"><canvas id="confetti" aria-hidden="true"></canvas><b class="num">6M</b><small>downloads</small></div>
-          <div class="cap"><b>Six million and counting</b><span>December 9, 2026</span></div>
-        </div>
-      </div>
-      <div class="faster" id="faster"></div>
-      <div class="foot"><span><b>3M → 6M</b> downloads doubled in under 15 months, from September 2025 to December 2026</span></div>
-    </div>
-    <div class="panel">
-      <h3>Features you can see</h3>
-      <p class="sub">Screenshots from this year’s release notes</p>
-      <div class="shots" id="pd-shots" style="margin-top:18px"></div>
-    </div>
-  </section>
-
-  <!-- Kaiden -->
-  <section class="chapter" id="kaiden" style="--c:var(--kd)">
-    <div class="chapHead withArt">
-      <div>
-        <p class="eyebrow">Chapter 2 · GitHub · openkaiden org</p>
-        <h2>Kaiden</h2>
-        <p>One desktop workspace for AI models, coding agents, MCP servers and the containers they run in. Kaiden went from 22 merged PRs in January to 246 in April, shipped its first build that spring, and features made up the largest share of the year’s work.</p>
-      </div>
-      <img class="mascot" src="img/kd-bear.jpg" alt="Kaiden mascot: a bear wearing VR goggles and a collared shirt with a K on it">
-    </div>
-    <div class="stats" id="kd-stats"></div>
-    <div class="two">
-      <div class="panel"><h3>Pull requests merged each month</h3><p class="sub">Across all repositories in the org. December runs to the 10th.</p><div class="chart" id="kd-chart"></div></div>
-      <div class="panel"><h3>What the work was</h3><p class="sub">Merged PRs by conventional-commit type</p><div class="mix" id="kd-mix"></div></div>
-    </div>
-    <div class="panel">
-      <h3>From first build to 0.5</h3>
-      <p class="sub">20 releases in 2026, counting pre-releases. Solid boxes are stable releases, dashed boxes are pre-releases.</p>
-      <div class="path" id="kd-path"></div>
-    </div>
-    <div class="hl" id="kd-hl"></div>
-    <div class="panel">
-      <h3>Coding agents Kaiden runs</h3>
-      <p class="sub">Each agent runs in its own isolated sandbox, against hosted or local models</p>
-      <div class="agents" id="kd-agents"></div>
-    </div>
-    <div class="panel">
-      <h3>What it looks like</h3>
-      <p class="sub">Screenshots from openkaiden.ai</p>
-      <div class="shots" id="kd-shots" style="margin-top:18px"></div>
-    </div>
-    <div class="panel"><h3>Where the work landed</h3><p class="sub">Merged PRs by repository</p><div class="mix" id="kd-repos"></div></div>
-  </section>
-
-  <!-- Red Hat build -->
-  <section class="chapter" id="red-hat-build" style="--c:var(--rh)">
-    <div class="chapHead">
-      <p class="eyebrow">Chapter 3 · Red Hat product</p>
-      <h2>Red Hat Build of Podman Desktop</h2>
-      <p>From Tech Preview on January 6 to general availability on February 4, then two minor releases and a steady run of maintenance releases for the rest of the year.</p>
-    </div>
-    <div class="stats" id="rh-stats"></div>
-    <div class="panel">
-      <h3>Release timeline</h3>
-      <p class="sub">13 releases in 2026. Large dots are milestone releases, small dots are maintenance releases.</p>
-      <div class="tableWrap"><div class="rail" id="rh-rail" style="min-width:560px"></div></div>
-      <div class="chips" id="rh-chips"></div>
-    </div>
-    <div style="display:grid;gap:14px"><h3 style="font-size:19px">What each release delivered</h3><div class="relcards" id="rh-rel"></div></div>
-    <div class="panel"><h3>Issues completed each month</h3><p class="sub">Work items resolved as done. December runs to the 10th.</p><div class="chart" id="rh-chart"></div></div>
-  </section>
 
   <!-- Team moments -->
   <section class="chapter" id="team" style="--c:var(--accent)">
     <div class="chapHead">
-      <p class="eyebrow">Chapter 4 · Team moments · March 2026</p>
+      <p class="eyebrow">Chapter 1 · Team moments · 2026</p>
       <h2>Face to face in Paris</h2>
       <p>In March the team met in person at the Paris office. A week of planning, deep dives and shared meals set the direction for the rest of the year. In August the team started Tea Time, a fortnightly session for sharing what people are building and learning, alongside the bi-weekly team meeting where decisions get made.</p>
     </div>
@@ -524,6 +402,128 @@ footer{margin-top:80px;padding-top:20px;border-top:1px solid var(--line);color:v
         <div class="theme"><h3><i class="dot"></i>Demos and updates</h3><ul><li>Kaiden and its command line</li><li>A local AI reviewer</li><li>Kubernetes dashboard update</li><li>Quarterly product updates</li></ul></div>
       </div>
     </div>
+  </section>
+
+  <!-- Red Hat Summit (cross-product highlight) -->
+  <section class="chapter" id="summit" style="--c:var(--accent)">
+    <div class="chapHead">
+      <p class="eyebrow">Highlight · Red Hat Summit 2026</p>
+      <h2>The team at Red Hat Summit</h2>
+    </div>
+    <div class="summit">
+      <div class="stage">
+        <small>Red Hat Summit 2026 · Open Source Theater</small>
+        <span style="font-size:14px">Two lightning talks from the team</span>
+        <div class="talks">
+          <div><b class="num">125</b><span>registered for the Kaiden talk and live demo</span></div>
+          <div><b class="num">30</b><span>registered for the Podman Desktop talk</span></div>
+        </div>
+      </div>
+      <div class="body">
+        <h3>Big rooms, real conversations</h3>
+        <p>Podman Desktop celebrated 4 million downloads at Summit, and the team gave two lightning talks in the Open Source Theater, one on Podman Desktop and one on Kaiden. The Kaiden talk drew the bigger crowd and strong feedback from customers and Red Hat field teams, who said the customers they work with are already building solutions like it. Four themes drove the conversations:</p>
+        <div class="drivers">
+          <div><b>Governance of AI assets</b><span>controls over models, agents and tools</span></div>
+          <div><b>Cost</b><span>keeping AI spend visible and in check</span></div>
+          <div><b>Security constraints</b><span>working inside enterprise rules</span></div>
+          <div><b>From agents to deployments</b><span>moving agents into production</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Podman Desktop -->
+  <section class="chapter" id="podman-desktop" style="--c:var(--pd)">
+    <div class="chapHead">
+      <p class="eyebrow">Chapter 2 · GitHub · podman-desktop org</p>
+      <h2>Podman Desktop</h2>
+      <p>Seven feature releases, one roughly every six weeks, and the busiest autumn the project has had. October alone saw 344 pull requests merged.</p>
+    </div>
+    <div class="stats" id="pd-stats"></div>
+    <div class="two">
+      <div class="panel"><h3>Pull requests merged each month</h3><p class="sub">Across all repositories in the org. December runs to the 10th.</p><div class="chart" id="pd-chart"></div></div>
+      <div class="panel"><h3>What the work was</h3><p class="sub">Merged PRs by conventional-commit type</p><div class="mix" id="pd-mix"></div></div>
+    </div>
+    <div class="releases" id="pd-releases"></div>
+    <div class="road">
+      <div class="head">
+        <div><p class="eyebrow">Downloads</p><h3>The road to 6 million</h3></div>
+        <p>Three milestones in one year. Bar heights are to scale.</p>
+      </div>
+      <div class="steps" role="list">
+        <div class="step s4m" role="listitem" style="--m:4">
+          <div class="tower"><b class="num">4M</b><small>downloads</small></div>
+          <div class="cap"><b>Celebrated at Red Hat Summit</b><span>Red Hat Summit 2026</span></div>
+        </div>
+        <div class="step five" role="listitem" style="--m:5">
+          <div class="tower"><img src="img/5m-banner.jpg" alt="Podman seal celebrating five million downloads" loading="lazy"><b class="num">5M</b><small>downloads</small></div>
+          <div class="cap"><b>Five lessons learned</b><span>August 2026 · <a href="https://podman-desktop.io/blog/5-million-lessons-learned" target="_blank" rel="noopener">read the post</a></span></div>
+        </div>
+        <div class="step six" role="listitem" style="--m:6">
+          <div class="tower"><canvas id="confetti" aria-hidden="true"></canvas><b class="num">6M</b><small>downloads</small></div>
+          <div class="cap"><b>Six million and counting</b><span>December 9, 2026</span></div>
+        </div>
+      </div>
+      <div class="faster" id="faster"></div>
+      <div class="foot"><span><b>3M → 6M</b> downloads doubled in under 15 months, from September 2025 to December 2026</span></div>
+    </div>
+    <div class="panel">
+      <h3>Features you can see</h3>
+      <p class="sub">Screenshots from this year’s release notes</p>
+      <div class="shots" id="pd-shots" style="margin-top:18px"></div>
+    </div>
+  </section>
+
+  <!-- Red Hat build -->
+  <section class="chapter" id="red-hat-build" style="--c:var(--rh)">
+    <div class="chapHead">
+      <p class="eyebrow">Chapter 3 · Red Hat product</p>
+      <h2>Red Hat Build of Podman Desktop</h2>
+      <p>From Tech Preview on January 6 to general availability on February 4, then two minor releases and a steady run of maintenance releases for the rest of the year.</p>
+    </div>
+    <div class="stats" id="rh-stats"></div>
+    <div class="panel">
+      <h3>Release timeline</h3>
+      <p class="sub">13 releases in 2026. Large dots are milestone releases, small dots are maintenance releases.</p>
+      <div class="tableWrap"><div class="rail" id="rh-rail" style="min-width:560px"></div></div>
+      <div class="chips" id="rh-chips"></div>
+    </div>
+    <div style="display:grid;gap:14px"><h3 style="font-size:19px">What each release delivered</h3><div class="relcards" id="rh-rel"></div></div>
+    <div class="panel"><h3>Issues completed each month</h3><p class="sub">Work items resolved as done. December runs to the 10th.</p><div class="chart" id="rh-chart"></div></div>
+  </section>
+
+  <!-- Kaiden -->
+  <section class="chapter" id="kaiden" style="--c:var(--kd)">
+    <div class="chapHead withArt">
+      <div>
+        <p class="eyebrow">Chapter 4 · GitHub · openkaiden org</p>
+        <h2>Kaiden</h2>
+        <p>One desktop workspace for AI models, coding agents, MCP servers and the containers they run in. Kaiden went from 22 merged PRs in January to 246 in April, shipped its first build that spring, and features made up the largest share of the year’s work.</p>
+      </div>
+      <img class="mascot" src="img/kd-bear.jpg" alt="Kaiden mascot: a bear wearing VR goggles and a collared shirt with a K on it">
+    </div>
+    <div class="stats" id="kd-stats"></div>
+    <div class="two">
+      <div class="panel"><h3>Pull requests merged each month</h3><p class="sub">Across all repositories in the org. December runs to the 10th.</p><div class="chart" id="kd-chart"></div></div>
+      <div class="panel"><h3>What the work was</h3><p class="sub">Merged PRs by conventional-commit type</p><div class="mix" id="kd-mix"></div></div>
+    </div>
+    <div class="panel">
+      <h3>From first build to 0.5</h3>
+      <p class="sub">20 releases in 2026, counting pre-releases. Solid boxes are stable releases, dashed boxes are pre-releases.</p>
+      <div class="path" id="kd-path"></div>
+    </div>
+    <div class="hl" id="kd-hl"></div>
+    <div class="panel">
+      <h3>Coding agents Kaiden runs</h3>
+      <p class="sub">Each agent runs in its own isolated sandbox, against hosted or local models</p>
+      <div class="agents" id="kd-agents"></div>
+    </div>
+    <div class="panel">
+      <h3>What it looks like</h3>
+      <p class="sub">Screenshots from openkaiden.ai</p>
+      <div class="shots" id="kd-shots" style="margin-top:18px"></div>
+    </div>
+    <div class="panel"><h3>Where the work landed</h3><p class="sub">Merged PRs by repository</p><div class="mix" id="kd-repos"></div></div>
   </section>
 
   <footer>
