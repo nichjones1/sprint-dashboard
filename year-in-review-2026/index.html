@@ -251,6 +251,25 @@ details.data td,details.data th{padding:3px 12px 3px 0;text-align:left;border-bo
 @media (max-width:860px){.paris{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:560px){.themes{grid-template-columns:minmax(0,1fr)}}
 
+/* Tea Time */
+.tea{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:16px}
+.tea .art{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px;display:grid;gap:16px;align-content:space-between}
+.tea .art svg{width:100%;max-width:220px;height:auto;justify-self:center}
+.tea .art svg .ink{stroke:var(--c);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tea .art svg .fill{fill:var(--c);fill-opacity:.14}
+.tea .art svg .steam{stroke:var(--faint);fill:none;stroke-width:2;stroke-linecap:round}
+.sessions{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;min-width:0}
+.sessions h3{font-size:19px;font-weight:700}
+.sessions ol{list-style:none;margin:14px 0 0;padding:0;display:grid}
+.sessions li{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.sessions li:last-child{border-bottom:none}
+.sessions time{font-family:var(--f-mono);font-size:12.5px;color:var(--faint)}
+.sessions .tag{font-family:var(--f-mono);font-size:11px;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--muted);white-space:nowrap}
+@media (max-width:860px){.tea{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.sessions li{grid-template-columns:60px minmax(0,1fr)}.sessions .tag{display:none}}
+@media (prefers-reduced-motion: no-preference){.tea .art svg .steam{animation:steam 3.2s ease-in-out infinite}.tea .art svg .steam:nth-of-type(2){animation-delay:.8s}.tea .art svg .steam:nth-of-type(3){animation-delay:1.6s}}
+@keyframes steam{0%,100%{transform:translateY(0);opacity:.9}50%{transform:translateY(-5px);opacity:.45}}
+
 footer{margin-top:80px;padding-top:20px;border-top:1px solid var(--line);color:var(--faint);font-size:13px;display:grid;gap:6px;max-width:80ch}
 
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
@@ -375,7 +394,7 @@ footer{margin-top:80px;padding-top:20px;border-top:1px solid var(--line);color:v
     <div class="chapHead">
       <p class="eyebrow">Chapter 4 · Team moments · March 2026</p>
       <h2>Face to face in Paris</h2>
-      <p>In March the team met in person at the Paris office. A week of planning, deep dives and shared meals set the direction for the rest of the year.</p>
+      <p>In March the team met in person at the Paris office. A week of planning, deep dives and shared meals set the direction for the rest of the year. In August the team started Tea Time, a fortnightly session for sharing what people are building and learning.</p>
     </div>
     <div class="paris">
       <div class="art">
@@ -396,6 +415,34 @@ footer{margin-top:80px;padding-top:20px;border-top:1px solid var(--line);color:v
         <div class="theme"><h3><i class="dot"></i>Building it well</h3><ul><li>Security session</li><li>Technical debt and where to focus</li><li>Konflux build pipelines</li><li>How the team works together</li></ul></div>
         <div class="theme"><h3><i class="dot"></i>Design and community</h3><ul><li>Design thinking workshop</li><li>Current UX focus</li><li>Community engagement improvements</li><li>Working group check-ins</li></ul></div>
         <div class="together"><b>Together</b><span>A team-building activity to open the week</span><span>Two team dinners</span><span>Open discussion time for the conversations no agenda covers</span></div>
+      </div>
+    </div>
+    <div class="tea">
+      <div class="art">
+        <p class="eyebrow">Since August 2026</p>
+        <svg viewBox="0 0 220 190" role="img" aria-label="Line drawing of a steaming cup of tea">
+          <path class="steam" d="M82 52c-8-10 8-16 0-28"/>
+          <path class="steam" d="M108 52c-8-10 8-16 0-28"/>
+          <path class="steam" d="M134 52c-8-10 8-16 0-28"/>
+          <path class="fill" d="M50 70h120l-10 62a26 26 0 0 1-26 22H86a26 26 0 0 1-26-22Z"/>
+          <path class="ink" d="M50 70h120l-10 62a26 26 0 0 1-26 22H86a26 26 0 0 1-26-22ZM166 84h10a18 18 0 0 1 0 36h-14M30 168h160"/>
+          <path class="ink" d="M150 70v-6M150 64l8 22h-16Z"/>
+        </svg>
+        <div><h3 style="font-size:22px">Tea Time</h3><p style="color:var(--muted);font-size:14.5px;margin-top:4px">Every other week the whole team gathers for an informal session: a demo, a deep dive or something just for fun.</p></div>
+        <div class="paris"><div class="facts" style="grid-column:1/-1"><div><b>8</b><span>sessions</span></div><div><b>2</b><span>weeks apart</span></div><div><b>1</b><span>open invite</span></div></div></div>
+      </div>
+      <div class="sessions">
+        <h3>What we covered</h3>
+        <ol>
+          <li><time>Aug 18</time><span>A game framework showcase, with live vibe-coding</span><span class="tag">just for fun</span></li>
+          <li><time>Sep 1</time><span>How to write end-to-end tests, including using AI agents to write them</span><span class="tag">testing</span></li>
+          <li><time>Sep 15</time><span>Testing the Kubernetes Dashboard extension with an AI agent</span><span class="tag">AI</span></li>
+          <li><time>Sep 29</time><span>End-to-end test infrastructure: an overview</span><span class="tag">testing</span></li>
+          <li><time>Oct 13</time><span>End-to-end test infrastructure: a deep dive</span><span class="tag">testing</span></li>
+          <li><time>Oct 27</time><span>QE coverage improvements from the third quarter</span><span class="tag">quality</span></li>
+          <li><time>Nov 10</time><span>Two demos: a team bot and a review platform</span><span class="tag">tools</span></li>
+          <li><time>Dec 8</time><span>A walkthrough of an AI toolkit</span><span class="tag">AI</span></li>
+        </ol>
       </div>
     </div>
   </section>
