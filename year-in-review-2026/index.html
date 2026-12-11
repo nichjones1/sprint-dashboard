@@ -308,6 +308,12 @@ details.data td,details.data th{padding:3px 12px 3px 0;text-align:left;border-bo
 .meet .theme ul{margin:0;padding-left:18px;color:var(--muted);font-size:14.5px;display:grid;gap:4px}
 @media (max-width:760px){.meetHead{grid-template-columns:minmax(0,1fr)}}
 
+.meetgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.meetgrid>*{grid-column:span 2}
+.meetgrid>*:nth-child(-n+2){grid-column:span 3}
+@media (max-width:900px){.meetgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.meetgrid>*,.meetgrid>*:nth-child(-n+2){grid-column:span 1}.meetgrid>*:last-child:nth-child(odd){grid-column:1/-1}}
+@media (max-width:600px){.meetgrid{grid-template-columns:minmax(0,1fr)}.meetgrid>*:last-child:nth-child(odd){grid-column:auto}}
+
 footer{margin-top:80px;padding-top:20px;border-top:1px solid var(--line);color:var(--faint);font-size:13px;display:grid;gap:6px;max-width:80ch}
 
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
@@ -393,7 +399,7 @@ footer{margin-top:80px;padding-top:20px;border-top:1px solid var(--line);color:v
         <div><p class="eyebrow">Every two weeks · all year</p><h3>The bi-weekly team meeting</h3><p>Where the team brings proposals, makes decisions and shares demos. In 2026 it met 22 times, from January 15 to December 3.</p></div>
         <div class="meetFacts"><div><b>22</b><span>meetings</span></div><div><b>5</b><span>recurring themes</span></div><div><b>2</b><span>weeks apart</span></div></div>
       </div>
-      <div class="hl">
+      <div class="meetgrid">
         <div class="theme"><h3><i class="dot"></i>Architecture</h3><ul><li>Provider transition states for Kind, Minikube and others</li><li>A JSON schema for extension manifests</li><li>One codebase for several products</li><li>Visual testing in end-to-end tests</li></ul></div>
         <div class="theme"><h3><i class="dot"></i>Working with AI</h3><ul><li>Keeping AI-generated tests lean</li><li>AI in GitHub interactions</li><li>Labels for AI-friendly issues</li><li>Assigning issues to agents</li></ul></div>
         <div class="theme"><h3><i class="dot"></i>How we work</h3><ul><li>New domains, and domain owners as code owners</li><li>Smaller PRs and clearer review expectations</li><li>Triage during sprints and label cleanup</li><li>GitHub access and governance</li></ul></div>
