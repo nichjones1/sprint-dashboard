@@ -231,6 +231,28 @@ details.data td,details.data th{padding:3px 12px 3px 0;text-align:left;border-bo
 .relcard.next{border-style:dashed;background:transparent;grid-column:1/-1}
 @media (max-width:700px){.relcards{grid-template-columns:minmax(0,1fr)}}
 
+/* Kaiden at Summit */
+.summit{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:16px}
+.summit .stage{position:relative;border-radius:14px;overflow:hidden;min-height:260px;padding:24px;display:grid;align-content:end;gap:6px;isolation:isolate;background:#1d1640;color:#fff}
+.summit .stage::before{content:"";position:absolute;inset:-20% -40% 0;z-index:-1;
+  background:conic-gradient(from 160deg at 30% -5%,transparent 0 12deg,rgba(255,255,255,.22) 18deg,transparent 26deg 360deg),
+             conic-gradient(from 175deg at 72% -5%,transparent 0 10deg,rgba(27,175,122,.5) 17deg,transparent 25deg 360deg),
+             radial-gradient(120% 50% at 50% 105%,#199e70 0,#1b3f4a 45%,#1d1640 80%)}
+.summit .stage b{font-family:var(--f-display);font-weight:900;font-size:clamp(52px,7vw,80px);line-height:.9;letter-spacing:-.04em}
+.summit .stage span{font-size:15px;color:rgba(255,255,255,.88)}
+.summit .stage small{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+.summit .body{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;display:grid;gap:14px;align-content:start;min-width:0}
+.summit .body h3{font-size:20px;font-weight:700}
+.summit .body p{color:var(--muted);font-size:15px}
+.drivers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.drivers div{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:2px}
+.drivers b{font-size:14.5px}
+.drivers span{font-size:13px;color:var(--faint)}
+.asks{border-top:1px dashed var(--line);padding-top:12px;font-size:14.5px;color:var(--muted)}
+.asks b{color:var(--ink)}
+@media (max-width:860px){.summit{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.drivers{grid-template-columns:minmax(0,1fr)}}
+
 /* Team moments */
 .paris{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:16px}
 .paris .art{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px;display:grid;gap:16px;align-content:space-between}
@@ -358,6 +380,24 @@ footer{margin-top:80px;padding-top:20px;border-top:1px solid var(--line);color:v
       <div class="path" id="kd-path"></div>
     </div>
     <div class="hl" id="kd-hl"></div>
+    <div class="summit">
+      <div class="stage">
+        <small>Red Hat Summit 2026 · Community Center</small>
+        <b class="num">125</b>
+        <span>people registered for the Kaiden lightning talk and live demo</span>
+      </div>
+      <div class="body">
+        <p class="eyebrow">Kaiden at Red Hat Summit</p>
+        <h3>A problem space that resonates</h3>
+        <p>Kaiden got strong feedback from customers and from Red Hat field teams, who said the customers they work with are already building solutions like it. Four themes drove the conversations:</p>
+        <div class="drivers">
+          <div><b>Governance of AI assets</b><span>controls over models, agents and tools</span></div>
+          <div><b>Cost</b><span>keeping AI spend visible and in check</span></div>
+          <div><b>Security constraints</b><span>working inside enterprise rules</span></div>
+          <div><b>From agents to deployments</b><span>moving agents into production</span></div>
+        </div>
+      </div>
+    </div>
     <div class="panel">
       <h3>Coding agents Kaiden runs</h3>
       <p class="sub">Each agent runs in its own isolated sandbox, against hosted or local models</p>
