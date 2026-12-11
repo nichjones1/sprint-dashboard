@@ -315,6 +315,8 @@ details.data td,details.data th{padding:3px 12px 3px 0;text-align:left;border-bo
 @media (max-width:900px){.meetgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.meetgrid>*,.meetgrid>*:nth-child(-n+2){grid-column:span 1}.meetgrid>*:last-child:nth-child(odd){grid-column:1/-1}}
 @media (max-width:600px){.meetgrid{grid-template-columns:minmax(0,1fr)}.meetgrid>*:last-child:nth-child(odd){grid-column:auto}}
 
+.summitWrap{display:grid;gap:14px;scroll-margin-top:16px}
+.subhead{font-size:clamp(22px,3vw,30px);font-weight:900;letter-spacing:-.02em;margin-top:4px}
 footer{margin-top:80px;padding-top:20px;border-top:1px solid var(--line);color:var(--faint);font-size:13px;display:grid;gap:6px;max-width:80ch}
 
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
@@ -369,6 +371,29 @@ footer{margin-top:80px;padding-top:20px;border-top:1px solid var(--line);color:v
         <div class="together"><b>Together</b><span>A team-building activity to open the week</span><span>Two team dinners</span><span>Open discussion time for the conversations no agenda covers</span></div>
       </div>
     </div>
+    <div class="summitWrap" id="summit">
+      <div><p class="eyebrow">Red Hat Summit 2026</p><h3 class="subhead">The team at Red Hat Summit</h3></div>
+    <div class="summit">
+      <div class="stage">
+        <small>Red Hat Summit 2026 · Open Source Theater</small>
+        <span style="font-size:14px">Two lightning talks from the team</span>
+        <div class="talks">
+          <div><b class="num">125</b><span>registered for the Kaiden talk and live demo</span></div>
+          <div><b class="num">30</b><span>registered for the Podman Desktop talk</span></div>
+        </div>
+      </div>
+      <div class="body">
+        <h3>Big rooms, real conversations</h3>
+        <p>Podman Desktop celebrated 4 million downloads at Summit, and the team gave two lightning talks in the Open Source Theater, one on Podman Desktop and one on Kaiden. The Kaiden talk drew the bigger crowd and strong feedback from customers and Red Hat field teams, who said the customers they work with are already building solutions like it. Four themes drove the conversations:</p>
+        <div class="drivers">
+          <div><b>Governance of AI assets</b><span>controls over models, agents and tools</span></div>
+          <div><b>Cost</b><span>keeping AI spend visible and in check</span></div>
+          <div><b>Security constraints</b><span>working inside enterprise rules</span></div>
+          <div><b>From agents to deployments</b><span>moving agents into production</span></div>
+        </div>
+      </div>
+    </div>
+    </div>
     <div class="tea">
       <div class="art">
         <p class="eyebrow">Since August 2026</p>
@@ -407,34 +432,6 @@ footer{margin-top:80px;padding-top:20px;border-top:1px solid var(--line);color:v
         <div class="theme"><h3><i class="dot"></i>How we work</h3><ul><li>New domains, and domain owners as code owners</li><li>Smaller PRs and clearer review expectations</li><li>Triage during sprints and label cleanup</li><li>GitHub access and governance</li></ul></div>
         <div class="theme"><h3><i class="dot"></i>Security and supply chain</h3><ul><li>Dependency monitoring for extension repos</li><li>Handling security update PRs</li><li>A strategy for secrets management</li><li>Opt-in community extensions catalog</li></ul></div>
         <div class="theme"><h3><i class="dot"></i>Demos and updates</h3><ul><li>Kaiden and its command line</li><li>A local AI reviewer</li><li>Kubernetes dashboard update</li><li>Quarterly product updates</li></ul></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Red Hat Summit (cross-product highlight) -->
-  <section class="chapter" id="summit" style="--c:var(--accent)">
-    <div class="chapHead">
-      <p class="eyebrow">Highlight · Red Hat Summit 2026</p>
-      <h2>The team at Red Hat Summit</h2>
-    </div>
-    <div class="summit">
-      <div class="stage">
-        <small>Red Hat Summit 2026 · Open Source Theater</small>
-        <span style="font-size:14px">Two lightning talks from the team</span>
-        <div class="talks">
-          <div><b class="num">125</b><span>registered for the Kaiden talk and live demo</span></div>
-          <div><b class="num">30</b><span>registered for the Podman Desktop talk</span></div>
-        </div>
-      </div>
-      <div class="body">
-        <h3>Big rooms, real conversations</h3>
-        <p>Podman Desktop celebrated 4 million downloads at Summit, and the team gave two lightning talks in the Open Source Theater, one on Podman Desktop and one on Kaiden. The Kaiden talk drew the bigger crowd and strong feedback from customers and Red Hat field teams, who said the customers they work with are already building solutions like it. Four themes drove the conversations:</p>
-        <div class="drivers">
-          <div><b>Governance of AI assets</b><span>controls over models, agents and tools</span></div>
-          <div><b>Cost</b><span>keeping AI spend visible and in check</span></div>
-          <div><b>Security constraints</b><span>working inside enterprise rules</span></div>
-          <div><b>From agents to deployments</b><span>moving agents into production</span></div>
-        </div>
       </div>
     </div>
   </section>
