@@ -290,6 +290,24 @@ details.data td,details.data th{padding:3px 12px 3px 0;text-align:left;border-bo
 @media (prefers-reduced-motion: no-preference){.tea .art svg .steam{animation:steam 3.2s ease-in-out infinite}.tea .art svg .steam:nth-of-type(2){animation-delay:.8s}.tea .art svg .steam:nth-of-type(3){animation-delay:1.6s}}
 @keyframes steam{0%,100%{transform:translateY(0);opacity:.9}50%{transform:translateY(-5px);opacity:.45}}
 
+.org{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 20px;align-items:center;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:14px;padding:20px 22px}
+.org .badge{font-family:var(--f-display);font-weight:900;font-size:22px;letter-spacing:.02em;color:var(--c);border:2px solid var(--c);border-radius:12px;padding:10px 14px;line-height:1}
+.org h3{font-size:19px;font-weight:700}
+.org p{color:var(--muted);font-size:14.5px;margin-top:2px}
+@media (max-width:520px){.org{grid-template-columns:minmax(0,1fr)}}
+
+.meet{display:grid;gap:16px}
+.meetHead{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:center}
+.meetHead h3{font-size:22px;margin-top:4px}
+.meetHead p:not(.eyebrow){color:var(--muted);font-size:15px;margin-top:6px;max-width:56ch}
+.meetFacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:center}
+.meetFacts b{display:block;font-family:var(--f-display);font-size:34px;font-weight:900;line-height:1.1;color:var(--c)}
+.meetFacts span{font-size:13px;color:var(--muted)}
+.meet .theme{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:8px;align-content:start}
+.meet .theme h3{font-size:17px;font-weight:700;display:flex;align-items:center;gap:10px}
+.meet .theme ul{margin:0;padding-left:18px;color:var(--muted);font-size:14.5px;display:grid;gap:4px}
+@media (max-width:760px){.meetHead{grid-template-columns:minmax(0,1fr)}}
+
 footer{margin-top:80px;padding-top:20px;border-top:1px solid var(--line);color:var(--faint);font-size:13px;display:grid;gap:6px;max-width:80ch}
 
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
@@ -442,7 +460,7 @@ footer{margin-top:80px;padding-top:20px;border-top:1px solid var(--line);color:v
     <div class="chapHead">
       <p class="eyebrow">Chapter 4 · Team moments · March 2026</p>
       <h2>Face to face in Paris</h2>
-      <p>In March the team met in person at the Paris office. A week of planning, deep dives and shared meals set the direction for the rest of the year. In August the team started Tea Time, a fortnightly session for sharing what people are building and learning.</p>
+      <p>In March the team met in person at the Paris office. A week of planning, deep dives and shared meals set the direction for the rest of the year. In August the team started Tea Time, a fortnightly session for sharing what people are building and learning, alongside the bi-weekly team meeting where decisions get made.</p>
     </div>
     <div class="paris">
       <div class="art">
@@ -490,6 +508,20 @@ footer{margin-top:80px;padding-top:20px;border-top:1px solid var(--line);color:v
           <li><time>Nov 10</time><span>Three talks: QE coverage improvements from the third quarter, a team bot and a review platform</span><span class="tag">quality &amp; tools</span></li>
           <li><time>Dec 8</time><span>A walkthrough of an AI toolkit</span><span class="tag">AI</span></li>
         </ol>
+      </div>
+    </div>
+    <div class="meet">
+      <div class="meetHead">
+        <div><p class="eyebrow">Every two weeks · all year</p><h3>The bi-weekly team meeting</h3><p>Where the team brings proposals, makes decisions and shares demos. In 2026 it met 22 times, from January 15 to December 3.</p></div>
+        <div class="meetFacts"><div><b>22</b><span>meetings</span></div><div><b>6</b><span>recurring themes</span></div><div><b>2</b><span>weeks apart</span></div></div>
+      </div>
+      <div class="hl">
+        <div class="theme"><h3><i class="dot"></i>Architecture decisions</h3><ul><li>Move app internals to oRPC</li><li>A JSON schema for extension manifests</li><li>Generic update server and air-gap updates</li><li>One codebase for several products</li></ul></div>
+        <div class="theme"><h3><i class="dot"></i>Quality and testing</h3><ul><li>Visual testing in end-to-end tests</li><li>Fully automated QE by the end of Q3</li><li>Bringing QE and development together</li><li>Tests required with new features</li></ul></div>
+        <div class="theme"><h3><i class="dot"></i>Working with AI</h3><ul><li>Keeping AI-generated tests lean</li><li>AI in GitHub interactions</li><li>Labels for AI-friendly issues</li><li>Assigning issues to agents</li></ul></div>
+        <div class="theme"><h3><i class="dot"></i>How we work</h3><ul><li>New domains, and domain owners as code owners</li><li>Smaller PRs and clearer review expectations</li><li>Triage during sprints and label cleanup</li><li>GitHub access and governance</li></ul></div>
+        <div class="theme"><h3><i class="dot"></i>Security and supply chain</h3><ul><li>Dependency monitoring for extension repos</li><li>Handling security update PRs</li><li>A strategy for secrets management</li><li>Opt-in community extensions catalog</li></ul></div>
+        <div class="theme"><h3><i class="dot"></i>Demos and updates</h3><ul><li>Kaiden and its command line</li><li>oRPC and type-safe routing</li><li>Kubernetes dashboard update</li><li>Quarterly product updates</li></ul></div>
       </div>
     </div>
   </section>
