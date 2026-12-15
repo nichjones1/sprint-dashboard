@@ -944,6 +944,7 @@ function renderStrategy(){
   const inBucket=b=>work.filter(r=>r.bucket===b);
   const inWs=id=>work.filter(r=>r.ws===id);
   const totalMerged=work.filter(r=>r.kind==='PR'&&r.merged_at).length||1;
+  const totalDone=work.filter(r=>r.kind==='PR'?!!r.merged_at:r.done).length||1;
   const range=sprintLabels.length?`${sprintLabels[0]}–${sprintLabels[sprintLabels.length-1]}`:'';
 
   // Header + KPI tiles
@@ -955,16 +956,16 @@ function renderStrategy(){
     const st=stats(inBucket(g.id)),pct=st.issues?Math.round(st.done/st.issues*100):0;
     h+=`<div class="stat-tile" ${drillAttr(()=>drill(`${g.id} ${g.title}`,inBucket(g.id)))}>
       <div class="goal-name"><span class="goal-swatch" style="background:${goalVar[g.id]}"></span>${esc(g.title)}</div>
-      <div class="value">${st.merged}<span class="unit">PRs merged</span></div>
-      <div class="delta delta-neutral">${st.done} of ${st.issues} issues done · ${Math.round(st.merged/totalMerged*100)}% of merged PRs</div>
+      <div class="value">${st.merged+st.done}<span class="unit">done &amp; merged</span></div>
+      <div class="delta delta-neutral">${st.merged} PR${st.merged===1?'':'s'} merged · ${st.done} of ${st.issues} issues done · ${Math.round((st.merged+st.done)/totalDone*100)}% of all done work</div>
       <div class="kpi-progress"><div class="kpi-progress-fill" style="width:${pct}%;background:${goalVar[g.id]}"></div></div></div>`;
   }
   for(const b of ['sustaining','unmapped']){
     const st=stats(inBucket(b));
     h+=`<div class="stat-tile" ${drillAttr(()=>drill(bucketTitle(b),inBucket(b),S.buckets[b].summary+' '+NOTE))}>
       <div class="goal-name">${esc(bucketTitle(b))}</div>
-      <div class="value">${st.merged}<span class="unit">PRs merged</span></div>
-      <div class="delta delta-neutral">${st.done} of ${st.issues} issues done · ${Math.round(st.merged/totalMerged*100)}% of merged PRs</div></div>`;
+      <div class="value">${st.merged+st.done}<span class="unit">done &amp; merged</span></div>
+      <div class="delta delta-neutral">${st.merged} PR${st.merged===1?'':'s'} merged · ${st.done} of ${st.issues} issues done · ${Math.round((st.merged+st.done)/totalDone*100)}% of all done work</div></div>`;
   }
   h+='</div><p class="drill-hint">Click any tile, bar or row to see the issues and PRs behind it.</p>';
 
