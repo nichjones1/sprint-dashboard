@@ -220,11 +220,8 @@ a{color:var(--accent)}
 
 <!-- Monthly activity -->
 <section class="slide">
-  <div class="head"><p class="kicker">Activity</p><h2>The busiest autumn yet</h2></div>
-  <div class="cols wide">
-    <div class="card"><h3>Pull requests merged each month</h3><div class="chart" id="c-month"></div></div>
-    <div class="card"><h3>What the work was</h3><div class="hb" id="c-types"></div></div>
-  </div>
+  <div class="head"><p class="kicker">Activity</p><h2>What the work was</h2><p class="lede">Close to 3,000 merged pull requests, by conventional-commit type.</p></div>
+  <div class="body"><div class="card"><div class="hb" id="c-types"></div></div></div>
 </section>
 
 <!-- Releases -->
@@ -336,7 +333,6 @@ const P=D.pd;
 const blocked=(id,items)=>{$(id).innerHTML=items.map(([v,l])=>`<div class="num c"><b>${v}</b><span>${l}</span></div>`).join('')};
 blocked('n-year',[[fmt(P.merged_prs),'pull requests merged across the project'],['7','feature releases, 1.25 to 1.31'],['6M','downloads, reached December&nbsp;9'],[P.first_time_contributors,'people merged their first pull request']]);
 blocked('n-comm',[[P.contributors,`contributors, ${P.first_time_contributors} of them new this year`],[fmt(P.reviews),'code reviews on merged pull requests'],[fmt(P.issues_closed),`issues closed (${fmt(P.bugs_closed)} bugs, ${fmt(P.features_closed)} features)`]]);
-monthBars('c-month',P.merged_by_month,{});
 const TL={feat:'Features',fix:'Fixes',chore:'Chores',refactor:'Refactors',test:'Tests',docs:'Docs',ci:'CI',other:'Other'};
 const hbar=(id,obj,n)=>{const e=Object.entries(obj).slice(0,n),mx=Math.max(...e.map(x=>x[1]));$(id).innerHTML=e.map(([k,v])=>`<div class="r"><span>${esc(k)}</span><div class="t"><div class="f" style="width:${v/mx*100}%"></div></div><span class="n">${fmt(v)}</span></div>`).join('')};
 hbar('c-types',Object.fromEntries(Object.entries(P.pr_types).filter(([k])=>k!=='other').map(([k,v])=>[TL[k]||k,v])),7);

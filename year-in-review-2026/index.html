@@ -452,13 +452,10 @@ footer{margin-top:80px;padding-top:20px;border-top:1px solid var(--line);color:v
     <div class="chapHead">
       <p class="eyebrow">Chapter 2 · GitHub · podman-desktop org</p>
       <h2>Podman Desktop</h2>
-      <p>Seven feature releases, one roughly every six weeks, and the busiest autumn the project has had. October alone saw 344 pull requests merged.</p>
+      <p>Seven feature releases, one roughly every six weeks, and close to 3,000 pull requests merged across the project.</p>
     </div>
     <div class="stats" id="pd-stats"></div>
-    <div class="two">
-      <div class="panel"><h3>Pull requests merged each month</h3><p class="sub">Across all repositories in the org. December runs to the 10th.</p><div class="chart" id="pd-chart"></div></div>
-      <div class="panel"><h3>What the work was</h3><p class="sub">Merged PRs by conventional-commit type</p><div class="mix" id="pd-mix"></div></div>
-    </div>
+    <div class="panel"><h3>What the work was</h3><p class="sub">Merged PRs by conventional-commit type</p><div class="mix" id="pd-mix"></div></div>
     <div class="releases" id="pd-releases"></div>
     <div class="road">
       <div class="head">
@@ -516,15 +513,12 @@ footer{margin-top:80px;padding-top:20px;border-top:1px solid var(--line);color:v
       <div>
         <p class="eyebrow">Chapter 4 · GitHub · openkaiden org</p>
         <h2>Kaiden</h2>
-        <p>One desktop workspace for AI models, coding agents, MCP servers and the containers they run in. Kaiden went from 22 merged PRs in January to 246 in April, shipped its first build that spring, and features made up the largest share of the year’s work.</p>
+        <p>One desktop workspace for AI models, coding agents, MCP servers and the containers they run in. Kaiden shipped its first build in the spring, and features made up the largest share of the year’s work.</p>
       </div>
       <img class="mascot" src="img/kd-bear.jpg" alt="Kaiden mascot: a bear wearing VR goggles and a collared shirt with a K on it">
     </div>
     <div class="stats" id="kd-stats"></div>
-    <div class="two">
-      <div class="panel"><h3>Pull requests merged each month</h3><p class="sub">Across all repositories in the org. December runs to the 10th.</p><div class="chart" id="kd-chart"></div></div>
-      <div class="panel"><h3>What the work was</h3><p class="sub">Merged PRs by conventional-commit type</p><div class="mix" id="kd-mix"></div></div>
-    </div>
+    <div class="panel"><h3>What the work was</h3><p class="sub">Merged PRs by conventional-commit type</p><div class="mix" id="kd-mix"></div></div>
     <div class="panel">
       <h3>From first build to 0.5</h3>
       <p class="sub">20 releases in 2026, counting pre-releases. Solid boxes are stable releases, dashed boxes are pre-releases.</p>
@@ -610,14 +604,13 @@ function topMix(obj,n=6){const e=Object.entries(obj).sort((a,b)=>b[1]-a[1]);cons
 // Podman Desktop
 const P=D.pd;
 stats('pd-stats',[
-  [fmt(P.merged_prs),'pull requests merged',`${fmt(P.merged_by_month['2026-10'])} in October, the busiest month`],
+  [fmt(P.merged_prs),'pull requests merged','across every repository in the org'],
   [fmt(P.issues_closed),'issues closed',`${fmt(P.bugs_closed)} bugs · ${fmt(P.features_closed)} features`],
   [fmt(P.reviews),'code reviews','on merged pull requests'],
   [P.contributors,'contributors',`${P.first_time_contributors} of them new this year`],
   [P.median_days_to_merge+' day','median time to merge','from opening a PR'],
   ['+'+k(P.lines_added),'lines added',`−${k(P.lines_deleted)} removed`],
 ]);
-bars('pd-chart',P.merged_by_month,'PRs merged');
 mix('pd-mix',topMix(P.pr_types),TYPE_LABELS);
 $('pd-releases').innerHTML=[...D.releases].reverse().map((r,i)=>`<article class="rel${i===0?' featured':''}">
   <img src="img/${r.img}-banner.jpg" alt="Podman Desktop ${r.v} release banner" loading="lazy">
@@ -637,14 +630,13 @@ if(D.million_pace){const M=D.million_pace,mx=Math.max(M.before,M.after);
 // Kaiden
 const K=D.kd;
 stats('kd-stats',[
-  [fmt(K.merged_prs),'pull requests merged',`${K.merged_by_month['2026-04']} in April, the busiest month`],
+  [fmt(K.merged_prs),'pull requests merged','across every repository in the org'],
   [fmt(K.issues_closed),'issues closed',`${fmt(K.bugs_closed)} bugs · ${fmt(K.features_closed)} features`],
   [fmt(K.reviews),'code reviews','on merged pull requests'],
   [K.contributors,'contributors',`${K.first_time_contributors} of them new this year`],
   ['Same day','median time to merge','from opening a PR'],
   ['+'+k(K.lines_added),'lines added',`−${k(K.lines_deleted)} removed`],
 ]);
-bars('kd-chart',K.merged_by_month,'PRs merged');
 mix('kd-mix',topMix(K.pr_types),TYPE_LABELS);
 mix('kd-repos',topMix(K.repos,5));
 $('kd-path').innerHTML=K.path.map((r,i)=>`${i?'<i class="arrow" aria-hidden="true"></i>':''}<div class="stop${r.pre?' pre':''}"><b>${esc(r.label)}</b><span>${esc(r.date)}</span></div>`).join('');
