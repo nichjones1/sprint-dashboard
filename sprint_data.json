@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T04:53:29.625575",
+  "generated_at": "2026-12-16T20:04:03.914132",
   "projects": {
     "Podman Desktop": {
       "github_org": "podman-desktop",
@@ -7,60 +7,60 @@
         "Sprint 302": {
           "start_date": "2026-12-16",
           "duration": 21,
-          "total_items": 203,
-          "done_items": 3,
-          "total_story_points": 114.0,
+          "total_items": 185,
+          "done_items": 12,
+          "total_story_points": 113.0,
           "done_story_points": 0,
           "statuses": {
             "\ud83d\udea5 In Review": 21,
-            "\ud83d\udea7 In Progress": 29,
-            "\ud83d\udcc5 Planned": 69,
-            "\u23f3On Hold": 22,
-            "\u2714\ufe0f Done": 3,
-            "None": 12,
-            "\ud83d\udccb Backlog": 47
+            "\ud83d\udea7 In Progress": 37,
+            "\ud83d\udcc5 Planned": 65,
+            "\u23f3On Hold": 10,
+            "\u2714\ufe0f Done": 12,
+            "\ud83d\udccb Backlog": 36,
+            "None": 4
           },
           "goals": {
-            "Uncategorized": 122,
-            "Dashboard": 3,
+            "Uncategorized": 107,
             "Bug Fix": 5,
+            "QE": 58,
+            "Dashboard": 2,
             "Design": 2,
-            "Technical Debt": 7,
-            "QE": 61,
+            "Technical Debt": 8,
             "Documentation": 3
           },
           "priorities": {
-            "Critical": 17,
-            "\ud83c\udf0b Urgent": 8,
-            "None": 108,
+            "None": 95,
             "\ud83c\udfdd Low": 12,
-            "\ud83c\udfd4 High": 27,
-            "\ud83c\udfd5 Medium": 31
+            "Critical": 17,
+            "\ud83c\udf0b Urgent": 7,
+            "\ud83c\udfd4 High": 25,
+            "\ud83c\udfd5 Medium": 29
           },
           "assignees": {
-            "gastoner": 16,
+            "gastoner": 15,
             "axel7083": 15,
-            "odockal": 14,
-            "ScrewTSW": 13,
-            "simonrey1": 12,
-            "vancura": 11,
+            "simonrey1": 14,
+            "ScrewTSW": 12,
+            "cdrage": 11,
             "JustMell0": 11,
-            "cdrage": 10,
             "amisskii": 10,
+            "odockal": 10,
+            "vancura": 8,
             "benoitf": 8,
             "danivilla9": 7,
-            "vzhukovs": 6,
-            "bmahabirbu": 6,
+            "cbr7": 5,
             "dgolovin": 5,
-            "cbr7": 5
+            "vzhukovs": 5,
+            "feloy": 4
           },
           "repos": {
-            "podman-desktop": 122,
-            "podman-desktop-internal": 34,
+            "podman-desktop": 110,
+            "podman-desktop-internal": 32,
             "e2e": 8,
-            "podman-desktop-extension-ai-lab": 8,
             "wslc-bridge": 7,
             "podman-desktop-redhat-account-ext": 5,
+            "podman-desktop-extension-ai-lab": 4,
             "crc-extension": 3,
             "podman-desktop-catalog": 3,
             "gh-extensions-actions": 2,
@@ -74,6 +74,82 @@
             "extension-lima": 1
           },
           "items": [
+            {
+              "number": 19705,
+              "title": "feat(renderer): migrate remaining Tooltip wrapper usages to attachment",
+              "repo": "podman-desktop",
+              "url": "https://github.com/podman-desktop/podman-desktop/issues/19705",
+              "type": "Issue",
+              "status": "\ud83d\udea5 In Review",
+              "state": "OPEN",
+              "goal": null,
+              "priority": null,
+              "points": 5.0,
+              "assignees": [
+                "simonrey1"
+              ]
+            },
+            {
+              "number": 20265,
+              "title": "fix(ui): keep tooltip visible while the trigger is hovered or focused",
+              "repo": "podman-desktop",
+              "url": "https://github.com/podman-desktop/podman-desktop/issues/20265",
+              "type": "Issue",
+              "status": "\ud83d\udea5 In Review",
+              "state": "OPEN",
+              "goal": "Bug Fix",
+              "priority": "\ud83c\udfdd Low",
+              "points": 3.0,
+              "assignees": [
+                "simonrey1"
+              ]
+            },
+            {
+              "number": 20271,
+              "title": "Investigation of the stability of the GH Actions workflow on the core repo",
+              "repo": "podman-desktop",
+              "url": "https://github.com/podman-desktop/podman-desktop/issues/20271",
+              "type": "Issue",
+              "status": "\ud83d\udea7 In Progress",
+              "state": "OPEN",
+              "goal": "QE",
+              "priority": "Critical",
+              "points": 1.0,
+              "assignees": [
+                "danivilla9",
+                "simonrey1"
+              ]
+            },
+            {
+              "number": 20526,
+              "title": "E2E jobs failing on PR checks: Windows jobs since Dec 9, production smoke more often since Dec 7",
+              "repo": "podman-desktop",
+              "url": "https://github.com/podman-desktop/podman-desktop/issues/20526",
+              "type": "Issue",
+              "status": "\ud83d\udea7 In Progress",
+              "state": "OPEN",
+              "goal": null,
+              "priority": null,
+              "points": null,
+              "assignees": [
+                "simonrey1"
+              ]
+            },
+            {
+              "number": 19927,
+              "title": "test(e2e): add e2e tests for the \"secrets\" feature",
+              "repo": "podman-desktop",
+              "url": "https://github.com/podman-desktop/podman-desktop/issues/19927",
+              "type": "Issue",
+              "status": "\ud83d\udea7 In Progress",
+              "state": "OPEN",
+              "goal": "QE",
+              "priority": null,
+              "points": 1.0,
+              "assignees": [
+                "cbr7"
+              ]
+            },
             {
               "number": 1575,
               "title": "Expose context-scoped resource creation for Kubify through the Dashboard API",
@@ -114,6 +190,21 @@
               "state": "OPEN",
               "goal": "Dashboard",
               "priority": "\ud83c\udf0b Urgent",
+              "points": null,
+              "assignees": [
+                "vancura"
+              ]
+            },
+            {
+              "number": 17694,
+              "title": "Custom font support for downstream products",
+              "repo": "podman-desktop",
+              "url": "https://github.com/podman-desktop/podman-desktop/issues/17694",
+              "type": "Issue",
+              "status": "\ud83d\udea5 In Review",
+              "state": "OPEN",
+              "goal": null,
+              "priority": null,
               "points": null,
               "assignees": [
                 "vancura"
@@ -165,21 +256,6 @@
               ]
             },
             {
-              "number": 17694,
-              "title": "Custom font support for downstream products",
-              "repo": "podman-desktop",
-              "url": "https://github.com/podman-desktop/podman-desktop/issues/17694",
-              "type": "Issue",
-              "status": "\ud83d\udea5 In Review",
-              "state": "OPEN",
-              "goal": null,
-              "priority": null,
-              "points": null,
-              "assignees": [
-                "vancura"
-              ]
-            },
-            {
               "number": 19486,
               "title": "Implementation: Ability to predefine remote SSH connections / set them up in managed configuration",
               "repo": "podman-desktop",
@@ -210,6 +286,21 @@
               ]
             },
             {
+              "number": 1288,
+              "title": "Sprint 301 Discord and Slack Feedback channel monitoring",
+              "repo": "podman-desktop-internal",
+              "url": "https://github.com/redhat-developer/podman-desktop-internal/issues/1288",
+              "type": "Issue",
+              "status": "\u2714\ufe0f Done",
+              "state": "CLOSED",
+              "goal": null,
+              "priority": null,
+              "points": null,
+              "assignees": [
+                "cdrage"
+              ]
+            },
+            {
               "number": 15960,
               "title": "Dialogs: Simplify with four+ buttons to reduce cognitive load",
               "repo": "podman-desktop",
@@ -225,17 +316,19 @@
               ]
             },
             {
-              "number": 19644,
-              "title": "Implement Learning Center dashboard section",
+              "number": 19990,
+              "title": "Update prompts: rethink how we offer Podman Desktop and Podman updates",
               "repo": "podman-desktop",
-              "url": "https://github.com/podman-desktop/podman-desktop/issues/19644",
+              "url": "https://github.com/podman-desktop/podman-desktop/issues/19990",
               "type": "Issue",
-              "status": "\u23f3On Hold",
+              "status": "\ud83d\udcc5 Planned",
               "state": "OPEN",
-              "goal": "Dashboard",
-              "priority": "\ud83c\udf0b Urgent",
-              "points": 2.0,
-              "assignees": []
+              "goal": "Design",
+              "priority": null,
+              "points": null,
+              "assignees": [
+                "vancura"
+              ]
             },
             {
               "number": 18334,
@@ -265,34 +358,6 @@
               "points": null,
               "assignees": [
                 "ShiranHi"
-              ]
-            },
-            {
-              "number": 7783,
-              "title": "Allow to push image after the build without leaving 'Build Image' page",
-              "repo": "podman-desktop",
-              "url": "https://github.com/podman-desktop/podman-desktop/issues/7783",
-              "type": "Issue",
-              "status": null,
-              "state": "OPEN",
-              "goal": null,
-              "priority": null,
-              "points": null,
-              "assignees": []
-            },
-            {
-              "number": 19667,
-              "title": "Document the focusable-disabled Button pattern in `DESIGN-GUIDELINES`",
-              "repo": "podman-desktop",
-              "url": "https://github.com/podman-desktop/podman-desktop/issues/19667",
-              "type": "Issue",
-              "status": "\u23f3On Hold",
-              "state": "OPEN",
-              "goal": null,
-              "priority": null,
-              "points": null,
-              "assignees": [
-                "vancura"
               ]
             },
             {
@@ -369,34 +434,6 @@
               "assignees": [
                 "ScrewTSW"
               ]
-            },
-            {
-              "number": 1144,
-              "title": "Installation and configuration of Pancetta machine",
-              "repo": "podman-desktop-internal",
-              "url": "https://github.com/redhat-developer/podman-desktop-internal/issues/1144",
-              "type": "Issue",
-              "status": "\u23f3On Hold",
-              "state": "OPEN",
-              "goal": "QE",
-              "priority": "\ud83c\udfd4 High",
-              "points": null,
-              "assignees": [
-                "ScrewTSW"
-              ]
-            },
-            {
-              "number": 16809,
-              "title": "Global navigation: Keyboard shortcuts for screen switching",
-              "repo": "podman-desktop",
-              "url": "https://github.com/podman-desktop/podman-desktop/issues/16809",
-              "type": "Issue",
-              "status": null,
-              "state": "OPEN",
-              "goal": null,
-              "priority": null,
-              "points": null,
-              "assignees": []
             },
             {
               "number": 16810,
@@ -702,7 +739,7 @@
               "repo": "podman-desktop",
               "url": "https://github.com/podman-desktop/podman-desktop/issues/18932",
               "type": "Issue",
-              "status": "\ud83d\udcc5 Planned",
+              "status": "\ud83d\udea7 In Progress",
               "state": "OPEN",
               "goal": null,
               "priority": null,
@@ -792,7 +829,7 @@
               "repo": "podman-desktop",
               "url": "https://github.com/podman-desktop/podman-desktop/issues/18990",
               "type": "Issue",
-              "status": "\ud83d\udcc5 Planned",
+              "status": "\ud83d\udea7 In Progress",
               "state": "OPEN",
               "goal": null,
               "priority": "\ud83c\udfdd Low",
@@ -830,19 +867,6 @@
               "assignees": [
                 "gastoner"
               ]
-            },
-            {
-              "number": 1115,
-              "title": "WSLC provider: container and image read surface",
-              "repo": "podman-desktop-internal",
-              "url": "https://github.com/redhat-developer/podman-desktop-internal/issues/1115",
-              "type": "Issue",
-              "status": "\ud83d\udcc5 Planned",
-              "state": "OPEN",
-              "goal": null,
-              "priority": "\ud83c\udfd4 High",
-              "points": null,
-              "assignees": []
             },
             {
               "number": 1116,
@@ -890,21 +914,6 @@
               ]
             },
             {
-              "number": 19234,
-              "title": "Investigate failures from the e2e tests that are run with system forwarding proxy",
-              "repo": "podman-desktop",
-              "url": "https://github.com/podman-desktop/podman-desktop/issues/19234",
-              "type": "Issue",
-              "status": "\ud83d\udcc5 Planned",
-              "state": "OPEN",
-              "goal": "QE",
-              "priority": "\ud83c\udfd5 Medium",
-              "points": 1.0,
-              "assignees": [
-                "odockal"
-              ]
-            },
-            {
               "number": 19235,
               "title": "Customize the configuration of the proxy used for Proxy traffic routing e2e test",
               "repo": "podman-desktop",
@@ -930,6 +939,21 @@
               "goal": null,
               "priority": null,
               "points": null,
+              "assignees": [
+                "simonrey1"
+              ]
+            },
+            {
+              "number": 20595,
+              "title": "Investigate blockers for TypeScript 7 update",
+              "repo": "podman-desktop",
+              "url": "https://github.com/podman-desktop/podman-desktop/issues/20595",
+              "type": "Issue",
+              "status": "\ud83d\udccb Backlog",
+              "state": "OPEN",
+              "goal": "Technical Debt",
+              "priority": "\ud83c\udfd5 Medium",
+              "points": 5.0,
               "assignees": [
                 "simonrey1"
               ]
@@ -1273,6 +1297,21 @@
               ]
             },
             {
+              "number": 1142,
+              "title": "Installation and configuration of Jambon machine",
+              "repo": "podman-desktop-internal",
+              "url": "https://github.com/redhat-developer/podman-desktop-internal/issues/1142",
+              "type": "Issue",
+              "status": "\u23f3On Hold",
+              "state": "OPEN",
+              "goal": "QE",
+              "priority": null,
+              "points": null,
+              "assignees": [
+                "ScrewTSW"
+              ]
+            },
+            {
               "number": 19379,
               "title": "[managed-configuration] Add a positive control to the providers.allowUpdate e2e test",
               "repo": "podman-desktop",
@@ -1288,16 +1327,16 @@
               ]
             },
             {
-              "number": 1142,
-              "title": "Installation and configuration of Jambon machine",
-              "repo": "podman-desktop-internal",
-              "url": "https://github.com/redhat-developer/podman-desktop-internal/issues/1142",
+              "number": 5023,
+              "title": "[AI Lab] Investigate and fix MacOS OpenShift pipelines tests",
+              "repo": "podman-desktop-extension-ai-lab",
+              "url": "https://github.com/containers/podman-desktop-extension-ai-lab/issues/5023",
               "type": "Issue",
-              "status": "\u23f3On Hold",
+              "status": "\ud83d\udea7 In Progress",
               "state": "OPEN",
               "goal": "QE",
-              "priority": null,
-              "points": null,
+              "priority": "\ud83c\udf0b Urgent",
+              "points": 1.0,
               "assignees": [
                 "ScrewTSW"
               ]
@@ -1348,21 +1387,6 @@
               ]
             },
             {
-              "number": 1294,
-              "title": "Cover SSO onboarding functionality with an E2E test",
-              "repo": "podman-desktop-redhat-account-ext",
-              "url": "https://github.com/redhat-developer/podman-desktop-redhat-account-ext/issues/1294",
-              "type": "Issue",
-              "status": "\ud83d\udcc5 Planned",
-              "state": "OPEN",
-              "goal": "QE",
-              "priority": null,
-              "points": 1.0,
-              "assignees": [
-                "odockal"
-              ]
-            },
-            {
               "number": 19423,
               "title": "refactor-epic: split packages/renderer in 3 new packages",
               "repo": "podman-desktop",
@@ -1405,21 +1429,6 @@
               "points": null,
               "assignees": [
                 "benoitf"
-              ]
-            },
-            {
-              "number": 19464,
-              "title": "Add option to run PD app with mcp-testing skill from a production binary",
-              "repo": "podman-desktop",
-              "url": "https://github.com/podman-desktop/podman-desktop/issues/19464",
-              "type": "Issue",
-              "status": "\u23f3On Hold",
-              "state": "OPEN",
-              "goal": "QE",
-              "priority": "\ud83c\udfd5 Medium",
-              "points": 1.0,
-              "assignees": [
-                "odockal"
               ]
             },
             {
@@ -1498,21 +1507,6 @@
               ]
             },
             {
-              "number": 19372,
-              "title": "Remove the obsolete `storybook-hmr` skill",
-              "repo": "podman-desktop",
-              "url": "https://github.com/podman-desktop/podman-desktop/issues/19372",
-              "type": "Issue",
-              "status": "\u23f3On Hold",
-              "state": "OPEN",
-              "goal": null,
-              "priority": null,
-              "points": null,
-              "assignees": [
-                "vancura"
-              ]
-            },
-            {
               "number": 19610,
               "title": "move website to its own repository",
               "repo": "podman-desktop",
@@ -1556,45 +1550,6 @@
               "assignees": [
                 "vzhukovs"
               ]
-            },
-            {
-              "number": 19641,
-              "title": "Implement Getting Started dashboard section",
-              "repo": "podman-desktop",
-              "url": "https://github.com/podman-desktop/podman-desktop/issues/19641",
-              "type": "Issue",
-              "status": "\ud83d\udccb Backlog",
-              "state": "OPEN",
-              "goal": null,
-              "priority": null,
-              "points": null,
-              "assignees": []
-            },
-            {
-              "number": 19642,
-              "title": "Implement System Overview dashboard section",
-              "repo": "podman-desktop",
-              "url": "https://github.com/podman-desktop/podman-desktop/issues/19642",
-              "type": "Issue",
-              "status": "\ud83d\udccb Backlog",
-              "state": "OPEN",
-              "goal": null,
-              "priority": null,
-              "points": null,
-              "assignees": []
-            },
-            {
-              "number": 19643,
-              "title": "Implement Release Notes dashboard section",
-              "repo": "podman-desktop",
-              "url": "https://github.com/podman-desktop/podman-desktop/issues/19643",
-              "type": "Issue",
-              "status": "\ud83d\udccb Backlog",
-              "state": "OPEN",
-              "goal": null,
-              "priority": null,
-              "points": null,
-              "assignees": []
             },
             {
               "number": 48,
@@ -1662,7 +1617,7 @@
               "repo": "podman-desktop-catalog",
               "url": "https://github.com/podman-desktop/podman-desktop-catalog/issues/1440",
               "type": "Issue",
-              "status": "\ud83d\udccb Backlog",
+              "status": "\ud83d\udcc5 Planned",
               "state": "OPEN",
               "goal": "QE",
               "priority": null,
@@ -1677,7 +1632,7 @@
               "repo": "podman-desktop-catalog",
               "url": "https://github.com/podman-desktop/podman-desktop-catalog/issues/1441",
               "type": "Issue",
-              "status": "\ud83d\udccb Backlog",
+              "status": "\ud83d\udcc5 Planned",
               "state": "OPEN",
               "goal": "QE",
               "priority": null,
@@ -1714,36 +1669,6 @@
               "points": null,
               "assignees": [
                 "Sagar07Kr"
-              ]
-            },
-            {
-              "number": 19705,
-              "title": "feat(renderer): migrate remaining Tooltip wrapper usages to attachment",
-              "repo": "podman-desktop",
-              "url": "https://github.com/podman-desktop/podman-desktop/issues/19705",
-              "type": "Issue",
-              "status": "\ud83d\udea5 In Review",
-              "state": "OPEN",
-              "goal": null,
-              "priority": null,
-              "points": 5.0,
-              "assignees": [
-                "simonrey1"
-              ]
-            },
-            {
-              "number": 1215,
-              "title": "Adjust and reconsider our business application records under RH hub",
-              "repo": "podman-desktop-internal",
-              "url": "https://github.com/redhat-developer/podman-desktop-internal/issues/1215",
-              "type": "Issue",
-              "status": "\ud83d\udcc5 Planned",
-              "state": "OPEN",
-              "goal": null,
-              "priority": null,
-              "points": 1.0,
-              "assignees": [
-                "odockal"
               ]
             },
             {
@@ -1833,21 +1758,6 @@
               "assignees": []
             },
             {
-              "number": 19846,
-              "title": "Add instruction to AGENTS.md and Playwright skills to export new modules via index.ts in tests/playwright project",
-              "repo": "podman-desktop",
-              "url": "https://github.com/podman-desktop/podman-desktop/issues/19846",
-              "type": "Issue",
-              "status": "\ud83d\udcc5 Planned",
-              "state": "OPEN",
-              "goal": "QE",
-              "priority": "\ud83c\udfd5 Medium",
-              "points": 1.0,
-              "assignees": [
-                "odockal"
-              ]
-            },
-            {
               "number": 10042,
               "title": "enhance Podman Desktop startup",
               "repo": "podman-desktop",
@@ -1878,36 +1788,6 @@
               ]
             },
             {
-              "number": 19927,
-              "title": "test(e2e): add e2e tests for the \"secrets\" feature",
-              "repo": "podman-desktop",
-              "url": "https://github.com/podman-desktop/podman-desktop/issues/19927",
-              "type": "Issue",
-              "status": "\ud83d\udea7 In Progress",
-              "state": "OPEN",
-              "goal": "QE",
-              "priority": null,
-              "points": 1.0,
-              "assignees": [
-                "cbr7"
-              ]
-            },
-            {
-              "number": 4839,
-              "title": "Add model Granite Vision 4.1 4B to the Podman AI Lab catalog",
-              "repo": "podman-desktop-extension-ai-lab",
-              "url": "https://github.com/containers/podman-desktop-extension-ai-lab/issues/4839",
-              "type": "Issue",
-              "status": "\u23f3On Hold",
-              "state": "OPEN",
-              "goal": null,
-              "priority": null,
-              "points": null,
-              "assignees": [
-                "bmahabirbu"
-              ]
-            },
-            {
               "number": 4842,
               "title": "Add model Qwen 2.5 Coder 3B to the Podman AI Lab catalog",
               "repo": "podman-desktop-extension-ai-lab",
@@ -1923,57 +1803,12 @@
               ]
             },
             {
-              "number": 4846,
-              "title": "Add model Granite Embedding 278M to the Podman AI Lab catalog",
-              "repo": "podman-desktop-extension-ai-lab",
-              "url": "https://github.com/containers/podman-desktop-extension-ai-lab/issues/4846",
-              "type": "Issue",
-              "status": "\u23f3On Hold",
-              "state": "OPEN",
-              "goal": null,
-              "priority": null,
-              "points": null,
-              "assignees": [
-                "bmahabirbu"
-              ]
-            },
-            {
-              "number": 4852,
-              "title": "Add model Qwen3 Embedding 0.6B to the Podman AI Lab catalog",
-              "repo": "podman-desktop-extension-ai-lab",
-              "url": "https://github.com/containers/podman-desktop-extension-ai-lab/issues/4852",
-              "type": "Issue",
-              "status": "\u23f3On Hold",
-              "state": "OPEN",
-              "goal": null,
-              "priority": null,
-              "points": null,
-              "assignees": [
-                "bmahabirbu"
-              ]
-            },
-            {
-              "number": 4853,
-              "title": "Add model GLM-4.6V-Flash 9B to the Podman AI Lab catalog",
-              "repo": "podman-desktop-extension-ai-lab",
-              "url": "https://github.com/containers/podman-desktop-extension-ai-lab/issues/4853",
-              "type": "Issue",
-              "status": "\u23f3On Hold",
-              "state": "OPEN",
-              "goal": null,
-              "priority": null,
-              "points": null,
-              "assignees": [
-                "bmahabirbu"
-              ]
-            },
-            {
               "number": 4862,
               "title": "Remove model Mistral 7B Instruct v0.2 (OpenVINO) from the Podman AI Lab catalog",
               "repo": "podman-desktop-extension-ai-lab",
               "url": "https://github.com/containers/podman-desktop-extension-ai-lab/issues/4862",
               "type": "Issue",
-              "status": "\u23f3On Hold",
+              "status": "\ud83d\udea7 In Progress",
               "state": "OPEN",
               "goal": null,
               "priority": null,
@@ -1998,27 +1833,12 @@
               ]
             },
             {
-              "number": 19990,
-              "title": "Update prompts: rethink how we offer Podman Desktop and Podman updates",
-              "repo": "podman-desktop",
-              "url": "https://github.com/podman-desktop/podman-desktop/issues/19990",
-              "type": "Issue",
-              "status": "\ud83d\udcc5 Planned",
-              "state": "OPEN",
-              "goal": "Design",
-              "priority": null,
-              "points": null,
-              "assignees": [
-                "vancura"
-              ]
-            },
-            {
               "number": 20006,
               "title": "feat(statusbar): update status bar container and item layout (height, spacing, separators)",
               "repo": "podman-desktop",
               "url": "https://github.com/podman-desktop/podman-desktop/issues/20006",
               "type": "Issue",
-              "status": "\ud83d\udea5 In Review",
+              "status": "\ud83d\udea7 In Progress",
               "state": "OPEN",
               "goal": null,
               "priority": "Critical",
@@ -2063,8 +1883,8 @@
               "repo": "agent-skills",
               "url": "https://github.com/podman-desktop/agent-skills/issues/6",
               "type": "Issue",
-              "status": "\ud83d\udea5 In Review",
-              "state": "OPEN",
+              "status": "\u2714\ufe0f Done",
+              "state": "CLOSED",
               "goal": null,
               "priority": null,
               "points": null,
@@ -2078,7 +1898,7 @@
               "repo": "agent-skills",
               "url": "https://github.com/podman-desktop/agent-skills/issues/4",
               "type": "Issue",
-              "status": "\ud83d\udccb Backlog",
+              "status": "\ud83d\udea5 In Review",
               "state": "OPEN",
               "goal": null,
               "priority": null,
@@ -2107,21 +1927,6 @@
               "url": "https://github.com/podman-desktop/e2e/issues/735",
               "type": "Issue",
               "status": "\ud83d\udcc5 Planned",
-              "state": "OPEN",
-              "goal": "QE",
-              "priority": "\ud83c\udf0b Urgent",
-              "points": 1.0,
-              "assignees": [
-                "ScrewTSW"
-              ]
-            },
-            {
-              "number": 5023,
-              "title": "[AI Lab] Investigate and fix MacOS OpenShift pipelines tests",
-              "repo": "podman-desktop-extension-ai-lab",
-              "url": "https://github.com/containers/podman-desktop-extension-ai-lab/issues/5023",
-              "type": "Issue",
-              "status": "\ud83d\udea7 In Progress",
               "state": "OPEN",
               "goal": "QE",
               "priority": "\ud83c\udf0b Urgent",
@@ -2219,21 +2024,6 @@
               ]
             },
             {
-              "number": 1267,
-              "title": "Create a CMDB ID for a Mac Machines in the Brno Lab",
-              "repo": "podman-desktop-internal",
-              "url": "https://github.com/redhat-developer/podman-desktop-internal/issues/1267",
-              "type": "Issue",
-              "status": "\ud83d\udea7 In Progress",
-              "state": "OPEN",
-              "goal": "QE",
-              "priority": null,
-              "points": 1.0,
-              "assignees": [
-                "odockal"
-              ]
-            },
-            {
               "number": 1247,
               "title": "Mac machines in lab running out of ephemeral ports `EADDRNOTAVAIL` orphaned gvproxy processes endlessly trying to open outward connections",
               "repo": "podman-desktop-internal",
@@ -2259,36 +2049,6 @@
               "points": null,
               "assignees": [
                 "axel7083"
-              ]
-            },
-            {
-              "number": 20158,
-              "title": "bug: a protocol link that starts the application opens the Dashboard instead of the requested page",
-              "repo": "podman-desktop",
-              "url": "https://github.com/podman-desktop/podman-desktop/issues/20158",
-              "type": "Issue",
-              "status": "\ud83d\udccb Backlog",
-              "state": "OPEN",
-              "goal": null,
-              "priority": null,
-              "points": null,
-              "assignees": [
-                "vzhukovs"
-              ]
-            },
-            {
-              "number": 20159,
-              "title": "feat: guide the user when a link points to an extension id that does not exist",
-              "repo": "podman-desktop",
-              "url": "https://github.com/podman-desktop/podman-desktop/issues/20159",
-              "type": "Issue",
-              "status": "\ud83d\udccb Backlog",
-              "state": "OPEN",
-              "goal": null,
-              "priority": null,
-              "points": null,
-              "assignees": [
-                "vzhukovs"
               ]
             },
             {
@@ -2370,8 +2130,8 @@
               "repo": "podman-desktop",
               "url": "https://github.com/podman-desktop/podman-desktop/issues/20249",
               "type": "Issue",
-              "status": "\ud83d\udcc5 Planned",
-              "state": "OPEN",
+              "status": "\u2714\ufe0f Done",
+              "state": "CLOSED",
               "goal": "Technical Debt",
               "priority": "\ud83c\udfdd Low",
               "points": null,
@@ -2395,37 +2155,6 @@
               ]
             },
             {
-              "number": 20265,
-              "title": "fix(ui): keep tooltip visible while the trigger is hovered or focused",
-              "repo": "podman-desktop",
-              "url": "https://github.com/podman-desktop/podman-desktop/issues/20265",
-              "type": "Issue",
-              "status": "\ud83d\udccb Backlog",
-              "state": "OPEN",
-              "goal": "Bug Fix",
-              "priority": "\ud83c\udfdd Low",
-              "points": 3.0,
-              "assignees": [
-                "simonrey1"
-              ]
-            },
-            {
-              "number": 20271,
-              "title": "Investigation of the stability of the GH Actions workflow on the core repo",
-              "repo": "podman-desktop",
-              "url": "https://github.com/podman-desktop/podman-desktop/issues/20271",
-              "type": "Issue",
-              "status": "\ud83d\udcc5 Planned",
-              "state": "OPEN",
-              "goal": "QE",
-              "priority": "Critical",
-              "points": 1.0,
-              "assignees": [
-                "danivilla9",
-                "simonrey1"
-              ]
-            },
-            {
               "number": 1280,
               "title": "Velocity AI Business case for Test results AI evaluation tool",
               "repo": "podman-desktop-internal",
@@ -2438,21 +2167,6 @@
               "points": 1.0,
               "assignees": [
                 "odockal"
-              ]
-            },
-            {
-              "number": 20300,
-              "title": "Explain why Run image, Build image and provider \"Create new\" buttons are disabled",
-              "repo": "podman-desktop",
-              "url": "https://github.com/podman-desktop/podman-desktop/issues/20300",
-              "type": "Issue",
-              "status": "\u23f3On Hold",
-              "state": "OPEN",
-              "goal": null,
-              "priority": null,
-              "points": 2.0,
-              "assignees": [
-                "vancura"
               ]
             },
             {
@@ -2472,17 +2186,17 @@
             },
             {
               "number": 1286,
-              "title": "Assess domains - ensure we have appropriate coverage (Nichole)",
+              "title": "Assess domains - ensure we have appropriate coverage",
               "repo": "podman-desktop-internal",
               "url": "https://github.com/redhat-developer/podman-desktop-internal/issues/1286",
               "type": "Issue",
-              "status": "\ud83d\udccb Backlog",
+              "status": "\ud83d\udea7 In Progress",
               "state": "OPEN",
               "goal": null,
               "priority": null,
               "points": null,
               "assignees": [
-                "nichjones1"
+                "jeffmaury"
               ]
             },
             {
@@ -2491,7 +2205,7 @@
               "repo": "podman-desktop-internal",
               "url": "https://github.com/redhat-developer/podman-desktop-internal/issues/1287",
               "type": "Issue",
-              "status": "\ud83d\udccb Backlog",
+              "status": "\u2714\ufe0f Done",
               "state": "OPEN",
               "goal": null,
               "priority": null,
@@ -2501,27 +2215,12 @@
               ]
             },
             {
-              "number": 1288,
-              "title": "Sprint 301 Discord and Slack Feedback channel monitoring",
-              "repo": "podman-desktop-internal",
-              "url": "https://github.com/redhat-developer/podman-desktop-internal/issues/1288",
-              "type": "Issue",
-              "status": "\ud83d\udccb Backlog",
-              "state": "OPEN",
-              "goal": null,
-              "priority": null,
-              "points": null,
-              "assignees": [
-                "cdrage"
-              ]
-            },
-            {
               "number": 1289,
               "title": "Monitor approved/not merged pr's - Nichole",
               "repo": "podman-desktop-internal",
               "url": "https://github.com/redhat-developer/podman-desktop-internal/issues/1289",
               "type": "Issue",
-              "status": null,
+              "status": "\ud83d\udcc5 Planned",
               "state": "OPEN",
               "goal": null,
               "priority": null,
@@ -2566,8 +2265,8 @@
               "repo": "podman-desktop",
               "url": "https://github.com/podman-desktop/podman-desktop/issues/20342",
               "type": "Issue",
-              "status": "\ud83d\udea7 In Progress",
-              "state": "OPEN",
+              "status": "\u2714\ufe0f Done",
+              "state": "CLOSED",
               "goal": null,
               "priority": null,
               "points": null,
@@ -2581,8 +2280,8 @@
               "repo": "podman-desktop",
               "url": "https://github.com/podman-desktop/podman-desktop/issues/20343",
               "type": "Issue",
-              "status": "\ud83d\udea7 In Progress",
-              "state": "OPEN",
+              "status": "\u2714\ufe0f Done",
+              "state": "CLOSED",
               "goal": null,
               "priority": null,
               "points": null,
@@ -2596,8 +2295,8 @@
               "repo": "podman-desktop",
               "url": "https://github.com/podman-desktop/podman-desktop/issues/20344",
               "type": "Issue",
-              "status": null,
-              "state": "OPEN",
+              "status": "\u2714\ufe0f Done",
+              "state": "CLOSED",
               "goal": null,
               "priority": "Critical",
               "points": null,
@@ -2627,21 +2326,6 @@
               "url": "https://github.com/podman-desktop/podman-desktop/issues/20346",
               "type": "Issue",
               "status": "\ud83d\udea5 In Review",
-              "state": "OPEN",
-              "goal": null,
-              "priority": null,
-              "points": null,
-              "assignees": [
-                "gastoner"
-              ]
-            },
-            {
-              "number": 20347,
-              "title": "Skill for breaking down an epic based on specs",
-              "repo": "podman-desktop",
-              "url": "https://github.com/podman-desktop/podman-desktop/issues/20347",
-              "type": "Issue",
-              "status": "\u23f3On Hold",
               "state": "OPEN",
               "goal": null,
               "priority": null,
@@ -2804,7 +2488,7 @@
               "repo": "podman-desktop",
               "url": "https://github.com/podman-desktop/podman-desktop/issues/20350",
               "type": "Issue",
-              "status": null,
+              "status": "\ud83d\udcc5 Planned",
               "state": "OPEN",
               "goal": null,
               "priority": null,
@@ -2819,7 +2503,7 @@
               "repo": "e2e",
               "url": "https://github.com/podman-desktop/e2e/issues/742",
               "type": "Issue",
-              "status": "\ud83d\udccb Backlog",
+              "status": "\ud83d\udcc5 Planned",
               "state": "OPEN",
               "goal": "QE",
               "priority": null,
@@ -2830,15 +2514,15 @@
             },
             {
               "number": 1317,
-              "title": "Central document for secret used in our CI systems",
+              "title": "Central document for secrets used in our CI systems",
               "repo": "podman-desktop-internal",
               "url": "https://github.com/redhat-developer/podman-desktop-internal/issues/1317",
               "type": "Issue",
-              "status": null,
+              "status": "\ud83d\udea7 In Progress",
               "state": "OPEN",
               "goal": null,
               "priority": null,
-              "points": null,
+              "points": 1.0,
               "assignees": [
                 "odockal"
               ]
@@ -2849,11 +2533,11 @@
               "repo": "podman-desktop-internal",
               "url": "https://github.com/redhat-developer/podman-desktop-internal/issues/1319",
               "type": "Issue",
-              "status": null,
+              "status": "\ud83d\udea7 In Progress",
               "state": "OPEN",
-              "goal": null,
+              "goal": "QE",
               "priority": null,
-              "points": null,
+              "points": 1.0,
               "assignees": [
                 "odockal"
               ]
@@ -2887,28 +2571,13 @@
               ]
             },
             {
-              "number": 20526,
-              "title": "E2E jobs failing on PR checks: Windows jobs since Dec 9, production smoke more often since Dec 7",
-              "repo": "podman-desktop",
-              "url": "https://github.com/podman-desktop/podman-desktop/issues/20526",
-              "type": "Issue",
-              "status": "\ud83d\udccb Backlog",
-              "state": "OPEN",
-              "goal": null,
-              "priority": null,
-              "points": null,
-              "assignees": [
-                "simonrey1"
-              ]
-            },
-            {
               "number": 24,
               "title": "feat: detect the WSLC runtime and add the doctor command",
               "repo": "wslc-bridge",
               "url": "https://github.com/redhat-developer/wslc-bridge/issues/24",
               "type": "Issue",
-              "status": "\ud83d\udea5 In Review",
-              "state": "OPEN",
+              "status": "\u2714\ufe0f Done",
+              "state": "CLOSED",
               "goal": null,
               "priority": null,
               "points": null,
@@ -3020,6 +2689,21 @@
               "assignees": []
             },
             {
+              "number": 20542,
+              "title": "Let a dialog wait until the renderer's message box listens",
+              "repo": "podman-desktop",
+              "url": "https://github.com/podman-desktop/podman-desktop/issues/20542",
+              "type": "Issue",
+              "status": "\ud83d\udea7 In Progress",
+              "state": "OPEN",
+              "goal": null,
+              "priority": null,
+              "points": null,
+              "assignees": [
+                "vzhukovs"
+              ]
+            },
+            {
               "number": 1325,
               "title": "Testing of the Red Hat build of Podman Desktop 1.3.0 on RHEL 10.3",
               "repo": "podman-desktop-internal",
@@ -3040,8 +2724,8 @@
               "repo": "podman-desktop-hummingbird-ext",
               "url": "https://github.com/redhat-developer/podman-desktop-hummingbird-ext/issues/899",
               "type": "Issue",
-              "status": null,
-              "state": "OPEN",
+              "status": "\u2714\ufe0f Done",
+              "state": "CLOSED",
               "goal": null,
               "priority": null,
               "points": null,
@@ -3054,6 +2738,66 @@
               "title": "Decide on a release to ship the Tag.sizes fix to users",
               "repo": "podman-desktop-hummingbird-ext",
               "url": "https://github.com/redhat-developer/podman-desktop-hummingbird-ext/issues/900",
+              "type": "Issue",
+              "status": "\ud83d\udccb Backlog",
+              "state": "OPEN",
+              "goal": null,
+              "priority": null,
+              "points": null,
+              "assignees": [
+                "simonrey1"
+              ]
+            },
+            {
+              "number": 20596,
+              "title": "Proxy routing e2e test might be parametrized to allow various expected site hits in proxy server",
+              "repo": "podman-desktop",
+              "url": "https://github.com/podman-desktop/podman-desktop/issues/20596",
+              "type": "Issue",
+              "status": "\ud83d\udea5 In Review",
+              "state": "OPEN",
+              "goal": "QE",
+              "priority": null,
+              "points": 1.0,
+              "assignees": [
+                "odockal"
+              ]
+            },
+            {
+              "number": 1346,
+              "title": "E2E tests are failing due to changes in upstream",
+              "repo": "podman-desktop-redhat-account-ext",
+              "url": "https://github.com/redhat-developer/podman-desktop-redhat-account-ext/issues/1346",
+              "type": "Issue",
+              "status": "\ud83d\udea7 In Progress",
+              "state": "OPEN",
+              "goal": "QE",
+              "priority": null,
+              "points": 1.0,
+              "assignees": [
+                "odockal"
+              ]
+            },
+            {
+              "number": 1338,
+              "title": "Sprint 302 Discord and Slack Feedback channel monitoring",
+              "repo": "podman-desktop-internal",
+              "url": "https://github.com/redhat-developer/podman-desktop-internal/issues/1338",
+              "type": "Issue",
+              "status": "\ud83d\udccb Backlog",
+              "state": "OPEN",
+              "goal": null,
+              "priority": null,
+              "points": null,
+              "assignees": [
+                "cdrage"
+              ]
+            },
+            {
+              "number": 1339,
+              "title": "Sprint 302 Issue Triage and Github discussion Monitoring",
+              "repo": "podman-desktop-internal",
+              "url": "https://github.com/redhat-developer/podman-desktop-internal/issues/1339",
               "type": "Issue",
               "status": null,
               "state": "OPEN",
@@ -8802,21 +8546,6 @@
               ]
             },
             {
-              "number": 19850,
-              "title": "feat: show the update of an extension in the task manager",
-              "repo": "podman-desktop",
-              "url": "https://github.com/podman-desktop/podman-desktop/issues/19850",
-              "type": "Issue",
-              "status": "\u2714\ufe0f Done",
-              "state": "CLOSED",
-              "goal": null,
-              "priority": null,
-              "points": null,
-              "assignees": [
-                "simonrey1"
-              ]
-            },
-            {
               "number": 19876,
               "title": "chore(deps): migrate to Electron 45",
               "repo": "podman-desktop",
@@ -9141,16 +8870,299 @@
         "Sprint 303": {
           "start_date": "2027-01-06",
           "duration": 21,
-          "total_items": 0,
+          "total_items": 18,
           "done_items": 0,
-          "total_story_points": 0,
+          "total_story_points": 10.0,
           "done_story_points": 0,
-          "statuses": {},
-          "goals": {},
-          "priorities": {},
-          "assignees": {},
-          "repos": {},
-          "items": []
+          "statuses": {
+            "\u23f3On Hold": 6,
+            "None": 1,
+            "\ud83d\udcc5 Planned": 5,
+            "\ud83d\udccb Backlog": 5,
+            "\ud83d\udea7 In Progress": 1
+          },
+          "goals": {
+            "Dashboard": 1,
+            "Uncategorized": 11,
+            "QE": 6
+          },
+          "priorities": {
+            "\ud83c\udf0b Urgent": 1,
+            "None": 12,
+            "\ud83c\udfd4 High": 2,
+            "\ud83c\udfd5 Medium": 3
+          },
+          "assignees": {
+            "odockal": 6,
+            "vancura": 3,
+            "vzhukovs": 2,
+            "ScrewTSW": 1
+          },
+          "repos": {
+            "podman-desktop": 13,
+            "podman-desktop-internal": 4,
+            "podman-desktop-redhat-account-ext": 1
+          },
+          "items": [
+            {
+              "number": 19644,
+              "title": "Implement Learning Center dashboard section",
+              "repo": "podman-desktop",
+              "url": "https://github.com/podman-desktop/podman-desktop/issues/19644",
+              "type": "Issue",
+              "status": "\u23f3On Hold",
+              "state": "OPEN",
+              "goal": "Dashboard",
+              "priority": "\ud83c\udf0b Urgent",
+              "points": 2.0,
+              "assignees": []
+            },
+            {
+              "number": 7783,
+              "title": "Allow to push image after the build without leaving 'Build Image' page",
+              "repo": "podman-desktop",
+              "url": "https://github.com/podman-desktop/podman-desktop/issues/7783",
+              "type": "Issue",
+              "status": null,
+              "state": "OPEN",
+              "goal": null,
+              "priority": null,
+              "points": null,
+              "assignees": []
+            },
+            {
+              "number": 19667,
+              "title": "Document the focusable-disabled Button pattern in `DESIGN-GUIDELINES`",
+              "repo": "podman-desktop",
+              "url": "https://github.com/podman-desktop/podman-desktop/issues/19667",
+              "type": "Issue",
+              "status": "\u23f3On Hold",
+              "state": "OPEN",
+              "goal": null,
+              "priority": null,
+              "points": null,
+              "assignees": [
+                "vancura"
+              ]
+            },
+            {
+              "number": 1144,
+              "title": "Installation and configuration of Pancetta machine",
+              "repo": "podman-desktop-internal",
+              "url": "https://github.com/redhat-developer/podman-desktop-internal/issues/1144",
+              "type": "Issue",
+              "status": "\u23f3On Hold",
+              "state": "OPEN",
+              "goal": "QE",
+              "priority": "\ud83c\udfd4 High",
+              "points": null,
+              "assignees": [
+                "ScrewTSW"
+              ]
+            },
+            {
+              "number": 1115,
+              "title": "WSLC provider: container and image read surface",
+              "repo": "podman-desktop-internal",
+              "url": "https://github.com/redhat-developer/podman-desktop-internal/issues/1115",
+              "type": "Issue",
+              "status": "\ud83d\udcc5 Planned",
+              "state": "OPEN",
+              "goal": null,
+              "priority": "\ud83c\udfd4 High",
+              "points": null,
+              "assignees": []
+            },
+            {
+              "number": 19234,
+              "title": "Investigate failures from the e2e tests that are run with system forwarding proxy",
+              "repo": "podman-desktop",
+              "url": "https://github.com/podman-desktop/podman-desktop/issues/19234",
+              "type": "Issue",
+              "status": "\ud83d\udcc5 Planned",
+              "state": "OPEN",
+              "goal": "QE",
+              "priority": "\ud83c\udfd5 Medium",
+              "points": 1.0,
+              "assignees": [
+                "odockal"
+              ]
+            },
+            {
+              "number": 1294,
+              "title": "Cover SSO onboarding functionality with an E2E test",
+              "repo": "podman-desktop-redhat-account-ext",
+              "url": "https://github.com/redhat-developer/podman-desktop-redhat-account-ext/issues/1294",
+              "type": "Issue",
+              "status": "\ud83d\udcc5 Planned",
+              "state": "OPEN",
+              "goal": "QE",
+              "priority": null,
+              "points": 1.0,
+              "assignees": [
+                "odockal"
+              ]
+            },
+            {
+              "number": 19464,
+              "title": "Add option to run PD app with mcp-testing skill from a production binary",
+              "repo": "podman-desktop",
+              "url": "https://github.com/podman-desktop/podman-desktop/issues/19464",
+              "type": "Issue",
+              "status": "\u23f3On Hold",
+              "state": "OPEN",
+              "goal": "QE",
+              "priority": "\ud83c\udfd5 Medium",
+              "points": 1.0,
+              "assignees": [
+                "odockal"
+              ]
+            },
+            {
+              "number": 19372,
+              "title": "Remove the obsolete `storybook-hmr` skill",
+              "repo": "podman-desktop",
+              "url": "https://github.com/podman-desktop/podman-desktop/issues/19372",
+              "type": "Issue",
+              "status": "\u23f3On Hold",
+              "state": "OPEN",
+              "goal": null,
+              "priority": null,
+              "points": null,
+              "assignees": [
+                "vancura"
+              ]
+            },
+            {
+              "number": 19641,
+              "title": "Implement Getting Started dashboard section",
+              "repo": "podman-desktop",
+              "url": "https://github.com/podman-desktop/podman-desktop/issues/19641",
+              "type": "Issue",
+              "status": "\ud83d\udccb Backlog",
+              "state": "OPEN",
+              "goal": null,
+              "priority": null,
+              "points": null,
+              "assignees": []
+            },
+            {
+              "number": 19642,
+              "title": "Implement System Overview dashboard section",
+              "repo": "podman-desktop",
+              "url": "https://github.com/podman-desktop/podman-desktop/issues/19642",
+              "type": "Issue",
+              "status": "\ud83d\udccb Backlog",
+              "state": "OPEN",
+              "goal": null,
+              "priority": null,
+              "points": null,
+              "assignees": []
+            },
+            {
+              "number": 19643,
+              "title": "Implement Release Notes dashboard section",
+              "repo": "podman-desktop",
+              "url": "https://github.com/podman-desktop/podman-desktop/issues/19643",
+              "type": "Issue",
+              "status": "\ud83d\udccb Backlog",
+              "state": "OPEN",
+              "goal": null,
+              "priority": null,
+              "points": null,
+              "assignees": []
+            },
+            {
+              "number": 1215,
+              "title": "Adjust and reconsider our business application records under RH hub",
+              "repo": "podman-desktop-internal",
+              "url": "https://github.com/redhat-developer/podman-desktop-internal/issues/1215",
+              "type": "Issue",
+              "status": "\ud83d\udcc5 Planned",
+              "state": "OPEN",
+              "goal": null,
+              "priority": null,
+              "points": 1.0,
+              "assignees": [
+                "odockal"
+              ]
+            },
+            {
+              "number": 19846,
+              "title": "Add instruction to AGENTS.md and Playwright skills to export new modules via index.ts in tests/playwright project",
+              "repo": "podman-desktop",
+              "url": "https://github.com/podman-desktop/podman-desktop/issues/19846",
+              "type": "Issue",
+              "status": "\ud83d\udcc5 Planned",
+              "state": "OPEN",
+              "goal": "QE",
+              "priority": "\ud83c\udfd5 Medium",
+              "points": 1.0,
+              "assignees": [
+                "odockal"
+              ]
+            },
+            {
+              "number": 1267,
+              "title": "Create a CMDB ID for a Mac Machines in the Brno Lab",
+              "repo": "podman-desktop-internal",
+              "url": "https://github.com/redhat-developer/podman-desktop-internal/issues/1267",
+              "type": "Issue",
+              "status": "\ud83d\udea7 In Progress",
+              "state": "OPEN",
+              "goal": "QE",
+              "priority": null,
+              "points": 1.0,
+              "assignees": [
+                "odockal"
+              ]
+            },
+            {
+              "number": 20158,
+              "title": "bug: a protocol link that starts the application opens the Dashboard instead of the requested page",
+              "repo": "podman-desktop",
+              "url": "https://github.com/podman-desktop/podman-desktop/issues/20158",
+              "type": "Issue",
+              "status": "\ud83d\udccb Backlog",
+              "state": "OPEN",
+              "goal": null,
+              "priority": null,
+              "points": null,
+              "assignees": [
+                "vzhukovs"
+              ]
+            },
+            {
+              "number": 20159,
+              "title": "feat: guide the user when a link points to an extension id that does not exist",
+              "repo": "podman-desktop",
+              "url": "https://github.com/podman-desktop/podman-desktop/issues/20159",
+              "type": "Issue",
+              "status": "\ud83d\udccb Backlog",
+              "state": "OPEN",
+              "goal": null,
+              "priority": null,
+              "points": null,
+              "assignees": [
+                "vzhukovs"
+              ]
+            },
+            {
+              "number": 20300,
+              "title": "Explain why Run image, Build image and provider \"Create new\" buttons are disabled",
+              "repo": "podman-desktop",
+              "url": "https://github.com/podman-desktop/podman-desktop/issues/20300",
+              "type": "Issue",
+              "status": "\u23f3On Hold",
+              "state": "OPEN",
+              "goal": null,
+              "priority": null,
+              "points": 2.0,
+              "assignees": [
+                "vancura"
+              ]
+            }
+          ]
         }
       },
       "pr_metrics": {
@@ -9339,7 +9351,7 @@
               "rrabelloo": 1
             },
             "reviewer_approvals": {
-              "axel7083": 113,
+              "axel7083": 114,
               "benoitf": 90,
               "simonrey1": 41,
               "vancura": 25,
@@ -9477,7 +9489,7 @@
               }
             },
             "domain_avg_approval_hours": {
-              "foundations": 91.6,
+              "foundations": 109.0,
               "docs": 464.9,
               "containers": 147.6,
               "extensibility": 142.8,
@@ -9505,11 +9517,11 @@
               "amisskii": 1.21,
               "ScrewTSW": 1.47,
               "gastoner": 2.27,
-              "axel7083": 2.51,
               "slemeur": 2.71,
               "SoniaSandler": 2.72,
               "deboer-tim": 2.73,
               "MarsKubeX": 2.78,
+              "axel7083": 2.84,
               "vancura": 3.21,
               "simonrey1": 3.75,
               "cbr7": 4.43,
@@ -12372,6 +12384,10 @@
                   {
                     "author": "odockal",
                     "at": "2026-11-30T14:50:57Z"
+                  },
+                  {
+                    "author": "axel7083",
+                    "at": "2026-12-16T17:16:31Z"
                   }
                 ]
               },
@@ -15612,21 +15628,21 @@
           },
           "Sprint 300": {
             "total_prs": 252,
-            "merged_prs": 193,
+            "merged_prs": 194,
             "time_to_first_review": {
-              "avg": 35.7,
-              "median": 2.3,
-              "count": 217
+              "avg": 38.8,
+              "median": 2.4,
+              "count": 218
             },
             "time_to_first_comment": {
-              "avg": 55.8,
+              "avg": 63.4,
               "median": 15.1,
-              "count": 88
+              "count": 89
             },
             "time_to_merge": {
-              "avg": 74.2,
+              "avg": 76.7,
               "median": 14.6,
-              "count": 193
+              "count": 194
             },
             "time_to_address_comments": {
               "avg": 61.1,
@@ -15726,10 +15742,10 @@
                   "hours": 863.01
                 },
                 "shortest": {
-                  "title": "build(bridge): download the pinned bridge release",
-                  "repo": "extension-wslc",
+                  "title": "docs: explain skill installation and updates",
+                  "repo": "agent-skills",
                   "number": 16,
-                  "hours": 816.64
+                  "hours": 552.26
                 }
               }
             },
@@ -15746,11 +15762,11 @@
               "SoniaSandler": 4,
               "0xKalasi": 3,
               "odockal": 3,
+              "amisskii": 3,
               "vancura": 2,
               "danivilla9": 2,
               "ewerton336": 2,
               "deboer-tim": 2,
-              "amisskii": 2,
               "jeffmaury": 1,
               "BahaaMattar": 1,
               "armanossiloko": 1,
@@ -15765,12 +15781,12 @@
               "jeefy": 1
             },
             "reviewer_approvals": {
-              "benoitf": 125,
-              "axel7083": 83,
+              "benoitf": 126,
+              "axel7083": 84,
               "simonrey1": 32,
               "feloy": 21,
               "vancura": 20,
-              "jeffmaury": 18,
+              "jeffmaury": 19,
               "kyetter": 10,
               "odockal": 9,
               "danivilla9": 8,
@@ -15908,11 +15924,12 @@
                 "benoitf": 100.0
               },
               "wslc": {
-                "axel7083": 50.0,
-                "jeffmaury": 50.0
+                "jeffmaury": 60.0,
+                "axel7083": 40.0
               },
               "agent-skills": {
-                "axel7083": 100.0
+                "axel7083": 66.7,
+                "benoitf": 33.3
               }
             },
             "domain_avg_approval_hours": {
@@ -15939,8 +15956,8 @@
               "kubernetes-pack": 1.4,
               "grype": 2.4,
               "dependency-new": 1.3,
-              "wslc": 484.8,
-              "agent-skills": 531.1
+              "wslc": 556.8,
+              "agent-skills": 544.9
             },
             "engineer_avg_approval_bdays": {
               "serbangeorge-m": 0.04,
@@ -15951,14 +15968,14 @@
               "deboer-tim": 0.83,
               "dgolovin": 1.09,
               "simonrey1": 1.34,
-              "axel7083": 1.73,
-              "benoitf": 2.15,
+              "axel7083": 1.91,
+              "benoitf": 2.27,
               "danivilla9": 2.48,
               "vancura": 2.61,
               "kyetter": 2.89,
               "cdrage": 3.2,
               "odockal": 3.26,
-              "jeffmaury": 3.39,
+              "jeffmaury": 4.53,
               "rohit-redhat": 8.41,
               "ScrewTSW": 14.88
             },
@@ -16197,6 +16214,7 @@
               ],
               "amisskii": [
                 0,
+                1,
                 1
               ],
               "copilot-swe-agent": [
@@ -17166,7 +17184,7 @@
                 "created_at": "2026-11-16T05:05:42Z",
                 "merged_at": null,
                 "domain": "containers",
-                "first_review_hours": null,
+                "first_review_hours": 729.6,
                 "merge_hours": null,
                 "review_rounds": null,
                 "approvals": []
@@ -21602,7 +21620,12 @@
                 "first_review_hours": 145.1,
                 "merge_hours": null,
                 "review_rounds": null,
-                "approvals": []
+                "approvals": [
+                  {
+                    "author": "jeffmaury",
+                    "at": "2026-12-16T13:03:05Z"
+                  }
+                ]
               },
               {
                 "repo": "extension-wslc",
@@ -21851,18 +21874,26 @@
                 "title": "docs: explain skill installation and updates",
                 "url": "https://github.com/podman-desktop/agent-skills/pull/16",
                 "author": "amisskii",
-                "state": "OPEN",
+                "state": "MERGED",
                 "is_draft": false,
                 "created_at": "2026-11-23T13:55:20Z",
-                "merged_at": null,
+                "merged_at": "2026-12-16T14:10:50Z",
                 "domain": "agent-skills",
                 "first_review_hours": 531.1,
-                "merge_hours": null,
-                "review_rounds": null,
+                "merge_hours": 552.3,
+                "review_rounds": 1,
                 "approvals": [
                   {
                     "author": "axel7083",
                     "at": "2026-12-15T17:01:22Z"
+                  },
+                  {
+                    "author": "axel7083",
+                    "at": "2026-12-16T13:21:37Z"
+                  },
+                  {
+                    "author": "benoitf",
+                    "at": "2026-12-16T14:09:41Z"
                   }
                 ]
               },
@@ -21891,11 +21922,11 @@
           },
           "Sprint 301": {
             "total_prs": 201,
-            "merged_prs": 150,
+            "merged_prs": 157,
             "time_to_first_review": {
-              "avg": 11.7,
-              "median": 0.7,
-              "count": 181
+              "avg": 12.4,
+              "median": 0.8,
+              "count": 186
             },
             "time_to_first_comment": {
               "avg": 14.1,
@@ -21903,14 +21934,14 @@
               "count": 55
             },
             "time_to_merge": {
-              "avg": 34.4,
-              "median": 5.1,
-              "count": 150
+              "avg": 36.6,
+              "median": 5.6,
+              "count": 157
             },
             "time_to_address_comments": {
-              "avg": 36.9,
-              "median": 17.8,
-              "count": 13
+              "avg": 35.3,
+              "median": 17.5,
+              "count": 14
             },
             "weekly_extremes": {
               "2026-W47": {
@@ -21971,30 +22002,32 @@
               }
             },
             "author_merged_prs": {
-              "benoitf": 38,
+              "benoitf": 40,
+              "gastoner": 28,
               "simonrey1": 28,
-              "gastoner": 27,
-              "axel7083": 20,
+              "axel7083": 21,
               "feloy": 13,
               "cbr7": 5,
               "NopeCharon": 4,
               "vancura": 3,
+              "0xKalasi": 2,
               "DeviceDidWhat": 2,
               "JustMell0": 2,
               "dgolovin": 2,
+              "vzhukovs": 1,
               "serbangeorge-m": 1,
               "RahulV2478": 1,
               "odockal": 1,
-              "0xKalasi": 1,
               "cdrage": 1,
-              "macaron-bot": 1
+              "macaron-bot": 1,
+              "UTSAV-22-DEV": 1
             },
             "reviewer_approvals": {
-              "axel7083": 79,
-              "benoitf": 72,
+              "axel7083": 80,
+              "benoitf": 76,
               "jeffmaury": 24,
-              "simonrey1": 19,
-              "feloy": 16,
+              "simonrey1": 20,
+              "feloy": 17,
               "vancura": 15,
               "cbr7": 11,
               "deboer-tim": 9,
@@ -22009,10 +22042,10 @@
               "vzhukovs": 1
             },
             "domain_pr_count": {
-              "foundations": 36,
+              "foundations": 35,
+              "extensibility": 17,
               "podman-quadlet": 17,
               "kubernetes-dashboard": 16,
-              "extensibility": 15,
               "ui-components": 13,
               "containers": 12,
               "qe": 9,
@@ -22020,11 +22053,11 @@
               "kreate": 6,
               "apple-container": 6,
               "kubernetes-context": 6,
-              "technical-debt": 5,
               "layers-explorer": 5,
               "postgresql": 5,
               "kind": 5,
               "grype": 5,
+              "technical-debt": 4,
               "github": 3,
               "minikube": 2,
               "agent-skills": 2,
@@ -22036,7 +22069,7 @@
             "domain_owner_authored": {
               "foundations": 9,
               "podman-quadlet": 7,
-              "technical-debt": 4,
+              "technical-debt": 3,
               "ui-components": 3,
               "apple-container": 3,
               "kind": 3,
@@ -22050,14 +22083,14 @@
               "kubernetes-context": 1
             },
             "domain_approval_ownership": {
-              "technical-debt": {
-                "axel7083": 100.0
+              "extensibility": {
+                "benoitf": 100.0
               },
               "foundations": {
-                "benoitf": 80.0,
-                "deboer-tim": 20.0
+                "benoitf": 81.8,
+                "deboer-tim": 18.2
               },
-              "extensibility": {
+              "dependency-new": {
                 "benoitf": 100.0
               },
               "ui-components": {
@@ -22073,6 +22106,9 @@
               },
               "containers": {
                 "benoitf": 100.0
+              },
+              "technical-debt": {
+                "axel7083": 100.0
               },
               "kubernetes": {},
               "minikube": {
@@ -22121,16 +22157,18 @@
                 "jeffmaury": 100.0
               },
               "agent-skills": {
-                "amisskii": 100.0
+                "benoitf": 50.0,
+                "amisskii": 50.0
               }
             },
             "domain_avg_approval_hours": {
-              "technical-debt": 66.2,
-              "foundations": 5.1,
-              "extensibility": 104.6,
+              "extensibility": 96.7,
+              "foundations": 5.2,
+              "dependency-new": 27.9,
               "ui-components": 40.2,
               "qe": 72.6,
               "containers": 20.8,
+              "technical-debt": 79.3,
               "kubernetes": 15.9,
               "minikube": 0.1,
               "bootc": 1.8,
@@ -22138,7 +22176,7 @@
               "postgresql": 0.9,
               "kreate": 28.3,
               "podman-quadlet": 13.3,
-              "kubernetes-dashboard": 12.0,
+              "kubernetes-dashboard": 13.3,
               "github": 13.2,
               "apple-container": 42.1,
               "kubernetes-context": 2.8,
@@ -22146,7 +22184,7 @@
               "grype": 0.6,
               "eslint-config": 4.1,
               "wslc": 4.2,
-              "agent-skills": 267.6
+              "agent-skills": 144.4
             },
             "engineer_avg_approval_bdays": {
               "ScrewTSW": 0.01,
@@ -22155,8 +22193,8 @@
               "axel7083": 0.15,
               "serbangeorge-m": 0.19,
               "jeffmaury": 0.2,
-              "simonrey1": 0.24,
-              "feloy": 0.68,
+              "simonrey1": 0.32,
+              "feloy": 0.74,
               "benoitf": 0.9,
               "SoniaSandler": 1.2,
               "amisskii": 1.31,
@@ -22168,7 +22206,38 @@
               "bmahabirbu": 8.12
             },
             "author_review_rounds": {
+              "vzhukovs": [
+                0
+              ],
+              "0xKalasi": [
+                0,
+                0
+              ],
+              "axel7083": [
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                2,
+                3,
+                0,
+                0,
+                0,
+                0,
+                3
+              ],
               "gastoner": [
+                0,
                 4,
                 0,
                 0,
@@ -22230,35 +22299,6 @@
                 1,
                 0
               ],
-              "DeviceDidWhat": [
-                0,
-                0
-              ],
-              "RahulV2478": [
-                0
-              ],
-              "axel7083": [
-                0,
-                1,
-                0,
-                0,
-                0,
-                0,
-                1,
-                0,
-                0,
-                0,
-                0,
-                0,
-                0,
-                2,
-                3,
-                0,
-                0,
-                0,
-                0,
-                3
-              ],
               "benoitf": [
                 0,
                 0,
@@ -22271,6 +22311,8 @@
                 0,
                 0,
                 0,
+                0,
+                0,
                 1,
                 2,
                 0,
@@ -22299,10 +22341,14 @@
                 0,
                 0
               ],
-              "odockal": [
+              "DeviceDidWhat": [
+                0,
                 0
               ],
-              "0xKalasi": [
+              "RahulV2478": [
+                0
+              ],
+              "odockal": [
                 0
               ],
               "cbr7": [
@@ -22351,6 +22397,9 @@
                 0,
                 0,
                 0
+              ],
+              "UTSAV-22-DEV": [
+                0
               ]
             },
             "prs": [
@@ -22360,15 +22409,24 @@
                 "title": "feat(extension-api,main): add window.registerUriHandler",
                 "url": "https://github.com/podman-desktop/podman-desktop/pull/20584",
                 "author": "vzhukovs",
-                "state": "OPEN",
+                "state": "MERGED",
                 "is_draft": false,
                 "created_at": "2026-12-15T21:35:23Z",
-                "merged_at": null,
+                "merged_at": "2026-12-16T18:35:19Z",
                 "domain": "extensibility",
-                "first_review_hours": null,
-                "merge_hours": null,
-                "review_rounds": null,
-                "approvals": []
+                "first_review_hours": 13.4,
+                "merge_hours": 21.0,
+                "review_rounds": 0,
+                "approvals": [
+                  {
+                    "author": "axel7083",
+                    "at": "2026-12-16T10:59:36Z"
+                  },
+                  {
+                    "author": "benoitf",
+                    "at": "2026-12-16T18:28:40Z"
+                  }
+                ]
               },
               {
                 "repo": "podman-desktop",
@@ -22376,15 +22434,20 @@
                 "title": "chore(renderer): copy status bar components to statusbar-themed",
                 "url": "https://github.com/podman-desktop/podman-desktop/pull/20583",
                 "author": "0xKalasi",
-                "state": "OPEN",
+                "state": "MERGED",
                 "is_draft": false,
                 "created_at": "2026-12-15T19:44:59Z",
-                "merged_at": null,
+                "merged_at": "2026-12-16T14:46:14Z",
                 "domain": "foundations",
-                "first_review_hours": null,
-                "merge_hours": null,
-                "review_rounds": null,
-                "approvals": []
+                "first_review_hours": 18.0,
+                "merge_hours": 19.0,
+                "review_rounds": 0,
+                "approvals": [
+                  {
+                    "author": "benoitf",
+                    "at": "2026-12-16T13:45:10Z"
+                  }
+                ]
               },
               {
                 "repo": "podman-desktop",
@@ -22392,14 +22455,14 @@
                 "title": "refactor(main): resolve the ProtocolLauncher from the container",
                 "url": "https://github.com/podman-desktop/podman-desktop/pull/20582",
                 "author": "axel7083",
-                "state": "OPEN",
+                "state": "MERGED",
                 "is_draft": false,
                 "created_at": "2026-12-15T16:19:23Z",
-                "merged_at": null,
-                "domain": "technical-debt",
+                "merged_at": "2026-12-16T09:50:35Z",
+                "domain": "foundations",
                 "first_review_hours": 0.6,
-                "merge_hours": null,
-                "review_rounds": null,
+                "merge_hours": 17.5,
+                "review_rounds": 0,
                 "approvals": [
                   {
                     "author": "benoitf",
@@ -22437,7 +22500,7 @@
                 "is_draft": true,
                 "created_at": "2026-12-15T14:30:33Z",
                 "merged_at": null,
-                "domain": "foundations",
+                "domain": "extensibility",
                 "first_review_hours": 0.1,
                 "merge_hours": null,
                 "review_rounds": null,
@@ -22450,10 +22513,10 @@
                 "url": "https://github.com/podman-desktop/podman-desktop/pull/20579",
                 "author": "gastoner",
                 "state": "OPEN",
-                "is_draft": false,
+                "is_draft": true,
                 "created_at": "2026-12-15T14:30:30Z",
                 "merged_at": null,
-                "domain": "foundations",
+                "domain": "extensibility",
                 "first_review_hours": 1.1,
                 "merge_hours": null,
                 "review_rounds": null,
@@ -22465,15 +22528,20 @@
                 "title": "chore(renderer): add @floating-ui/dom dependency",
                 "url": "https://github.com/podman-desktop/podman-desktop/pull/20578",
                 "author": "gastoner",
-                "state": "OPEN",
+                "state": "MERGED",
                 "is_draft": false,
                 "created_at": "2026-12-15T14:30:28Z",
-                "merged_at": null,
+                "merged_at": "2026-12-16T19:08:20Z",
                 "domain": "dependency-new",
-                "first_review_hours": null,
-                "merge_hours": null,
-                "review_rounds": null,
-                "approvals": []
+                "first_review_hours": 27.9,
+                "merge_hours": 28.6,
+                "review_rounds": 0,
+                "approvals": [
+                  {
+                    "author": "benoitf",
+                    "at": "2026-12-16T18:24:51Z"
+                  }
+                ]
               },
               {
                 "repo": "podman-desktop",
@@ -22738,10 +22806,15 @@
                 "created_at": "2026-12-12T14:40:02Z",
                 "merged_at": null,
                 "domain": "extensibility",
-                "first_review_hours": null,
+                "first_review_hours": 97.5,
                 "merge_hours": null,
                 "review_rounds": null,
-                "approvals": []
+                "approvals": [
+                  {
+                    "author": "simonrey1",
+                    "at": "2026-12-16T16:08:14Z"
+                  }
+                ]
               },
               {
                 "repo": "podman-desktop",
@@ -22815,14 +22888,14 @@
                 "title": "chore(deps): patch typedoc to use minimatch 11",
                 "url": "https://github.com/podman-desktop/podman-desktop/pull/20527",
                 "author": "benoitf",
-                "state": "OPEN",
+                "state": "MERGED",
                 "is_draft": false,
                 "created_at": "2026-12-11T10:21:28Z",
-                "merged_at": null,
+                "merged_at": "2026-12-16T10:14:16Z",
                 "domain": "foundations",
                 "first_review_hours": 0.1,
-                "merge_hours": null,
-                "review_rounds": null,
+                "merge_hours": 119.9,
+                "review_rounds": 0,
                 "approvals": [
                   {
                     "author": "axel7083",
@@ -23019,7 +23092,7 @@
                 "title": "feat(statusbar): redesign layout",
                 "url": "https://github.com/podman-desktop/podman-desktop/pull/20503",
                 "author": "0xKalasi",
-                "state": "OPEN",
+                "state": "CLOSED",
                 "is_draft": false,
                 "created_at": "2026-12-09T16:43:02Z",
                 "merged_at": null,
@@ -23320,10 +23393,10 @@
               {
                 "repo": "podman-desktop",
                 "number": 20482,
-                "title": "docs(release): document the release automation performed by the C.H.I.P bot",
+                "title": "docs(release): remove release steps that are no longer needed",
                 "url": "https://github.com/podman-desktop/podman-desktop/pull/20482",
                 "author": "gastoner",
-                "state": "OPEN",
+                "state": "CLOSED",
                 "is_draft": false,
                 "created_at": "2026-12-08T10:40:30Z",
                 "merged_at": null,
@@ -23704,14 +23777,14 @@
                 "title": "chore(agents): fix stale paths in agent skills",
                 "url": "https://github.com/podman-desktop/podman-desktop/pull/20432",
                 "author": "benoitf",
-                "state": "OPEN",
+                "state": "MERGED",
                 "is_draft": false,
                 "created_at": "2026-12-02T13:28:20Z",
-                "merged_at": null,
+                "merged_at": "2026-12-16T10:14:46Z",
                 "domain": "qe",
                 "first_review_hours": 0.1,
-                "merge_hours": null,
-                "review_rounds": null,
+                "merge_hours": 332.8,
+                "review_rounds": 0,
                 "approvals": [
                   {
                     "author": "axel7083",
@@ -25758,15 +25831,20 @@
                 "title": "feat: support custom shell for pod terminal via annotations",
                 "url": "https://github.com/podman-desktop/extension-kubernetes-dashboard/pull/1648",
                 "author": "UTSAV-22-DEV",
-                "state": "OPEN",
+                "state": "MERGED",
                 "is_draft": false,
                 "created_at": "2026-12-14T18:12:49Z",
-                "merged_at": null,
+                "merged_at": "2026-12-16T08:06:23Z",
                 "domain": "kubernetes-dashboard",
                 "first_review_hours": 0.3,
-                "merge_hours": null,
-                "review_rounds": null,
-                "approvals": []
+                "merge_hours": 37.9,
+                "review_rounds": 0,
+                "approvals": [
+                  {
+                    "author": "feloy",
+                    "at": "2026-12-16T08:04:14Z"
+                  }
+                ]
               },
               {
                 "repo": "extension-kubernetes-dashboard",
@@ -26800,10 +26878,15 @@
                 "created_at": "2026-12-15T16:56:48Z",
                 "merged_at": null,
                 "domain": "agent-skills",
-                "first_review_hours": null,
+                "first_review_hours": 21.2,
                 "merge_hours": null,
                 "review_rounds": null,
-                "approvals": []
+                "approvals": [
+                  {
+                    "author": "benoitf",
+                    "at": "2026-12-16T14:10:04Z"
+                  }
+                ]
               },
               {
                 "repo": "agent-skills",
@@ -26854,38 +26937,244 @@
             ]
           },
           "Sprint 302": {
-            "total_prs": 0,
-            "merged_prs": 0,
+            "total_prs": 10,
+            "merged_prs": 1,
             "time_to_first_review": {
-              "avg": 0,
-              "median": 0,
-              "count": 0
+              "avg": 3.5,
+              "median": 3.5,
+              "count": 2
             },
             "time_to_first_comment": {
-              "avg": 0,
-              "median": 0,
-              "count": 0
+              "avg": 2.3,
+              "median": 2.3,
+              "count": 1
             },
             "time_to_merge": {
-              "avg": 0,
-              "median": 0,
-              "count": 0
+              "avg": 6.4,
+              "median": 6.4,
+              "count": 1
             },
             "time_to_address_comments": {
               "avg": 0,
               "median": 0,
               "count": 0
             },
-            "weekly_extremes": {},
-            "author_merged_prs": {},
-            "reviewer_approvals": {},
-            "domain_pr_count": {},
-            "domain_owner_authored": {},
-            "domain_approval_ownership": {},
-            "domain_avg_approval_hours": {},
-            "engineer_avg_approval_bdays": {},
-            "author_review_rounds": {},
-            "prs": []
+            "weekly_extremes": {
+              "2026-W50": {
+                "longest": {
+                  "title": "docs: document pod terminal and log annotations",
+                  "repo": "extension-kubernetes-dashboard",
+                  "number": 1658,
+                  "hours": 6.42
+                },
+                "shortest": {
+                  "title": "docs: document pod terminal and log annotations",
+                  "repo": "extension-kubernetes-dashboard",
+                  "number": 1658,
+                  "hours": 6.42
+                }
+              }
+            },
+            "author_merged_prs": {
+              "feloy": 1
+            },
+            "reviewer_approvals": {
+              "jeffmaury": 1
+            },
+            "domain_pr_count": {
+              "qe": 3,
+              "extensibility": 3,
+              "foundations": 1,
+              "containers": 1,
+              "kubernetes-dashboard": 1,
+              "agent-skills": 1
+            },
+            "domain_owner_authored": {
+              "qe": 2
+            },
+            "domain_approval_ownership": {
+              "kubernetes-dashboard": {
+                "jeffmaury": 100.0
+              }
+            },
+            "domain_avg_approval_hours": {
+              "kubernetes-dashboard": 4.7
+            },
+            "engineer_avg_approval_bdays": {
+              "jeffmaury": 0.19
+            },
+            "author_review_rounds": {
+              "feloy": [
+                0
+              ]
+            },
+            "prs": [
+              {
+                "repo": "podman-desktop",
+                "number": 20602,
+                "title": "test(e2e): verify installer signatures on macOS and Windows",
+                "url": "https://github.com/podman-desktop/podman-desktop/pull/20602",
+                "author": "amisskii",
+                "state": "OPEN",
+                "is_draft": true,
+                "created_at": "2026-12-16T16:11:51Z",
+                "merged_at": null,
+                "domain": "qe",
+                "first_review_hours": null,
+                "merge_hours": null,
+                "review_rounds": null,
+                "approvals": []
+              },
+              {
+                "repo": "podman-desktop",
+                "number": 20601,
+                "title": "feat(api): expose status bar entry id to the renderer",
+                "url": "https://github.com/podman-desktop/podman-desktop/pull/20601",
+                "author": "0xKalasi",
+                "state": "OPEN",
+                "is_draft": false,
+                "created_at": "2026-12-16T16:02:34Z",
+                "merged_at": null,
+                "domain": "extensibility",
+                "first_review_hours": 2.3,
+                "merge_hours": null,
+                "review_rounds": null,
+                "approvals": []
+              },
+              {
+                "repo": "podman-desktop",
+                "number": 20600,
+                "title": "feat(renderer): add a shared no-match state for extensions",
+                "url": "https://github.com/podman-desktop/podman-desktop/pull/20600",
+                "author": "JustMell0",
+                "state": "OPEN",
+                "is_draft": false,
+                "created_at": "2026-12-16T15:10:15Z",
+                "merged_at": null,
+                "domain": "extensibility",
+                "first_review_hours": null,
+                "merge_hours": null,
+                "review_rounds": null,
+                "approvals": []
+              },
+              {
+                "repo": "podman-desktop",
+                "number": 20599,
+                "title": "refactor(main): send the protocol requests through the api sender",
+                "url": "https://github.com/podman-desktop/podman-desktop/pull/20599",
+                "author": "axel7083",
+                "state": "OPEN",
+                "is_draft": true,
+                "created_at": "2026-12-16T13:30:02Z",
+                "merged_at": null,
+                "domain": "foundations",
+                "first_review_hours": null,
+                "merge_hours": null,
+                "review_rounds": null,
+                "approvals": []
+              },
+              {
+                "repo": "podman-desktop",
+                "number": 20598,
+                "title": "test(e2e): cover binding a pre-created volume to a container",
+                "url": "https://github.com/podman-desktop/podman-desktop/pull/20598",
+                "author": "DeviceDidWhat",
+                "state": "OPEN",
+                "is_draft": false,
+                "created_at": "2026-12-16T13:27:46Z",
+                "merged_at": null,
+                "domain": "qe",
+                "first_review_hours": null,
+                "merge_hours": null,
+                "review_rounds": null,
+                "approvals": []
+              },
+              {
+                "repo": "podman-desktop",
+                "number": 20597,
+                "title": "chore(test): customize proxy traffic routing for custom product",
+                "url": "https://github.com/podman-desktop/podman-desktop/pull/20597",
+                "author": "odockal",
+                "state": "OPEN",
+                "is_draft": false,
+                "created_at": "2026-12-16T12:53:18Z",
+                "merged_at": null,
+                "domain": "qe",
+                "first_review_hours": null,
+                "merge_hours": null,
+                "review_rounds": null,
+                "approvals": []
+              },
+              {
+                "repo": "podman-desktop",
+                "number": 20594,
+                "title": "feat(dashboard): register the system overview popover command",
+                "url": "https://github.com/podman-desktop/podman-desktop/pull/20594",
+                "author": "gastoner",
+                "state": "OPEN",
+                "is_draft": false,
+                "created_at": "2026-12-16T07:29:50Z",
+                "merged_at": null,
+                "domain": "extensibility",
+                "first_review_hours": null,
+                "merge_hours": null,
+                "review_rounds": null,
+                "approvals": []
+              },
+              {
+                "repo": "podman-desktop",
+                "number": 20593,
+                "title": "feat(podman): use --format=json to detect hyperv-prep status",
+                "url": "https://github.com/podman-desktop/podman-desktop/pull/20593",
+                "author": "gastoner",
+                "state": "OPEN",
+                "is_draft": true,
+                "created_at": "2026-12-16T06:34:54Z",
+                "merged_at": null,
+                "domain": "containers",
+                "first_review_hours": null,
+                "merge_hours": null,
+                "review_rounds": null,
+                "approvals": []
+              },
+              {
+                "repo": "extension-kubernetes-dashboard",
+                "number": 1658,
+                "title": "docs: document pod terminal and log annotations",
+                "url": "https://github.com/podman-desktop/extension-kubernetes-dashboard/pull/1658",
+                "author": "feloy",
+                "state": "MERGED",
+                "is_draft": false,
+                "created_at": "2026-12-16T08:23:23Z",
+                "merged_at": "2026-12-16T14:48:51Z",
+                "domain": "kubernetes-dashboard",
+                "first_review_hours": 4.7,
+                "merge_hours": 6.4,
+                "review_rounds": 0,
+                "approvals": [
+                  {
+                    "author": "jeffmaury",
+                    "at": "2026-12-16T13:02:17Z"
+                  }
+                ]
+              },
+              {
+                "repo": "agent-skills",
+                "number": 19,
+                "title": "chore: define skill layout and authoring conventions",
+                "url": "https://github.com/podman-desktop/agent-skills/pull/19",
+                "author": "gastoner",
+                "state": "OPEN",
+                "is_draft": false,
+                "created_at": "2026-12-16T07:00:28Z",
+                "merged_at": null,
+                "domain": "agent-skills",
+                "first_review_hours": null,
+                "merge_hours": null,
+                "review_rounds": null,
+                "approvals": []
+              }
+            ]
           },
           "Sprint 303": {
             "total_prs": 0,
@@ -26927,7 +27216,7 @@
         "repos": [
           "podman-desktop"
         ],
-        "fetched_at": "2026-12-16T04:52:39.330374",
+        "fetched_at": "2026-12-16T20:03:15.649509",
         "prs": [
           {
             "repo": "podman-desktop",
@@ -26939,10 +27228,10 @@
             "base": "main",
             "created_at": "2026-09-10T20:58:36Z",
             "updated_at": "2026-10-26T12:11:57Z",
-            "age_days": 96.3,
+            "age_days": 97.0,
             "first_approval_at": "2026-09-23T18:47:43Z",
-            "days_since_first_approval": 83.4,
-            "days_since_last_approval": 50.7,
+            "days_since_first_approval": 84.1,
+            "days_since_last_approval": 51.3,
             "approvers": "axel7083, cdrage, kyetter",
             "approval_count": 3,
             "changes_requested_by": "",
@@ -26967,10 +27256,10 @@
             "base": "main",
             "created_at": "2026-10-19T09:32:10Z",
             "updated_at": "2026-12-15T08:39:28Z",
-            "age_days": 57.8,
+            "age_days": 58.4,
             "first_approval_at": "2026-10-20T13:36:31Z",
-            "days_since_first_approval": 56.6,
-            "days_since_last_approval": 56.6,
+            "days_since_first_approval": 57.3,
+            "days_since_last_approval": 57.2,
             "approvers": "axel7083, simonrey1",
             "approval_count": 2,
             "changes_requested_by": "",
@@ -26994,16 +27283,16 @@
             "is_draft": false,
             "base": "main",
             "created_at": "2026-10-21T18:04:41Z",
-            "updated_at": "2026-12-02T15:56:25Z",
-            "age_days": 55.4,
+            "updated_at": "2026-12-16T17:16:31Z",
+            "age_days": 56.1,
             "first_approval_at": "2026-10-21T20:19:28Z",
-            "days_since_first_approval": 55.4,
-            "days_since_last_approval": 15.6,
-            "approvers": "deboer-tim, odockal",
-            "approval_count": 2,
+            "days_since_first_approval": 56.0,
+            "days_since_last_approval": 0.1,
+            "approvers": "axel7083, deboer-tim, odockal",
+            "approval_count": 3,
             "changes_requested_by": "",
-            "pending_review_requests": "axel7083",
-            "commits_after_last_approval": true,
+            "pending_review_requests": "",
+            "commits_after_last_approval": false,
             "ci_status": "FAILURE",
             "mergeable": "MERGEABLE",
             "merge_state": "BLOCKED",
@@ -27023,10 +27312,10 @@
             "base": "main",
             "created_at": "2026-10-12T18:40:34Z",
             "updated_at": "2026-11-06T13:04:02Z",
-            "age_days": 64.4,
+            "age_days": 65.1,
             "first_approval_at": "2026-10-23T12:52:27Z",
-            "days_since_first_approval": 53.7,
-            "days_since_last_approval": 53.7,
+            "days_since_first_approval": 54.3,
+            "days_since_last_approval": 54.3,
             "approvers": "benoitf",
             "approval_count": 1,
             "changes_requested_by": "",
@@ -27051,10 +27340,10 @@
             "base": "main",
             "created_at": "2026-09-23T21:14:23Z",
             "updated_at": "2026-11-05T11:26:12Z",
-            "age_days": 83.3,
+            "age_days": 84.0,
             "first_approval_at": "2026-11-05T11:26:12Z",
-            "days_since_first_approval": 40.7,
-            "days_since_last_approval": 40.7,
+            "days_since_first_approval": 41.4,
+            "days_since_last_approval": 41.4,
             "approvers": "vancura",
             "approval_count": 1,
             "changes_requested_by": "",
@@ -27079,10 +27368,10 @@
             "base": "main",
             "created_at": "2026-10-25T17:39:14Z",
             "updated_at": "2026-11-13T09:56:25Z",
-            "age_days": 51.5,
+            "age_days": 52.1,
             "first_approval_at": "2026-11-06T11:22:52Z",
-            "days_since_first_approval": 39.7,
-            "days_since_last_approval": 35.8,
+            "days_since_first_approval": 40.4,
+            "days_since_last_approval": 36.5,
             "approvers": "benoitf, simonrey1",
             "approval_count": 2,
             "changes_requested_by": "",
@@ -27107,10 +27396,10 @@
             "base": "main",
             "created_at": "2026-05-08T13:35:08Z",
             "updated_at": "2026-11-30T17:39:00Z",
-            "age_days": 221.6,
+            "age_days": 222.3,
             "first_approval_at": "2026-11-10T13:02:03Z",
-            "days_since_first_approval": 35.7,
-            "days_since_last_approval": 35.7,
+            "days_since_first_approval": 36.3,
+            "days_since_last_approval": 36.3,
             "approvers": "axel7083",
             "approval_count": 1,
             "changes_requested_by": "",
@@ -27135,10 +27424,10 @@
             "base": "main",
             "created_at": "2026-11-18T03:54:34Z",
             "updated_at": "2026-11-18T16:47:30Z",
-            "age_days": 28.0,
+            "age_days": 28.7,
             "first_approval_at": "2026-11-18T08:59:34Z",
-            "days_since_first_approval": 27.8,
-            "days_since_last_approval": 27.5,
+            "days_since_first_approval": 28.5,
+            "days_since_last_approval": 28.1,
             "approvers": "axel7083, benoitf, kyetter, simonrey1",
             "approval_count": 4,
             "changes_requested_by": "",
@@ -27163,10 +27452,10 @@
             "base": "main",
             "created_at": "2026-11-19T17:02:21Z",
             "updated_at": "2026-11-24T08:37:14Z",
-            "age_days": 26.5,
+            "age_days": 27.1,
             "first_approval_at": "2026-11-20T08:17:19Z",
-            "days_since_first_approval": 25.9,
-            "days_since_last_approval": 21.8,
+            "days_since_first_approval": 26.5,
+            "days_since_last_approval": 22.5,
             "approvers": "benoitf, simonrey1",
             "approval_count": 2,
             "changes_requested_by": "",
@@ -27191,10 +27480,10 @@
             "base": "main",
             "created_at": "2026-11-18T20:56:42Z",
             "updated_at": "2026-11-30T15:11:42Z",
-            "age_days": 27.3,
+            "age_days": 28.0,
             "first_approval_at": "2026-11-23T15:09:51Z",
-            "days_since_first_approval": 22.6,
-            "days_since_last_approval": 15.6,
+            "days_since_first_approval": 23.2,
+            "days_since_last_approval": 16.2,
             "approvers": "axel7083, benoitf, vancura",
             "approval_count": 3,
             "changes_requested_by": "",
@@ -27211,34 +27500,6 @@
           },
           {
             "repo": "podman-desktop",
-            "number": 20432,
-            "title": "chore(agents): fix stale paths in agent skills",
-            "url": "https://github.com/podman-desktop/podman-desktop/pull/20432",
-            "author": "benoitf",
-            "is_draft": false,
-            "base": "main",
-            "created_at": "2026-12-02T13:28:20Z",
-            "updated_at": "2026-12-10T19:01:32Z",
-            "age_days": 13.6,
-            "first_approval_at": "2026-12-02T13:32:01Z",
-            "days_since_first_approval": 13.6,
-            "days_since_last_approval": 5.4,
-            "approvers": "axel7083, odockal",
-            "approval_count": 2,
-            "changes_requested_by": "",
-            "pending_review_requests": "amisskii, cbr7, danivilla9, deboer-tim, ScrewTSW, serbangeorge-m",
-            "commits_after_last_approval": false,
-            "ci_status": "SUCCESS",
-            "mergeable": "MERGEABLE",
-            "merge_state": "CLEAN",
-            "labels": "domain/qe/reviewed, domain/foundations/reviewed",
-            "additions": 62,
-            "deletions": 48,
-            "changed_files": 6,
-            "comments": 2
-          },
-          {
-            "repo": "podman-desktop",
             "number": 20284,
             "title": "docs(extensions): document the targetPlatforms manifest property",
             "url": "https://github.com/podman-desktop/podman-desktop/pull/20284",
@@ -27247,10 +27508,10 @@
             "base": "main",
             "created_at": "2026-11-19T12:29:55Z",
             "updated_at": "2026-12-14T11:09:41Z",
-            "age_days": 26.7,
+            "age_days": 27.3,
             "first_approval_at": "2026-12-03T09:19:37Z",
-            "days_since_first_approval": 12.8,
-            "days_since_last_approval": 7.4,
+            "days_since_first_approval": 13.4,
+            "days_since_last_approval": 8.1,
             "approvers": "benoitf, kyetter",
             "approval_count": 2,
             "changes_requested_by": "",
@@ -27274,24 +27535,24 @@
             "is_draft": false,
             "base": "main",
             "created_at": "2026-12-09T17:44:25Z",
-            "updated_at": "2026-12-15T11:32:26Z",
-            "age_days": 6.5,
+            "updated_at": "2026-12-16T14:54:49Z",
+            "age_days": 7.1,
             "first_approval_at": "2026-12-10T10:34:02Z",
-            "days_since_first_approval": 5.8,
-            "days_since_last_approval": 5.8,
+            "days_since_first_approval": 6.4,
+            "days_since_last_approval": 6.4,
             "approvers": "vancura",
             "approval_count": 1,
             "changes_requested_by": "",
             "pending_review_requests": "axel7083, benoitf, deboer-tim, simonrey1",
             "commits_after_last_approval": true,
-            "ci_status": "FAILURE",
+            "ci_status": "PENDING",
             "mergeable": "MERGEABLE",
             "merge_state": "BLOCKED",
             "labels": "domain/containers/inreview, domain/foundations/inreview, domain/ui-components/inreview",
             "additions": 259,
             "deletions": 5,
             "changed_files": 6,
-            "comments": 4
+            "comments": 5
           },
           {
             "repo": "podman-desktop",
@@ -27303,10 +27564,10 @@
             "base": "main",
             "created_at": "2026-12-09T15:53:49Z",
             "updated_at": "2026-12-15T10:39:28Z",
-            "age_days": 6.5,
+            "age_days": 7.2,
             "first_approval_at": "2026-12-10T10:36:37Z",
-            "days_since_first_approval": 5.8,
-            "days_since_last_approval": 0.8,
+            "days_since_first_approval": 6.4,
+            "days_since_last_approval": 1.4,
             "approvers": "benoitf, simonrey1, vancura",
             "approval_count": 3,
             "changes_requested_by": "",
@@ -27323,34 +27584,6 @@
           },
           {
             "repo": "podman-desktop",
-            "number": 20527,
-            "title": "chore(deps): patch typedoc to use minimatch 11",
-            "url": "https://github.com/podman-desktop/podman-desktop/pull/20527",
-            "author": "benoitf",
-            "is_draft": false,
-            "base": "main",
-            "created_at": "2026-12-11T10:21:28Z",
-            "updated_at": "2026-12-15T08:31:42Z",
-            "age_days": 4.8,
-            "first_approval_at": "2026-12-11T10:25:21Z",
-            "days_since_first_approval": 4.8,
-            "days_since_last_approval": 4.8,
-            "approvers": "axel7083",
-            "approval_count": 1,
-            "changes_requested_by": "",
-            "pending_review_requests": "deboer-tim",
-            "commits_after_last_approval": true,
-            "ci_status": "SUCCESS",
-            "mergeable": "MERGEABLE",
-            "merge_state": "CLEAN",
-            "labels": "domain/foundations/reviewed",
-            "additions": 41,
-            "deletions": 14,
-            "changed_files": 3,
-            "comments": 3
-          },
-          {
-            "repo": "podman-desktop",
             "number": 20514,
             "title": "fix(renderer): ignore providers without a Dashboard card in new-content dot",
             "url": "https://github.com/podman-desktop/podman-desktop/pull/20514",
@@ -27359,10 +27592,10 @@
             "base": "main",
             "created_at": "2026-12-10T11:55:44Z",
             "updated_at": "2026-12-15T11:32:46Z",
-            "age_days": 5.7,
+            "age_days": 6.3,
             "first_approval_at": "2026-12-11T11:28:49Z",
-            "days_since_first_approval": 4.7,
-            "days_since_last_approval": 4.7,
+            "days_since_first_approval": 5.4,
+            "days_since_last_approval": 5.4,
             "approvers": "vancura",
             "approval_count": 1,
             "changes_requested_by": "",
@@ -27379,34 +27612,6 @@
           },
           {
             "repo": "podman-desktop",
-            "number": 20567,
-            "title": "chore(deps-dev): bump svelte-check from 4.7.9 to 4.8.0",
-            "url": "https://github.com/podman-desktop/podman-desktop/pull/20567",
-            "author": "dependabot",
-            "is_draft": false,
-            "base": "main",
-            "created_at": "2026-12-15T03:04:26Z",
-            "updated_at": "2026-12-15T14:24:22Z",
-            "age_days": 1.1,
-            "first_approval_at": "2026-12-15T08:20:38Z",
-            "days_since_first_approval": 0.9,
-            "days_since_last_approval": 0.9,
-            "approvers": "benoitf",
-            "approval_count": 1,
-            "changes_requested_by": "",
-            "pending_review_requests": "podman-desktop-bot",
-            "commits_after_last_approval": true,
-            "ci_status": "FAILURE",
-            "mergeable": "MERGEABLE",
-            "merge_state": "BLOCKED",
-            "labels": "dependencies, javascript, domain/dependency-update-minor/inreview",
-            "additions": 20,
-            "deletions": 14,
-            "changed_files": 4,
-            "comments": 2
-          },
-          {
-            "repo": "podman-desktop",
             "number": 20571,
             "title": "chore: drop eslint-plugin-import",
             "url": "https://github.com/podman-desktop/podman-desktop/pull/20571",
@@ -27414,51 +27619,23 @@
             "is_draft": false,
             "base": "dependabot/npm_and_yarn/podman-desktop/eslint-config-0.1.4",
             "created_at": "2026-12-15T09:53:45Z",
-            "updated_at": "2026-12-15T14:19:53Z",
-            "age_days": 0.8,
+            "updated_at": "2026-12-16T15:49:47Z",
+            "age_days": 1.4,
             "first_approval_at": "2026-12-15T09:57:14Z",
-            "days_since_first_approval": 0.8,
-            "days_since_last_approval": 0.8,
+            "days_since_first_approval": 1.4,
+            "days_since_last_approval": 1.4,
             "approvers": "axel7083",
             "approval_count": 1,
             "changes_requested_by": "",
             "pending_review_requests": "benoitf, deboer-tim",
             "commits_after_last_approval": false,
             "ci_status": "SUCCESS",
-            "mergeable": "MERGEABLE",
-            "merge_state": "CLEAN",
+            "mergeable": "CONFLICTING",
+            "merge_state": "DIRTY",
             "labels": "domain/foundations/reviewed",
-            "additions": 6,
-            "deletions": 45,
+            "additions": 72,
+            "deletions": 54,
             "changed_files": 3,
-            "comments": 4
-          },
-          {
-            "repo": "podman-desktop",
-            "number": 20582,
-            "title": "refactor(main): resolve the ProtocolLauncher from the container",
-            "url": "https://github.com/podman-desktop/podman-desktop/pull/20582",
-            "author": "axel7083",
-            "is_draft": false,
-            "base": "main",
-            "created_at": "2026-12-15T16:19:23Z",
-            "updated_at": "2026-12-15T17:39:30Z",
-            "age_days": 0.5,
-            "first_approval_at": "2026-12-15T16:52:43Z",
-            "days_since_first_approval": 0.5,
-            "days_since_last_approval": 0.5,
-            "approvers": "benoitf, simonrey1",
-            "approval_count": 2,
-            "changes_requested_by": "",
-            "pending_review_requests": "deboer-tim, feloy",
-            "commits_after_last_approval": false,
-            "ci_status": "FAILURE",
-            "mergeable": "MERGEABLE",
-            "merge_state": "BLOCKED",
-            "labels": "domain/technical-debt/inreview, domain/foundations/reviewed",
-            "additions": 20,
-            "deletions": 2,
-            "changed_files": 5,
             "comments": 4
           },
           {
@@ -27470,11 +27647,11 @@
             "is_draft": false,
             "base": "main",
             "created_at": "2026-12-15T14:08:10Z",
-            "updated_at": "2026-12-15T16:21:51Z",
-            "age_days": 0.6,
+            "updated_at": "2026-12-16T08:41:04Z",
+            "age_days": 1.2,
             "first_approval_at": "2026-12-15T16:21:44Z",
-            "days_since_first_approval": 0.5,
-            "days_since_last_approval": 0.5,
+            "days_since_first_approval": 1.2,
+            "days_since_last_approval": 1.2,
             "approvers": "axel7083",
             "approval_count": 1,
             "changes_requested_by": "",
@@ -27487,7 +27664,35 @@
             "additions": 37,
             "deletions": 18,
             "changed_files": 5,
-            "comments": 3
+            "comments": 4
+          },
+          {
+            "repo": "podman-desktop",
+            "number": 20531,
+            "title": "fix(main): join user-defined network when creating a container with secrets",
+            "url": "https://github.com/podman-desktop/podman-desktop/pull/20531",
+            "author": "DeviceDidWhat",
+            "is_draft": false,
+            "base": "main",
+            "created_at": "2026-12-12T14:40:02Z",
+            "updated_at": "2026-12-16T16:08:31Z",
+            "age_days": 4.2,
+            "first_approval_at": "2026-12-16T16:08:14Z",
+            "days_since_first_approval": 0.2,
+            "days_since_last_approval": 0.2,
+            "approvers": "simonrey1",
+            "approval_count": 1,
+            "changes_requested_by": "",
+            "pending_review_requests": "benoitf, deboer-tim",
+            "commits_after_last_approval": false,
+            "ci_status": "FAILURE",
+            "mergeable": "MERGEABLE",
+            "merge_state": "BLOCKED",
+            "labels": "domain/extensibility/inreview, domain/containers/reviewed",
+            "additions": 93,
+            "deletions": 8,
+            "changed_files": 3,
+            "comments": 6
           }
         ]
       }
@@ -27498,35 +27703,36 @@
         "Sprint 302": {
           "start_date": "2026-12-16",
           "duration": 21,
-          "total_items": 53,
-          "done_items": 0,
+          "total_items": 68,
+          "done_items": 2,
           "total_story_points": 0,
           "done_story_points": 0,
           "statuses": {
-            "\ud83d\udea7 In Progress": 12,
-            "\ud83d\udea5 In Review": 7,
-            "\ud83d\udccb Backlog": 26,
-            "\ud83d\udcc5 Planned": 3,
+            "Done": 2,
+            "\ud83d\udea5 In Review": 9,
+            "\ud83d\udea7 In Progress": 11,
+            "\ud83d\udccb Backlog": 39,
+            "\ud83d\udcc5 Planned": 2,
             "\u23f1Postponed": 1,
             "\u23f3On Hold": 4
           },
           "goals": {
-            "Uncategorized": 53
+            "Uncategorized": 68
           },
           "priorities": {
-            "None": 53
+            "None": 68
           },
           "assignees": {
-            "jeffmaury": 10,
+            "jeffmaury": 11,
+            "bmahabirbu": 10,
             "fbricon": 8,
             "serbangeorge-m": 7,
-            "bmahabirbu": 6,
-            "feloy": 4,
-            "MarsKubeX": 3,
-            "benoitf": 2
+            "benoitf": 7,
+            "MarsKubeX": 7,
+            "feloy": 5
           },
           "repos": {
-            "kaiden": 42,
+            "kaiden": 57,
             "None": 6,
             "kdn-old": 1,
             "openshell-image-gemini": 1,
@@ -27541,8 +27747,8 @@
               "repo": "kaiden",
               "url": "https://github.com/openkaiden/kaiden/issues/3434",
               "type": "Issue",
-              "status": "\ud83d\udea7 In Progress",
-              "state": "OPEN",
+              "status": "Done",
+              "state": "CLOSED",
               "goal": null,
               "priority": null,
               "points": null,
@@ -28110,6 +28316,21 @@
               ]
             },
             {
+              "number": 3216,
+              "title": "Rename workspace.json to .kaiden/sandbox.json",
+              "repo": "kaiden",
+              "url": "https://github.com/openkaiden/kaiden/issues/3216",
+              "type": "Issue",
+              "status": "\ud83d\udccb Backlog",
+              "state": "OPEN",
+              "goal": null,
+              "priority": null,
+              "points": null,
+              "assignees": [
+                "benoitf"
+              ]
+            },
+            {
               "number": 3217,
               "title": "Rename xxxWorkspaceyyy to xxxSandboxeyyy",
               "repo": "kaiden",
@@ -28160,7 +28381,7 @@
               "repo": "kaiden",
               "url": "https://github.com/openkaiden/kaiden/issues/3298",
               "type": "Issue",
-              "status": "\ud83d\udea7 In Progress",
+              "status": "\ud83d\udea5 In Review",
               "state": "OPEN",
               "goal": null,
               "priority": null,
@@ -28175,8 +28396,8 @@
               "repo": "kaiden",
               "url": "https://github.com/openkaiden/kaiden/issues/3301",
               "type": "Issue",
-              "status": "\ud83d\udea7 In Progress",
-              "state": "OPEN",
+              "status": "Done",
+              "state": "CLOSED",
               "goal": null,
               "priority": null,
               "points": null,
@@ -28190,7 +28411,7 @@
               "repo": "kaiden",
               "url": "https://github.com/openkaiden/kaiden/issues/3302",
               "type": "Issue",
-              "status": "\ud83d\udccb Backlog",
+              "status": "\ud83d\udea7 In Progress",
               "state": "OPEN",
               "goal": null,
               "priority": null,
@@ -28235,7 +28456,7 @@
               "repo": "openshell-build-image-addons",
               "url": "https://github.com/openkaiden/openshell-build-image-addons/issues/45",
               "type": "Issue",
-              "status": "\ud83d\udcc5 Planned",
+              "status": "\ud83d\udea5 In Review",
               "state": "OPEN",
               "goal": null,
               "priority": null,
@@ -28280,7 +28501,7 @@
               "repo": "kaiden",
               "url": "https://github.com/openkaiden/kaiden/issues/3440",
               "type": "Issue",
-              "status": "\ud83d\udccb Backlog",
+              "status": "\ud83d\udea7 In Progress",
               "state": "OPEN",
               "goal": null,
               "priority": null,
@@ -28302,6 +28523,216 @@
               "points": null,
               "assignees": [
                 "bmahabirbu"
+              ]
+            },
+            {
+              "number": 3450,
+              "title": "create sandbox from external tools using api",
+              "repo": "kaiden",
+              "url": "https://github.com/openkaiden/kaiden/issues/3450",
+              "type": "Issue",
+              "status": "\ud83d\udccb Backlog",
+              "state": "OPEN",
+              "goal": null,
+              "priority": null,
+              "points": null,
+              "assignees": [
+                "feloy"
+              ]
+            },
+            {
+              "number": 3453,
+              "title": "Finish renaming \"workspace project\" to \"sandbox template\"",
+              "repo": "kaiden",
+              "url": "https://github.com/openkaiden/kaiden/issues/3453",
+              "type": "Issue",
+              "status": "\ud83d\udccb Backlog",
+              "state": "OPEN",
+              "goal": null,
+              "priority": null,
+              "points": null,
+              "assignees": [
+                "jeffmaury"
+              ]
+            },
+            {
+              "number": 3463,
+              "title": "Add the Project entity and ProjectManager",
+              "repo": "kaiden",
+              "url": "https://github.com/openkaiden/kaiden/issues/3463",
+              "type": "Issue",
+              "status": "\ud83d\udccb Backlog",
+              "state": "OPEN",
+              "goal": null,
+              "priority": null,
+              "points": null,
+              "assignees": [
+                "MarsKubeX"
+              ]
+            },
+            {
+              "number": 3464,
+              "title": "Add the renderer projects store",
+              "repo": "kaiden",
+              "url": "https://github.com/openkaiden/kaiden/issues/3464",
+              "type": "Issue",
+              "status": "\ud83d\udccb Backlog",
+              "state": "OPEN",
+              "goal": null,
+              "priority": null,
+              "points": null,
+              "assignees": [
+                "bmahabirbu"
+              ]
+            },
+            {
+              "number": 3465,
+              "title": "Link sandboxes to their project",
+              "repo": "kaiden",
+              "url": "https://github.com/openkaiden/kaiden/issues/3465",
+              "type": "Issue",
+              "status": "\ud83d\udccb Backlog",
+              "state": "OPEN",
+              "goal": null,
+              "priority": null,
+              "points": null,
+              "assignees": [
+                "MarsKubeX"
+              ]
+            },
+            {
+              "number": 3466,
+              "title": "Add a project dialog",
+              "repo": "kaiden",
+              "url": "https://github.com/openkaiden/kaiden/issues/3466",
+              "type": "Issue",
+              "status": "\ud83d\udccb Backlog",
+              "state": "OPEN",
+              "goal": null,
+              "priority": null,
+              "points": null,
+              "assignees": [
+                "benoitf"
+              ]
+            },
+            {
+              "number": 3467,
+              "title": "Show projects and their sandboxes in the sidebar",
+              "repo": "kaiden",
+              "url": "https://github.com/openkaiden/kaiden/issues/3467",
+              "type": "Issue",
+              "status": "\ud83d\udccb Backlog",
+              "state": "OPEN",
+              "goal": null,
+              "priority": null,
+              "points": null,
+              "assignees": [
+                "benoitf"
+              ]
+            },
+            {
+              "number": 3468,
+              "title": "Show a \"No project\" group and missing-project warning",
+              "repo": "kaiden",
+              "url": "https://github.com/openkaiden/kaiden/issues/3468",
+              "type": "Issue",
+              "status": "\ud83d\udccb Backlog",
+              "state": "OPEN",
+              "goal": null,
+              "priority": null,
+              "points": null,
+              "assignees": [
+                "bmahabirbu"
+              ]
+            },
+            {
+              "number": 3469,
+              "title": "Add the project page with its sandboxes",
+              "repo": "kaiden",
+              "url": "https://github.com/openkaiden/kaiden/issues/3469",
+              "type": "Issue",
+              "status": "\ud83d\udccb Backlog",
+              "state": "OPEN",
+              "goal": null,
+              "priority": null,
+              "points": null,
+              "assignees": [
+                "MarsKubeX"
+              ]
+            },
+            {
+              "number": 3470,
+              "title": "Add the sandbox templates tab to the project page",
+              "repo": "kaiden",
+              "url": "https://github.com/openkaiden/kaiden/issues/3470",
+              "type": "Issue",
+              "status": "\ud83d\udccb Backlog",
+              "state": "OPEN",
+              "goal": null,
+              "priority": null,
+              "points": null,
+              "assignees": [
+                "bmahabirbu"
+              ]
+            },
+            {
+              "number": 3471,
+              "title": "Set a default sandbox template per project",
+              "repo": "kaiden",
+              "url": "https://github.com/openkaiden/kaiden/issues/3471",
+              "type": "Issue",
+              "status": "\ud83d\udccb Backlog",
+              "state": "OPEN",
+              "goal": null,
+              "priority": null,
+              "points": null,
+              "assignees": [
+                "bmahabirbu"
+              ]
+            },
+            {
+              "number": 3475,
+              "title": "Save a start shortcut on a project",
+              "repo": "kaiden",
+              "url": "https://github.com/openkaiden/kaiden/issues/3475",
+              "type": "Issue",
+              "status": "\ud83d\udccb Backlog",
+              "state": "OPEN",
+              "goal": null,
+              "priority": null,
+              "points": null,
+              "assignees": [
+                "benoitf"
+              ]
+            },
+            {
+              "number": 3476,
+              "title": "Start a sandbox from the project page in one click",
+              "repo": "kaiden",
+              "url": "https://github.com/openkaiden/kaiden/issues/3476",
+              "type": "Issue",
+              "status": "\ud83d\udccb Backlog",
+              "state": "OPEN",
+              "goal": null,
+              "priority": null,
+              "points": null,
+              "assignees": [
+                "MarsKubeX"
+              ]
+            },
+            {
+              "number": 3477,
+              "title": "Quick-start a sandbox from a sidebar project row",
+              "repo": "kaiden",
+              "url": "https://github.com/openkaiden/kaiden/issues/3477",
+              "type": "Issue",
+              "status": "\ud83d\udccb Backlog",
+              "state": "OPEN",
+              "goal": null,
+              "priority": null,
+              "points": null,
+              "assignees": [
+                "benoitf"
               ]
             }
           ]
@@ -34678,11 +35109,11 @@
           },
           "Sprint 301": {
             "total_prs": 119,
-            "merged_prs": 89,
+            "merged_prs": 90,
             "time_to_first_review": {
-              "avg": 21.4,
+              "avg": 21.5,
               "median": 1.8,
-              "count": 96
+              "count": 97
             },
             "time_to_first_comment": {
               "avg": 42.7,
@@ -34690,9 +35121,9 @@
               "count": 24
             },
             "time_to_merge": {
-              "avg": 37.6,
-              "median": 6.7,
-              "count": 89
+              "avg": 37.3,
+              "median": 6.8,
+              "count": 90
             },
             "time_to_address_comments": {
               "avg": 6.8,
@@ -34759,7 +35190,7 @@
             },
             "author_merged_prs": {
               "benoitf": 31,
-              "jeffmaury": 15,
+              "jeffmaury": 16,
               "feloy": 13,
               "bmahabirbu": 9,
               "openkaiden-ai": 9,
@@ -34772,8 +35203,8 @@
               "benoitf": 48,
               "jeffmaury": 24,
               "bmahabirbu": 23,
+              "MarsKubeX": 15,
               "feloy": 15,
-              "MarsKubeX": 14,
               "fbricon": 12,
               "serbangeorge-m": 1
             },
@@ -34788,10 +35219,11 @@
               "benoitf": 0.82,
               "serbangeorge-m": 0.97,
               "bmahabirbu": 0.98,
-              "MarsKubeX": 1.85
+              "MarsKubeX": 1.82
             },
             "author_review_rounds": {
               "jeffmaury": [
+                3,
                 1,
                 2,
                 2,
@@ -34906,14 +35338,14 @@
                 "title": "refactor(renderer): rename agent-workspaces folder to agent-sandboxes",
                 "url": "https://github.com/openkaiden/kaiden/pull/3445",
                 "author": "jeffmaury",
-                "state": "OPEN",
+                "state": "MERGED",
                 "is_draft": false,
                 "created_at": "2026-12-15T21:12:21Z",
-                "merged_at": null,
+                "merged_at": "2026-12-16T06:06:17Z",
                 "domain": null,
                 "first_review_hours": 7.1,
-                "merge_hours": null,
-                "review_rounds": null,
+                "merge_hours": 8.9,
+                "review_rounds": 3,
                 "approvals": [
                   {
                     "author": "bmahabirbu",
@@ -35048,10 +35480,15 @@
                 "created_at": "2026-12-14T21:20:34Z",
                 "merged_at": null,
                 "domain": null,
-                "first_review_hours": null,
+                "first_review_hours": 35.5,
                 "merge_hours": null,
                 "review_rounds": null,
-                "approvals": []
+                "approvals": [
+                  {
+                    "author": "MarsKubeX",
+                    "at": "2026-12-16T08:49:16Z"
+                  }
+                ]
               },
               {
                 "repo": "kaiden",
@@ -36956,7 +37393,7 @@
                 "title": "fix: pre-approve the injected API key instead of using apiKeyHelper",
                 "url": "https://github.com/openkaiden/openshell-image-claude/pull/8",
                 "author": "fbricon",
-                "state": "OPEN",
+                "state": "CLOSED",
                 "is_draft": false,
                 "created_at": "2026-12-14T18:52:00Z",
                 "merged_at": null,
@@ -37442,12 +37879,12 @@
             ]
           },
           "Sprint 302": {
-            "total_prs": 1,
-            "merged_prs": 0,
+            "total_prs": 9,
+            "merged_prs": 8,
             "time_to_first_review": {
-              "avg": 0,
-              "median": 0,
-              "count": 0
+              "avg": 2.6,
+              "median": 2.3,
+              "count": 8
             },
             "time_to_first_comment": {
               "avg": 0,
@@ -37455,40 +37892,269 @@
               "count": 0
             },
             "time_to_merge": {
-              "avg": 0,
-              "median": 0,
-              "count": 0
+              "avg": 4.8,
+              "median": 4.6,
+              "count": 8
             },
             "time_to_address_comments": {
               "avg": 0,
               "median": 0,
               "count": 0
             },
-            "weekly_extremes": {},
-            "author_merged_prs": {},
-            "reviewer_approvals": {},
+            "weekly_extremes": {
+              "2026-W50": {
+                "longest": {
+                  "title": "fix(main): align image builder wrapper with the openshell-build-image 0.15.0 CLI",
+                  "repo": "kaiden",
+                  "number": 3446,
+                  "hours": 11.83
+                },
+                "shortest": {
+                  "title": "chore(ci): bump review-processing/actions to 0.0.1",
+                  "repo": "kaiden",
+                  "number": 3491,
+                  "hours": 1.41
+                }
+              }
+            },
+            "author_merged_prs": {
+              "benoitf": 3,
+              "jeffmaury": 3,
+              "serbangeorge-m": 1,
+              "bmahabirbu": 1
+            },
+            "reviewer_approvals": {
+              "benoitf": 4,
+              "bmahabirbu": 3,
+              "jeffmaury": 2,
+              "MarsKubeX": 1,
+              "fbricon": 1
+            },
             "domain_pr_count": {},
             "domain_owner_authored": {},
             "domain_approval_ownership": {},
             "domain_avg_approval_hours": {},
-            "engineer_avg_approval_bdays": {},
-            "author_review_rounds": {},
+            "engineer_avg_approval_bdays": {
+              "MarsKubeX": 0.02,
+              "bmahabirbu": 0.09,
+              "benoitf": 0.15,
+              "jeffmaury": 0.19,
+              "fbricon": 0.41
+            },
+            "author_review_rounds": {
+              "benoitf": [
+                1,
+                2,
+                1
+              ],
+              "jeffmaury": [
+                1,
+                2,
+                2
+              ],
+              "serbangeorge-m": [
+                1
+              ],
+              "bmahabirbu": [
+                2
+              ]
+            },
             "prs": [
+              {
+                "repo": "kaiden",
+                "number": 3491,
+                "title": "chore(ci): bump review-processing/actions to 0.0.1",
+                "url": "https://github.com/openkaiden/kaiden/pull/3491",
+                "author": "benoitf",
+                "state": "MERGED",
+                "is_draft": false,
+                "created_at": "2026-12-16T15:54:53Z",
+                "merged_at": "2026-12-16T17:19:19Z",
+                "domain": null,
+                "first_review_hours": 0.4,
+                "merge_hours": 1.4,
+                "review_rounds": 1,
+                "approvals": [
+                  {
+                    "author": "MarsKubeX",
+                    "at": "2026-12-16T16:18:09Z"
+                  },
+                  {
+                    "author": "bmahabirbu",
+                    "at": "2026-12-16T16:29:52Z"
+                  }
+                ]
+              },
+              {
+                "repo": "kaiden",
+                "number": 3490,
+                "title": "refactor(main): rename template label (from project)",
+                "url": "https://github.com/openkaiden/kaiden/pull/3490",
+                "author": "jeffmaury",
+                "state": "MERGED",
+                "is_draft": false,
+                "created_at": "2026-12-16T14:58:41Z",
+                "merged_at": "2026-12-16T16:29:27Z",
+                "domain": null,
+                "first_review_hours": 1.2,
+                "merge_hours": 1.5,
+                "review_rounds": 1,
+                "approvals": [
+                  {
+                    "author": "bmahabirbu",
+                    "at": "2026-12-16T16:13:28Z"
+                  }
+                ]
+              },
+              {
+                "repo": "kaiden",
+                "number": 3452,
+                "title": "test(e2e): run sandbox filesystem/network matrix with Ollama",
+                "url": "https://github.com/openkaiden/kaiden/pull/3452",
+                "author": "serbangeorge-m",
+                "state": "MERGED",
+                "is_draft": false,
+                "created_at": "2026-12-16T11:42:24Z",
+                "merged_at": "2026-12-16T17:57:05Z",
+                "domain": null,
+                "first_review_hours": 4.5,
+                "merge_hours": 6.2,
+                "review_rounds": 1,
+                "approvals": [
+                  {
+                    "author": "bmahabirbu",
+                    "at": "2026-12-16T16:14:36Z"
+                  }
+                ]
+              },
+              {
+                "repo": "kaiden",
+                "number": 3451,
+                "title": "refactor(template-manager): update template manager update event",
+                "url": "https://github.com/openkaiden/kaiden/pull/3451",
+                "author": "jeffmaury",
+                "state": "MERGED",
+                "is_draft": false,
+                "created_at": "2026-12-16T11:03:20Z",
+                "merged_at": "2026-12-16T14:44:27Z",
+                "domain": null,
+                "first_review_hours": 3.1,
+                "merge_hours": 3.7,
+                "review_rounds": 2,
+                "approvals": [
+                  {
+                    "author": "benoitf",
+                    "at": "2026-12-16T14:07:19Z"
+                  }
+                ]
+              },
+              {
+                "repo": "kaiden",
+                "number": 3449,
+                "title": "feat(main): keep the OAuth tokens of remote MCP servers fresh",
+                "url": "https://github.com/openkaiden/kaiden/pull/3449",
+                "author": "benoitf",
+                "state": "MERGED",
+                "is_draft": false,
+                "created_at": "2026-12-16T09:03:54Z",
+                "merged_at": "2026-12-16T14:34:19Z",
+                "domain": null,
+                "first_review_hours": null,
+                "merge_hours": 5.5,
+                "review_rounds": 2,
+                "approvals": []
+              },
+              {
+                "repo": "kaiden",
+                "number": 3448,
+                "title": "refactor(main): share the MCP authorization and network endpoint rules",
+                "url": "https://github.com/openkaiden/kaiden/pull/3448",
+                "author": "benoitf",
+                "state": "MERGED",
+                "is_draft": false,
+                "created_at": "2026-12-16T09:03:51Z",
+                "merged_at": "2026-12-16T14:33:58Z",
+                "domain": null,
+                "first_review_hours": 5.3,
+                "merge_hours": 5.5,
+                "review_rounds": 1,
+                "approvals": [
+                  {
+                    "author": "jeffmaury",
+                    "at": "2026-12-16T14:22:47Z"
+                  }
+                ]
+              },
+              {
+                "repo": "kaiden",
+                "number": 3447,
+                "title": "refactor(agent-sandbox-manager): update agent sandbox manager event prefix to agent-sandbox",
+                "url": "https://github.com/openkaiden/kaiden/pull/3447",
+                "author": "jeffmaury",
+                "state": "MERGED",
+                "is_draft": false,
+                "created_at": "2026-12-16T08:05:54Z",
+                "merged_at": "2026-12-16T10:37:54Z",
+                "domain": null,
+                "first_review_hours": 0.7,
+                "merge_hours": 2.5,
+                "review_rounds": 2,
+                "approvals": [
+                  {
+                    "author": "benoitf",
+                    "at": "2026-12-16T08:49:56Z"
+                  }
+                ]
+              },
               {
                 "repo": "kaiden",
                 "number": 3446,
                 "title": "fix(main): align image builder wrapper with the openshell-build-image 0.15.0 CLI",
                 "url": "https://github.com/openkaiden/kaiden/pull/3446",
                 "author": "bmahabirbu",
-                "state": "OPEN",
+                "state": "MERGED",
                 "is_draft": false,
                 "created_at": "2026-12-16T04:25:00Z",
+                "merged_at": "2026-12-16T16:15:04Z",
+                "domain": null,
+                "first_review_hours": 4.0,
+                "merge_hours": 11.8,
+                "review_rounds": 2,
+                "approvals": [
+                  {
+                    "author": "jeffmaury",
+                    "at": "2026-12-16T08:22:58Z"
+                  },
+                  {
+                    "author": "benoitf",
+                    "at": "2026-12-16T14:07:56Z"
+                  },
+                  {
+                    "author": "fbricon",
+                    "at": "2026-12-16T14:10:46Z"
+                  }
+                ]
+              },
+              {
+                "repo": "openshell-build-image-addons",
+                "number": 49,
+                "title": "feat(devtools): add uvx addon",
+                "url": "https://github.com/openkaiden/openshell-build-image-addons/pull/49",
+                "author": "feloy",
+                "state": "OPEN",
+                "is_draft": false,
+                "created_at": "2026-12-16T13:17:15Z",
                 "merged_at": null,
                 "domain": null,
-                "first_review_hours": null,
+                "first_review_hours": 1.6,
                 "merge_hours": null,
                 "review_rounds": null,
-                "approvals": []
+                "approvals": [
+                  {
+                    "author": "benoitf",
+                    "at": "2026-12-16T14:50:21Z"
+                  }
+                ]
               }
             ]
           },
@@ -38635,19 +39301,19 @@
     },
     "Sprint 302": {
       "total_working_days": 16,
-      "engineer_count": 26,
-      "total_ooo_days": 37,
-      "total_available_days": 379,
-      "total_capacity_days": 416,
-      "capacity_pct": 91.1,
+      "engineer_count": 27,
+      "total_ooo_days": 48,
+      "total_available_days": 384,
+      "total_capacity_days": 432,
+      "capacity_pct": 88.9,
       "engineers": {
         "Anton": {
           "ooo_days": 0,
           "available_days": 16
         },
         "Axel": {
-          "ooo_days": 0,
-          "available_days": 16
+          "ooo_days": 3,
+          "available_days": 13
         },
         "Brian": {
           "ooo_days": 3,
@@ -38677,6 +39343,10 @@
           "ooo_days": 4,
           "available_days": 12
         },
+        "Fred": {
+          "ooo_days": 4,
+          "available_days": 12
+        },
         "George": {
           "ooo_days": 2,
           "available_days": 14
@@ -38702,8 +39372,8 @@
           "available_days": 16
         },
         "Philippe": {
-          "ooo_days": 0,
-          "available_days": 16
+          "ooo_days": 2,
+          "available_days": 14
         },
         "Rujuta": {
           "ooo_days": 4,
@@ -38714,8 +39384,8 @@
           "available_days": 16
         },
         "Simon": {
-          "ooo_days": 0,
-          "available_days": 16
+          "ooo_days": 2,
+          "available_days": 14
         },
         "Sonia": {
           "ooo_days": 0,
@@ -38768,10 +39438,10 @@
             "Rujuta",
             "Sonia"
           ],
-          "ooo_days": 7,
-          "available_days": 89,
+          "ooo_days": 10,
+          "available_days": 86,
           "member_count": 6,
-          "capacity_pct": 92.7
+          "capacity_pct": 89.6
         },
         "Kaiden": {
           "members": [
@@ -38789,12 +39459,13 @@
         "Other": {
           "members": [
             "DV",
+            "Fred",
             "Nichole"
           ],
-          "ooo_days": 6,
-          "available_days": 26,
-          "member_count": 2,
-          "capacity_pct": 81.2
+          "ooo_days": 10,
+          "available_days": 38,
+          "member_count": 3,
+          "capacity_pct": 79.2
         },
         "Podman Desktop": {
           "members": [
@@ -38808,10 +39479,10 @@
             "Vaclav",
             "Vlad"
           ],
-          "ooo_days": 10,
-          "available_days": 134,
+          "ooo_days": 14,
+          "available_days": 130,
           "member_count": 9,
-          "capacity_pct": 93.1
+          "capacity_pct": 90.3
         }
       }
     },
@@ -39614,6 +40285,31 @@
       }
     },
     "assignments": {
+      "https://github.com/podman-desktop/podman-desktop/issues/19705": [
+        "PD-G1",
+        "g1-ux-modern",
+        "title: \u201cTooltip\u201d"
+      ],
+      "https://github.com/podman-desktop/podman-desktop/issues/20265": [
+        "PD-G1",
+        "g1-ux-modern",
+        "title: \u201ctooltip\u201d"
+      ],
+      "https://github.com/podman-desktop/podman-desktop/issues/20271": [
+        "sustaining",
+        null,
+        "title: \u201cworkflow\u201d"
+      ],
+      "https://github.com/podman-desktop/podman-desktop/issues/20526": [
+        "sustaining",
+        null,
+        "title: \u201cE2E\u201d"
+      ],
+      "https://github.com/podman-desktop/podman-desktop/issues/19927": [
+        "sustaining",
+        null,
+        "title: \u201csecret\u201d"
+      ],
       "https://github.com/podman-desktop/extension-kubernetes-dashboard/issues/1575": [
         "PD-G1",
         "g1-dashboard",
@@ -39628,6 +40324,11 @@
         "PD-G1",
         "g1-dashboard",
         "title: \u201cdashboard\u201d"
+      ],
+      "https://github.com/podman-desktop/podman-desktop/issues/17694": [
+        "unmapped",
+        null,
+        "no rule matched"
       ],
       "https://github.com/podman-desktop/podman-desktop/issues/19664": [
         "PD-G1",
@@ -39644,11 +40345,6 @@
         "g1-ux-modern",
         "title: \u201cModal\u201d"
       ],
-      "https://github.com/podman-desktop/podman-desktop/issues/17694": [
-        "unmapped",
-        null,
-        "no rule matched"
-      ],
       "https://github.com/podman-desktop/podman-desktop/issues/19486": [
         "PD-G3",
         "g3-mdm",
@@ -39659,15 +40355,20 @@
         "g3-catalog",
         "title: \u201ccatalog\u201d"
       ],
+      "https://github.com/redhat-developer/podman-desktop-internal/issues/1288": [
+        "sustaining",
+        null,
+        "title: \u201cFeedback channel\u201d"
+      ],
       "https://github.com/podman-desktop/podman-desktop/issues/15960": [
         "PD-G1",
         "g1-ux-modern",
         "title: \u201cDialogs\u201d"
       ],
-      "https://github.com/podman-desktop/podman-desktop/issues/19644": [
-        "PD-G1",
-        "g1-dashboard",
-        "title: \u201cdashboard\u201d"
+      "https://github.com/podman-desktop/podman-desktop/issues/19990": [
+        "unmapped",
+        null,
+        "no rule matched"
       ],
       "https://github.com/podman-desktop/podman-desktop/issues/18334": [
         "PD-G3",
@@ -39678,16 +40379,6 @@
         "PD-G1",
         "g1-navbar",
         "title: \u201cglobal navigation\u201d"
-      ],
-      "https://github.com/podman-desktop/podman-desktop/issues/7783": [
-        "unmapped",
-        null,
-        "no rule matched"
-      ],
-      "https://github.com/podman-desktop/podman-desktop/issues/19667": [
-        "PD-G1",
-        "g1-ux-modern",
-        "title: \u201cButton\u201d"
       ],
       "https://github.com/podman-desktop/podman-desktop/issues/14043": [
         "sustaining",
@@ -39710,16 +40401,6 @@
         "title: \u201cnavbar\u201d"
       ],
       "https://github.com/podman-desktop/podman-desktop/issues/16803": [
-        "PD-G1",
-        "g1-navbar",
-        "title: \u201cGlobal navigation\u201d"
-      ],
-      "https://github.com/redhat-developer/podman-desktop-internal/issues/1144": [
-        "sustaining",
-        null,
-        "sprint goal: QE"
-      ],
-      "https://github.com/podman-desktop/podman-desktop/issues/16809": [
         "PD-G1",
         "g1-navbar",
         "title: \u201cGlobal navigation\u201d"
@@ -39869,11 +40550,6 @@
         "g1-wslc",
         "title: \u201cWSLC\u201d"
       ],
-      "https://github.com/redhat-developer/podman-desktop-internal/issues/1115": [
-        "PD-G1",
-        "g1-wslc",
-        "title: \u201cWSLC\u201d"
-      ],
       "https://github.com/redhat-developer/podman-desktop-internal/issues/1116": [
         "PD-G1",
         "g1-wslc",
@@ -39889,11 +40565,6 @@
         null,
         "title: \u201crefactor\u201d"
       ],
-      "https://github.com/podman-desktop/podman-desktop/issues/19234": [
-        "sustaining",
-        null,
-        "title: \u201ce2e\u201d"
-      ],
       "https://github.com/podman-desktop/podman-desktop/issues/19235": [
         "sustaining",
         null,
@@ -39903,6 +40574,11 @@
         "unmapped",
         null,
         "no rule matched"
+      ],
+      "https://github.com/podman-desktop/podman-desktop/issues/20595": [
+        "sustaining",
+        null,
+        "sprint goal: Technical Debt"
       ],
       "https://github.com/redhat-developer/podman-desktop-redhat-account-ext/issues/1293": [
         "sustaining",
@@ -40024,15 +40700,20 @@
         null,
         "sprint goal: QE"
       ],
+      "https://github.com/redhat-developer/podman-desktop-internal/issues/1142": [
+        "sustaining",
+        null,
+        "sprint goal: QE"
+      ],
       "https://github.com/podman-desktop/podman-desktop/issues/19379": [
         "PD-G3",
         "g3-mdm",
         "title: \u201cmanaged-config\u201d"
       ],
-      "https://github.com/redhat-developer/podman-desktop-internal/issues/1142": [
+      "https://github.com/containers/podman-desktop-extension-ai-lab/issues/5023": [
         "sustaining",
         null,
-        "sprint goal: QE"
+        "title: \u201cpipeline\u201d"
       ],
       "https://github.com/redhat-developer/podman-desktop-internal/issues/1158": [
         "sustaining",
@@ -40049,11 +40730,6 @@
         null,
         "sprint goal: QE"
       ],
-      "https://github.com/redhat-developer/podman-desktop-redhat-account-ext/issues/1294": [
-        "PD-G3",
-        "g3-auth",
-        "title: \u201cSSO\u201d"
-      ],
       "https://github.com/podman-desktop/podman-desktop/issues/19423": [
         "sustaining",
         null,
@@ -40068,11 +40744,6 @@
         "sustaining",
         null,
         "title: \u201crefactor\u201d"
-      ],
-      "https://github.com/podman-desktop/podman-desktop/issues/19464": [
-        "sustaining",
-        null,
-        "title: \u201cmcp-testing\u201d"
       ],
       "https://github.com/podman-desktop/podman-desktop/issues/19520": [
         "PD-G3",
@@ -40099,11 +40770,6 @@
         null,
         "title: \u201cfix(\u201d"
       ],
-      "https://github.com/podman-desktop/podman-desktop/issues/19372": [
-        "sustaining",
-        null,
-        "title: \u201cskill\u201d"
-      ],
       "https://github.com/podman-desktop/podman-desktop/issues/19610": [
         "sustaining",
         null,
@@ -40118,21 +40784,6 @@
         "PD-G2",
         "g2-ai-lab",
         "title: \u201cAI Lab\u201d"
-      ],
-      "https://github.com/podman-desktop/podman-desktop/issues/19641": [
-        "PD-G1",
-        "g1-dashboard",
-        "title: \u201cdashboard\u201d"
-      ],
-      "https://github.com/podman-desktop/podman-desktop/issues/19642": [
-        "PD-G1",
-        "g1-dashboard",
-        "title: \u201cdashboard\u201d"
-      ],
-      "https://github.com/podman-desktop/podman-desktop/issues/19643": [
-        "sustaining",
-        null,
-        "title: \u201cRelease Notes\u201d"
       ],
       "https://github.com/podman-desktop/gh-extensions-actions/issues/48": [
         "sustaining",
@@ -40174,16 +40825,6 @@
         "g3-catalog",
         "title: \u201ccatalog\u201d"
       ],
-      "https://github.com/podman-desktop/podman-desktop/issues/19705": [
-        "PD-G1",
-        "g1-ux-modern",
-        "title: \u201cTooltip\u201d"
-      ],
-      "https://github.com/redhat-developer/podman-desktop-internal/issues/1215": [
-        "unmapped",
-        null,
-        "no rule matched"
-      ],
       "https://github.com/podman-desktop/podman-desktop/issues/19768": [
         "sustaining",
         null,
@@ -40214,11 +40855,6 @@
         null,
         "repo: e2e"
       ],
-      "https://github.com/podman-desktop/podman-desktop/issues/19846": [
-        "sustaining",
-        null,
-        "title: \u201ctests\u201d"
-      ],
       "https://github.com/podman-desktop/podman-desktop/issues/10042": [
         "sustaining",
         null,
@@ -40229,32 +40865,7 @@
         null,
         "title: \u201ce2e\u201d"
       ],
-      "https://github.com/podman-desktop/podman-desktop/issues/19927": [
-        "sustaining",
-        null,
-        "title: \u201csecret\u201d"
-      ],
-      "https://github.com/containers/podman-desktop-extension-ai-lab/issues/4839": [
-        "PD-G2",
-        "g2-ai-lab",
-        "title: \u201cAI Lab\u201d"
-      ],
       "https://github.com/containers/podman-desktop-extension-ai-lab/issues/4842": [
-        "PD-G2",
-        "g2-ai-lab",
-        "title: \u201cAI Lab\u201d"
-      ],
-      "https://github.com/containers/podman-desktop-extension-ai-lab/issues/4846": [
-        "PD-G2",
-        "g2-ai-lab",
-        "title: \u201cAI Lab\u201d"
-      ],
-      "https://github.com/containers/podman-desktop-extension-ai-lab/issues/4852": [
-        "PD-G2",
-        "g2-ai-lab",
-        "title: \u201cAI Lab\u201d"
-      ],
-      "https://github.com/containers/podman-desktop-extension-ai-lab/issues/4853": [
         "PD-G2",
         "g2-ai-lab",
         "title: \u201cAI Lab\u201d"
@@ -40268,11 +40879,6 @@
         "sustaining",
         null,
         "title: \u201ctest(\u201d"
-      ],
-      "https://github.com/podman-desktop/podman-desktop/issues/19990": [
-        "unmapped",
-        null,
-        "no rule matched"
       ],
       "https://github.com/podman-desktop/podman-desktop/issues/20006": [
         "PD-G1",
@@ -40309,11 +40915,6 @@
         null,
         "repo: e2e"
       ],
-      "https://github.com/containers/podman-desktop-extension-ai-lab/issues/5023": [
-        "sustaining",
-        null,
-        "title: \u201cpipeline\u201d"
-      ],
       "https://github.com/podman-desktop/podman-desktop/issues/19671": [
         "sustaining",
         null,
@@ -40344,11 +40945,6 @@
         null,
         "title: \u201ce2e\u201d"
       ],
-      "https://github.com/redhat-developer/podman-desktop-internal/issues/1267": [
-        "sustaining",
-        null,
-        "title: \u201cCMDB\u201d"
-      ],
       "https://github.com/redhat-developer/podman-desktop-internal/issues/1247": [
         "unmapped",
         null,
@@ -40358,16 +40954,6 @@
         "sustaining",
         null,
         "repo: gh-extensions-actions"
-      ],
-      "https://github.com/podman-desktop/podman-desktop/issues/20158": [
-        "PD-G1",
-        "g1-dashboard",
-        "title: \u201cDashboard\u201d"
-      ],
-      "https://github.com/podman-desktop/podman-desktop/issues/20159": [
-        "unmapped",
-        null,
-        "no rule matched"
       ],
       "https://github.com/podman-desktop/podman-desktop/issues/20172": [
         "PD-G1",
@@ -40404,25 +40990,10 @@
         null,
         "title: \u201crefactor(\u201d"
       ],
-      "https://github.com/podman-desktop/podman-desktop/issues/20265": [
-        "PD-G1",
-        "g1-ux-modern",
-        "title: \u201ctooltip\u201d"
-      ],
-      "https://github.com/podman-desktop/podman-desktop/issues/20271": [
-        "sustaining",
-        null,
-        "title: \u201cworkflow\u201d"
-      ],
       "https://github.com/redhat-developer/podman-desktop-internal/issues/1280": [
         "sustaining",
         null,
         "title: \u201cTest\u201d"
-      ],
-      "https://github.com/podman-desktop/podman-desktop/issues/20300": [
-        "unmapped",
-        null,
-        "no rule matched"
       ],
       "https://github.com/podman-desktop/podman-desktop/issues/20324": [
         "unmapped",
@@ -40438,11 +41009,6 @@
         "sustaining",
         null,
         "title: \u201cTriage\u201d"
-      ],
-      "https://github.com/redhat-developer/podman-desktop-internal/issues/1288": [
-        "sustaining",
-        null,
-        "title: \u201cFeedback channel\u201d"
       ],
       "https://github.com/redhat-developer/podman-desktop-internal/issues/1289": [
         "unmapped",
@@ -40483,11 +41049,6 @@
         "unmapped",
         null,
         "no rule matched"
-      ],
-      "https://github.com/podman-desktop/podman-desktop/issues/20347": [
-        "sustaining",
-        null,
-        "title: \u201cSkill\u201d"
       ],
       "https://github.com/podman-desktop/eslint-config/issues/19": [
         "sustaining",
@@ -40555,9 +41116,9 @@
         "title: \u201csecret\u201d"
       ],
       "https://github.com/redhat-developer/podman-desktop-internal/issues/1319": [
-        "unmapped",
+        "sustaining",
         null,
-        "no rule matched"
+        "sprint goal: QE"
       ],
       "https://github.com/podman-desktop/e2e/issues/745": [
         "sustaining",
@@ -40568,11 +41129,6 @@
         "sustaining",
         null,
         "sprint goal: QE"
-      ],
-      "https://github.com/podman-desktop/podman-desktop/issues/20526": [
-        "sustaining",
-        null,
-        "title: \u201cE2E\u201d"
       ],
       "https://github.com/redhat-developer/wslc-bridge/issues/24": [
         "PD-G1",
@@ -40614,6 +41170,11 @@
         null,
         "repo: e2e"
       ],
+      "https://github.com/podman-desktop/podman-desktop/issues/20542": [
+        "PD-G1",
+        "g1-ux-modern",
+        "title: \u201cdialog\u201d"
+      ],
       "https://github.com/redhat-developer/podman-desktop-internal/issues/1325": [
         "sustaining",
         null,
@@ -40628,6 +41189,26 @@
         "PD-G3",
         "g3-integrations",
         "repo: podman-desktop-hummingbird-ext"
+      ],
+      "https://github.com/podman-desktop/podman-desktop/issues/20596": [
+        "sustaining",
+        null,
+        "title: \u201ce2e\u201d"
+      ],
+      "https://github.com/redhat-developer/podman-desktop-redhat-account-ext/issues/1346": [
+        "PD-G3",
+        "g3-auth",
+        "repo: podman-desktop-redhat-account-ext"
+      ],
+      "https://github.com/redhat-developer/podman-desktop-internal/issues/1338": [
+        "sustaining",
+        null,
+        "title: \u201cFeedback channel\u201d"
+      ],
+      "https://github.com/redhat-developer/podman-desktop-internal/issues/1339": [
+        "sustaining",
+        null,
+        "title: \u201cTriage\u201d"
       ],
       "https://github.com/redhat-developer/podman-desktop-internal/issues/1296": [
         "sustaining",
@@ -40768,6 +41349,11 @@
         "unmapped",
         null,
         "no rule matched"
+      ],
+      "https://github.com/redhat-developer/podman-desktop-internal/issues/1115": [
+        "PD-G1",
+        "g1-wslc",
+        "title: \u201cWSLC\u201d"
       ],
       "https://github.com/podman-desktop/podman-desktop/issues/19289": [
         "PD-G1",
@@ -40949,6 +41535,11 @@
         null,
         "title: \u201cPodman Desktop Release\u201d"
       ],
+      "https://github.com/redhat-developer/podman-desktop-internal/issues/1267": [
+        "sustaining",
+        null,
+        "title: \u201cCMDB\u201d"
+      ],
       "https://github.com/podman-desktop/podman-desktop/issues/20169": [
         "sustaining",
         null,
@@ -41008,6 +41599,11 @@
         "unmapped",
         null,
         "no rule matched"
+      ],
+      "https://github.com/podman-desktop/podman-desktop/issues/20347": [
+        "sustaining",
+        null,
+        "title: \u201cSkill\u201d"
       ],
       "https://github.com/redhat-developer/podman-desktop-internal/issues/1290": [
         "sustaining",
@@ -41879,11 +42475,6 @@
         "g3-integrations",
         "repo: crc-extension"
       ],
-      "https://github.com/podman-desktop/podman-desktop/issues/19850": [
-        "unmapped",
-        null,
-        "no rule matched"
-      ],
       "https://github.com/podman-desktop/podman-desktop/issues/19876": [
         "sustaining",
         null,
@@ -41993,6 +42584,86 @@
         "sustaining",
         null,
         "title: \u201cE2E\u201d"
+      ],
+      "https://github.com/podman-desktop/podman-desktop/issues/19644": [
+        "PD-G1",
+        "g1-dashboard",
+        "title: \u201cdashboard\u201d"
+      ],
+      "https://github.com/podman-desktop/podman-desktop/issues/7783": [
+        "unmapped",
+        null,
+        "no rule matched"
+      ],
+      "https://github.com/podman-desktop/podman-desktop/issues/19667": [
+        "PD-G1",
+        "g1-ux-modern",
+        "title: \u201cButton\u201d"
+      ],
+      "https://github.com/redhat-developer/podman-desktop-internal/issues/1144": [
+        "sustaining",
+        null,
+        "sprint goal: QE"
+      ],
+      "https://github.com/podman-desktop/podman-desktop/issues/19234": [
+        "sustaining",
+        null,
+        "title: \u201ce2e\u201d"
+      ],
+      "https://github.com/redhat-developer/podman-desktop-redhat-account-ext/issues/1294": [
+        "PD-G3",
+        "g3-auth",
+        "title: \u201cSSO\u201d"
+      ],
+      "https://github.com/podman-desktop/podman-desktop/issues/19464": [
+        "sustaining",
+        null,
+        "title: \u201cmcp-testing\u201d"
+      ],
+      "https://github.com/podman-desktop/podman-desktop/issues/19372": [
+        "sustaining",
+        null,
+        "title: \u201cskill\u201d"
+      ],
+      "https://github.com/podman-desktop/podman-desktop/issues/19641": [
+        "PD-G1",
+        "g1-dashboard",
+        "title: \u201cdashboard\u201d"
+      ],
+      "https://github.com/podman-desktop/podman-desktop/issues/19642": [
+        "PD-G1",
+        "g1-dashboard",
+        "title: \u201cdashboard\u201d"
+      ],
+      "https://github.com/podman-desktop/podman-desktop/issues/19643": [
+        "sustaining",
+        null,
+        "title: \u201cRelease Notes\u201d"
+      ],
+      "https://github.com/redhat-developer/podman-desktop-internal/issues/1215": [
+        "unmapped",
+        null,
+        "no rule matched"
+      ],
+      "https://github.com/podman-desktop/podman-desktop/issues/19846": [
+        "sustaining",
+        null,
+        "title: \u201ctests\u201d"
+      ],
+      "https://github.com/podman-desktop/podman-desktop/issues/20158": [
+        "PD-G1",
+        "g1-dashboard",
+        "title: \u201cDashboard\u201d"
+      ],
+      "https://github.com/podman-desktop/podman-desktop/issues/20159": [
+        "unmapped",
+        null,
+        "no rule matched"
+      ],
+      "https://github.com/podman-desktop/podman-desktop/issues/20300": [
+        "unmapped",
+        null,
+        "no rule matched"
       ],
       "https://github.com/podman-desktop/podman-desktop/pull/20036": [
         "sustaining",
@@ -45469,6 +46140,56 @@
         null,
         "title: \u201ceslint\u201d"
       ],
+      "https://github.com/podman-desktop/podman-desktop/pull/20602": [
+        "sustaining",
+        null,
+        "title: \u201ctest(\u201d"
+      ],
+      "https://github.com/podman-desktop/podman-desktop/pull/20601": [
+        "PD-G1",
+        "g1-ux-modern",
+        "title: \u201cstatus bar\u201d"
+      ],
+      "https://github.com/podman-desktop/podman-desktop/pull/20600": [
+        "unmapped",
+        null,
+        "no rule matched"
+      ],
+      "https://github.com/podman-desktop/podman-desktop/pull/20599": [
+        "sustaining",
+        null,
+        "title: \u201crefactor(\u201d"
+      ],
+      "https://github.com/podman-desktop/podman-desktop/pull/20598": [
+        "sustaining",
+        null,
+        "title: \u201ctest(\u201d"
+      ],
+      "https://github.com/podman-desktop/podman-desktop/pull/20597": [
+        "sustaining",
+        null,
+        "title: \u201cchore(\u201d"
+      ],
+      "https://github.com/podman-desktop/podman-desktop/pull/20594": [
+        "PD-G1",
+        "g1-dashboard",
+        "title: \u201cdashboard\u201d"
+      ],
+      "https://github.com/podman-desktop/podman-desktop/pull/20593": [
+        "unmapped",
+        null,
+        "no rule matched"
+      ],
+      "https://github.com/podman-desktop/extension-kubernetes-dashboard/pull/1658": [
+        "PD-G1",
+        "g1-k8s-tooling",
+        "repo: extension-kubernetes-dashboard"
+      ],
+      "https://github.com/podman-desktop/agent-skills/pull/19": [
+        "PD-G2",
+        "g2-skills",
+        "repo: agent-skills"
+      ],
       "https://github.com/openkaiden/kaiden/issues/3434": [
         "out_of_scope",
         null,
@@ -45669,6 +46390,11 @@
         null,
         "project has no goals in the PM decks"
       ],
+      "https://github.com/openkaiden/kaiden/issues/3216": [
+        "out_of_scope",
+        null,
+        "project has no goals in the PM decks"
+      ],
       "https://github.com/openkaiden/kaiden/issues/3217": [
         "out_of_scope",
         null,
@@ -45730,6 +46456,76 @@
         "project has no goals in the PM decks"
       ],
       "https://github.com/openkaiden/kaiden/issues/3441": [
+        "out_of_scope",
+        null,
+        "project has no goals in the PM decks"
+      ],
+      "https://github.com/openkaiden/kaiden/issues/3450": [
+        "out_of_scope",
+        null,
+        "project has no goals in the PM decks"
+      ],
+      "https://github.com/openkaiden/kaiden/issues/3453": [
+        "out_of_scope",
+        null,
+        "project has no goals in the PM decks"
+      ],
+      "https://github.com/openkaiden/kaiden/issues/3463": [
+        "out_of_scope",
+        null,
+        "project has no goals in the PM decks"
+      ],
+      "https://github.com/openkaiden/kaiden/issues/3464": [
+        "out_of_scope",
+        null,
+        "project has no goals in the PM decks"
+      ],
+      "https://github.com/openkaiden/kaiden/issues/3465": [
+        "out_of_scope",
+        null,
+        "project has no goals in the PM decks"
+      ],
+      "https://github.com/openkaiden/kaiden/issues/3466": [
+        "out_of_scope",
+        null,
+        "project has no goals in the PM decks"
+      ],
+      "https://github.com/openkaiden/kaiden/issues/3467": [
+        "out_of_scope",
+        null,
+        "project has no goals in the PM decks"
+      ],
+      "https://github.com/openkaiden/kaiden/issues/3468": [
+        "out_of_scope",
+        null,
+        "project has no goals in the PM decks"
+      ],
+      "https://github.com/openkaiden/kaiden/issues/3469": [
+        "out_of_scope",
+        null,
+        "project has no goals in the PM decks"
+      ],
+      "https://github.com/openkaiden/kaiden/issues/3470": [
+        "out_of_scope",
+        null,
+        "project has no goals in the PM decks"
+      ],
+      "https://github.com/openkaiden/kaiden/issues/3471": [
+        "out_of_scope",
+        null,
+        "project has no goals in the PM decks"
+      ],
+      "https://github.com/openkaiden/kaiden/issues/3475": [
+        "out_of_scope",
+        null,
+        "project has no goals in the PM decks"
+      ],
+      "https://github.com/openkaiden/kaiden/issues/3476": [
+        "out_of_scope",
+        null,
+        "project has no goals in the PM decks"
+      ],
+      "https://github.com/openkaiden/kaiden/issues/3477": [
         "out_of_scope",
         null,
         "project has no goals in the PM decks"
@@ -47749,7 +48545,47 @@
         null,
         "project has no goals in the PM decks"
       ],
+      "https://github.com/openkaiden/kaiden/pull/3491": [
+        "out_of_scope",
+        null,
+        "project has no goals in the PM decks"
+      ],
+      "https://github.com/openkaiden/kaiden/pull/3490": [
+        "out_of_scope",
+        null,
+        "project has no goals in the PM decks"
+      ],
+      "https://github.com/openkaiden/kaiden/pull/3452": [
+        "out_of_scope",
+        null,
+        "project has no goals in the PM decks"
+      ],
+      "https://github.com/openkaiden/kaiden/pull/3451": [
+        "out_of_scope",
+        null,
+        "project has no goals in the PM decks"
+      ],
+      "https://github.com/openkaiden/kaiden/pull/3449": [
+        "out_of_scope",
+        null,
+        "project has no goals in the PM decks"
+      ],
+      "https://github.com/openkaiden/kaiden/pull/3448": [
+        "out_of_scope",
+        null,
+        "project has no goals in the PM decks"
+      ],
+      "https://github.com/openkaiden/kaiden/pull/3447": [
+        "out_of_scope",
+        null,
+        "project has no goals in the PM decks"
+      ],
       "https://github.com/openkaiden/kaiden/pull/3446": [
+        "out_of_scope",
+        null,
+        "project has no goals in the PM decks"
+      ],
+      "https://github.com/openkaiden/openshell-build-image-addons/pull/49": [
         "out_of_scope",
         null,
         "project has no goals in the PM decks"
