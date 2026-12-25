@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T17:29:01.968221",
+  "generated_at": "2026-12-25T17:23:07.766094",
   "projects": {
     "Podman Desktop": {
       "github_org": "podman-desktop",
@@ -6531,36 +6531,6 @@
               ]
             },
             {
-              "number": 2590,
-              "title": "UI: Building a disk image should be a stepper / builder instead.",
-              "repo": "extension-bootc",
-              "url": "https://github.com/podman-desktop/extension-bootc/issues/2590",
-              "type": "Issue",
-              "status": "\u2714\ufe0f Done",
-              "state": "CLOSED",
-              "goal": null,
-              "priority": "\ud83c\udfd4 High",
-              "points": null,
-              "assignees": [
-                "cdrage"
-              ]
-            },
-            {
-              "number": 18968,
-              "title": "\"Run Image\" navigation fails and redirects incorrectly after pulling an image",
-              "repo": "podman-desktop",
-              "url": "https://github.com/podman-desktop/podman-desktop/issues/18968",
-              "type": "Issue",
-              "status": "\u2714\ufe0f Done",
-              "state": "CLOSED",
-              "goal": null,
-              "priority": "\ud83c\udfd4 High",
-              "points": 2.0,
-              "assignees": [
-                "0xKalasi"
-              ]
-            },
-            {
               "number": 20015,
               "title": "Button: pass native button attributes through to the `<button>` element",
               "repo": "podman-desktop",
@@ -6636,21 +6606,6 @@
               ]
             },
             {
-              "number": 3006,
-              "title": "A recipe shoud be associated with several backends",
-              "repo": "podman-desktop-extension-ai-lab",
-              "url": "https://github.com/containers/podman-desktop-extension-ai-lab/issues/3006",
-              "type": "Issue",
-              "status": "\u2714\ufe0f Done",
-              "state": "CLOSED",
-              "goal": null,
-              "priority": null,
-              "points": 1.0,
-              "assignees": [
-                "jeffmaury"
-              ]
-            },
-            {
               "number": 19663,
               "title": "Fix `Button` `aria-label`s that do not contain the visible text",
               "repo": "podman-desktop",
@@ -6678,21 +6633,6 @@
               "points": null,
               "assignees": [
                 "vancura"
-              ]
-            },
-            {
-              "number": 14146,
-              "title": "Skipping podman dashboard onbording leads to the black screen on backfield",
-              "repo": "podman-desktop",
-              "url": "https://github.com/podman-desktop/podman-desktop/issues/14146",
-              "type": "Issue",
-              "status": "\u2714\ufe0f Done",
-              "state": "CLOSED",
-              "goal": "Bug Fix",
-              "priority": "\ud83c\udfdd Low",
-              "points": 1.0,
-              "assignees": [
-                "mandipadk"
               ]
             },
             {
@@ -6783,21 +6723,6 @@
               "points": null,
               "assignees": [
                 "gastoner"
-              ]
-            },
-            {
-              "number": 19117,
-              "title": "Disabled Update e2e test is flaky on CI",
-              "repo": "podman-desktop",
-              "url": "https://github.com/podman-desktop/podman-desktop/issues/19117",
-              "type": "Issue",
-              "status": "\u2714\ufe0f Done",
-              "state": "CLOSED",
-              "goal": "QE",
-              "priority": "\ud83c\udfd4 High",
-              "points": 1.0,
-              "assignees": [
-                "feloy"
               ]
             },
             {
@@ -7324,19 +7249,6 @@
               ]
             },
             {
-              "number": 19925,
-              "title": "test(e2e): add e2e test for environment column with multiple environments",
-              "repo": "podman-desktop",
-              "url": "https://github.com/podman-desktop/podman-desktop/issues/19925",
-              "type": "Issue",
-              "status": "\u2714\ufe0f Done",
-              "state": "CLOSED",
-              "goal": "QE",
-              "priority": null,
-              "points": null,
-              "assignees": []
-            },
-            {
               "number": 19928,
               "title": "test(e2e): add e2e test for scrollback size configuration",
               "repo": "podman-desktop",
@@ -7519,19 +7431,6 @@
               "title": "chore(eslint): adopt @podman-desktop/eslint-config",
               "repo": "crc-extension",
               "url": "https://github.com/crc-org/crc-extension/issues/1292",
-              "type": "Issue",
-              "status": "\u2714\ufe0f Done",
-              "state": "CLOSED",
-              "goal": null,
-              "priority": null,
-              "points": null,
-              "assignees": []
-            },
-            {
-              "number": 606,
-              "title": "chore(eslint): adopt @podman-desktop/eslint-config",
-              "repo": "minc-extension",
-              "url": "https://github.com/minc-org/minc-extension/issues/606",
               "type": "Issue",
               "status": "\u2714\ufe0f Done",
               "state": "CLOSED",
@@ -26119,7 +26018,7 @@
             ]
           },
           "Sprint 302": {
-            "total_prs": 59,
+            "total_prs": 62,
             "merged_prs": 26,
             "time_to_first_review": {
               "avg": 21.2,
@@ -26203,11 +26102,11 @@
               "ScrewTSW": 1
             },
             "domain_pr_count": {
-              "containers": 11,
+              "containers": 13,
               "foundations": 10,
               "extensibility": 10,
               "qe": 7,
-              "kubernetes-dashboard": 5,
+              "kubernetes-dashboard": 6,
               "kubernetes": 3,
               "ui-components": 3,
               "docs": 1,
@@ -26347,6 +26246,38 @@
               ]
             },
             "prs": [
+              {
+                "repo": "podman-desktop",
+                "number": 20701,
+                "title": "fix(main): start the first connection that can be started",
+                "url": "https://github.com/podman-desktop/podman-desktop/pull/20701",
+                "author": "thebrownhuman",
+                "state": "OPEN",
+                "is_draft": false,
+                "created_at": "2026-12-25T07:46:24Z",
+                "merged_at": null,
+                "domain": "containers",
+                "first_review_hours": null,
+                "merge_hours": null,
+                "review_rounds": null,
+                "approvals": []
+              },
+              {
+                "repo": "podman-desktop",
+                "number": 20700,
+                "title": "fix(podman): show the not mounted message when registries.conf.d is missing",
+                "url": "https://github.com/podman-desktop/podman-desktop/pull/20700",
+                "author": "thebrownhuman",
+                "state": "OPEN",
+                "is_draft": false,
+                "created_at": "2026-12-25T07:46:22Z",
+                "merged_at": null,
+                "domain": "containers",
+                "first_review_hours": null,
+                "merge_hours": null,
+                "review_rounds": null,
+                "approvals": []
+              },
               {
                 "repo": "podman-desktop",
                 "number": 20692,
@@ -27404,6 +27335,22 @@
               },
               {
                 "repo": "extension-kubernetes-dashboard",
+                "number": 1693,
+                "title": "fix: check apiVersion when identifying Kubernetes Status responses",
+                "url": "https://github.com/podman-desktop/extension-kubernetes-dashboard/pull/1693",
+                "author": "uzairhameed",
+                "state": "OPEN",
+                "is_draft": false,
+                "created_at": "2026-12-25T09:45:56Z",
+                "merged_at": null,
+                "domain": "kubernetes-dashboard",
+                "first_review_hours": null,
+                "merge_hours": null,
+                "review_rounds": null,
+                "approvals": []
+              },
+              {
+                "repo": "extension-kubernetes-dashboard",
                 "number": 1675,
                 "title": "fix(e2e): wait for the Kubernetes webview to attach",
                 "url": "https://github.com/podman-desktop/extension-kubernetes-dashboard/pull/1675",
@@ -27611,7 +27558,7 @@
         "repos": [
           "podman-desktop"
         ],
-        "fetched_at": "2026-12-24T17:28:00.997632",
+        "fetched_at": "2026-12-25T17:22:11.738080",
         "prs": []
       }
     },
@@ -42318,16 +42265,6 @@
         null,
         "no rule matched"
       ],
-      "https://github.com/podman-desktop/extension-bootc/issues/2590": [
-        "PD-G1",
-        "g1-k8s-tooling",
-        "repo: extension-bootc"
-      ],
-      "https://github.com/podman-desktop/podman-desktop/issues/18968": [
-        "unmapped",
-        null,
-        "no rule matched"
-      ],
       "https://github.com/podman-desktop/podman-desktop/issues/20015": [
         "PD-G1",
         "g1-ux-modern",
@@ -42353,11 +42290,6 @@
         "g1-ux-modern",
         "title: \u201cButton:\u201d"
       ],
-      "https://github.com/containers/podman-desktop-extension-ai-lab/issues/3006": [
-        "PD-G2",
-        "g2-ai-lab",
-        "repo: podman-desktop-extension-ai-lab"
-      ],
       "https://github.com/podman-desktop/podman-desktop/issues/19663": [
         "PD-G1",
         "g1-ux-modern",
@@ -42367,11 +42299,6 @@
         "PD-G1",
         "g1-ux-modern",
         "title: \u201ckeyboard\u201d"
-      ],
-      "https://github.com/podman-desktop/podman-desktop/issues/14146": [
-        "PD-G1",
-        "g1-dashboard",
-        "title: \u201cdashboard\u201d"
       ],
       "https://github.com/podman-desktop/podman-desktop/issues/18995": [
         "unmapped",
@@ -42402,11 +42329,6 @@
         "PD-G1",
         "g1-podman6",
         "title: \u201cPodman 6\u201d"
-      ],
-      "https://github.com/podman-desktop/podman-desktop/issues/19117": [
-        "sustaining",
-        null,
-        "title: \u201cCI\u201d"
       ],
       "https://github.com/podman-desktop/podman-desktop/issues/19165": [
         "PD-G3",
@@ -42583,11 +42505,6 @@
         null,
         "title: \u201cchore:\u201d"
       ],
-      "https://github.com/podman-desktop/podman-desktop/issues/19925": [
-        "PD-G1",
-        "g1-multiruntime",
-        "title: \u201cmultiple environments\u201d"
-      ],
       "https://github.com/podman-desktop/podman-desktop/issues/19928": [
         "sustaining",
         null,
@@ -42649,11 +42566,6 @@
         "repo: extension-template-full"
       ],
       "https://github.com/crc-org/crc-extension/issues/1292": [
-        "sustaining",
-        null,
-        "title: \u201ceslint\u201d"
-      ],
-      "https://github.com/minc-org/minc-extension/issues/606": [
         "sustaining",
         null,
         "title: \u201ceslint\u201d"
@@ -46333,6 +46245,16 @@
         null,
         "title: \u201ceslint\u201d"
       ],
+      "https://github.com/podman-desktop/podman-desktop/pull/20701": [
+        "sustaining",
+        null,
+        "title: \u201cfix(\u201d"
+      ],
+      "https://github.com/podman-desktop/podman-desktop/pull/20700": [
+        "sustaining",
+        null,
+        "title: \u201cfix(\u201d"
+      ],
       "https://github.com/podman-desktop/podman-desktop/pull/20692": [
         "unmapped",
         null,
@@ -46587,6 +46509,11 @@
         "PD-G1",
         "g1-k8s-tooling",
         "repo: extension-kreate"
+      ],
+      "https://github.com/podman-desktop/extension-kubernetes-dashboard/pull/1693": [
+        "PD-G1",
+        "g1-k8s-tooling",
+        "repo: extension-kubernetes-dashboard"
       ],
       "https://github.com/podman-desktop/extension-kubernetes-dashboard/pull/1675": [
         "PD-G1",
